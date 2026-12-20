@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Daily Detour • Nevada County</title>
+<meta name="description" content="Five pins in the Sierra foothills. One lost landmark. A different route every day.">
+<link rel="canonical" href="https://djdefi.github.io/foothill-detours/daily/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#103b36">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Foothill Detours">
+<meta property="og:title" content="Daily Detour • Nevada County">
+<meta property="og:description" content="Five pins in the Sierra foothills. One lost landmark. A different route every day.">
+<meta property="og:url" content="https://djdefi.github.io/foothill-detours/daily/">
+<meta property="og:image" content="https://djdefi.github.io/foothill-detours/daily/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Daily Detour: an illustrated map of the Nevada County foothills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Daily Detour • Nevada County">
+<meta name="twitter:description" content="Five pins in the Sierra foothills. One lost landmark. A different route every day.">
+<meta name="twitter:image" content="https://djdefi.github.io/foothill-detours/daily/share.png">
+<link rel="stylesheet" href="style.css">
+<!-- GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JDE1TRLTH0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JDE1TRLTH0');</script>
+</head>
+<body>
+<header><a class="brand" href="../" title="More Foothill Detours games"><img src="favicon.svg" width="34" alt="">Daily Detour</a><nav><button id="ranks">Scores</button><button id="how" aria-label="How to play">?</button><button id="me">Passport</button></nav></header>
+<main>
+<section id="desk"><div id="hud"><small id="date">NEVADA COUNTY</small><div id="steps"></div><b id="points">0 pts</b></div>
+<div id="prompt" aria-live="polite"><small id="round">SIERRA FOOTHILLS</small><h1 id="title">Opening the atlas…</h1><p id="sub">Find an answer few people will think of.</p></div></section>
+<section id="atlas" aria-label="Western Nevada County game atlas"><div id="map" tabindex="0" role="application" aria-label="Tap anywhere or use arrow keys to move your pin. Enter confirms."><div id="world"><img src="map.svg" alt="Nevada City and surrounding foothills, north up" draggable="false"><svg viewBox="0 0 1000 1000" id="line"></svg><div id="markers"></div></div></div>
+<div id="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset" aria-label="Fit map">⤢</button></div></section>
+<div id="dock"><section id="panel"></section><section id="actions"></section></div></main>
+<footer><button id="about">Atlas notes</button> · <a href="https://foothilldetours-shop.fourthwall.com/?utm_source=daily_detour&amp;utm_medium=game&amp;utm_campaign=games" target="_blank" rel="noopener">Foothill Detours</a> · <button id="sync">Saved on this device</button></footer>
+<dialog><form method="dialog"><button aria-label="Close">×</button></form><div id="info"></div></dialog>
+<script type="module" src="detour.mjs"></script>
+</body>
+</html>

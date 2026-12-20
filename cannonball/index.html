@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lake Olympia Cannonball! • Foothill Detours</title>
+<meta name="description" content="Three dives. One bear. How big can you splash? A tiny Foothill Detours game from Lake Olympia.">
+<link rel="canonical" href="https://djdefi.github.io/foothill-detours/cannonball/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#163039">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Foothill Detours">
+<meta property="og:title" content="Lake Olympia Cannonball!">
+<meta property="og:description" content="Three dives. One bear. How big can you splash?">
+<meta property="og:url" content="https://djdefi.github.io/foothill-detours/cannonball/">
+<meta property="og:image" content="https://djdefi.github.io/foothill-detours/cannonball/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A cartoon bear in a striped swimsuit ready to cannonball into Lake Olympia at sunset">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lake Olympia Cannonball!">
+<meta name="twitter:description" content="Three dives. One bear. How big can you splash?">
+<meta name="twitter:image" content="https://djdefi.github.io/foothill-detours/cannonball/share.png">
+<link rel="stylesheet" href="game.css">
+<!-- GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JDE1TRLTH0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JDE1TRLTH0');</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../" title="More Foothill Detours games">FOOTHILL DETOURS</a>
+  <nav>
+    <button id="sound" type="button" aria-pressed="false">Sound off</button>
+    <a class="shop" href="https://foothilldetours-shop.fourthwall.com/collections/lake-olympia-high-dive-team?utm_source=cannonball&amp;utm_medium=game&amp;utm_campaign=games&amp;utm_content=header" target="_blank" rel="noopener">SHOP ↗</a>
+  </nav>
+</header>
+
+<main>
+<section class="card" id="card">
+  <svg id="scene" xmlns="http://www.w3.org/2000/svg" viewBox="30 20 440 460" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2f8f93"/>
+        <stop offset=".45" stop-color="#7cc3b5"/>
+        <stop offset=".78" stop-color="#f3c99c"/>
+        <stop offset="1" stop-color="#f7a77e"/>
+      </linearGradient>
+      <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3fa7a2"/>
+        <stop offset=".3" stop-color="#23808a"/>
+        <stop offset="1" stop-color="#123f4c"/>
+      </linearGradient>
+      <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#c98a4f"/>
+        <stop offset="1" stop-color="#9a5f32"/>
+      </linearGradient>
+      <pattern id="stripes" width="8" height="8" patternUnits="userSpaceOnUse">
+        <rect width="8" height="8" fill="#fff3dc"/>
+        <rect width="8" height="4.5" fill="#d9372c"/>
+      </pattern>
+      <g id="head">
+        <circle cx="-14" cy="-15" r="7" fill="#8a5631" stroke="#2a170c" stroke-width="2.6"/>
+        <circle cx="14" cy="-15" r="7" fill="#8a5631" stroke="#2a170c" stroke-width="2.6"/>
+        <circle cx="-14" cy="-15" r="3" fill="#f1d3a6"/>
+        <circle cx="14" cy="-15" r="3" fill="#f1d3a6"/>
+        <circle r="18" fill="#8a5631" stroke="#2a170c" stroke-width="3"/>
+        <path d="M-18.5,-2 A18.5,18.5 0 0 1 18.5,-2 Q0,-6 -18.5,-2Z" fill="#ffc83a" stroke="#2a170c" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M-9,-14 Q-3,-17 3,-16" fill="none" stroke="#fff4c4" stroke-width="2.4" stroke-linecap="round"/>
+        <ellipse cx="0" cy="7" rx="10" ry="7.5" fill="#f1d3a6" stroke="#2a170c" stroke-width="2"/>
+        <ellipse cx="0" cy="3.5" rx="4.2" ry="3" fill="#2a170c"/>
+        <path d="M-4,9 Q0,13 4,9" fill="none" stroke="#2a170c" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="-7.5" cy="-3" r="2.3" fill="#2a170c"/>
+        <circle cx="7.5" cy="-3" r="2.3" fill="#2a170c"/>
+        <circle cx="-6.8" cy="-3.8" r=".8" fill="#fff"/>
+        <circle cx="8.2" cy="-3.8" r=".8" fill="#fff"/>
+      </g>
+      <clipPath id="trunkClip"><ellipse cx="0" cy="-34" rx="22" ry="24"/></clipPath>
+      <clipPath id="ballClip"><circle r="25"/></clipPath>
+    </defs>
+
+    <rect x="-1200" y="-1400" width="3000" height="1710" fill="url(#sky)"/>
+    <circle cx="330" cy="236" r="46" fill="#ffe3a0" opacity=".55"/>
+    <circle cx="330" cy="236" r="36" fill="#ffd27a"/>
+    <path d="M-1200,300 L-700,220 L-520,262 L-360,196 L-200,250 L-60,190 L90,248 L220,200 L300,246 L420,182 L560,244 L700,198 L860,252 L1020,206 L1200,250 L1800,230 L1800,300Z" fill="#b28ea2"/>
+    <path d="M-1200,300 L-820,256 L-640,282 L-430,240 L-260,286 L-110,250 L40,280 L180,246 L310,282 L470,236 L620,280 L780,248 L940,284 L1120,252 L1800,276 L1800,300Z" fill="#6f7f93"/>
+    <path d="M-1200,300 L-900,280 L-700,294 L-480,270 L-300,292 L-80,272 L120,292 L260,278 L420,294 L600,270 L800,290 L1000,274 L1800,292 L1800,300Z" fill="#3f6670"/>
+    <g id="pines" fill="#1d4144"></g>
+
+    <rect x="-1200" y="300" width="3000" height="1300" fill="url(#lake)"/>
+    <g stroke="#ffd9a0" stroke-linecap="round" opacity=".7">
+      <path d="M300,310 H360" stroke-width="3"/><path d="M312,320 H348" stroke-width="3"/><path d="M320,330 H340" stroke-width="2.5"/>
+    </g>
+    <g id="ripples" fill="none" stroke="#bff0e6" stroke-linecap="round" stroke-width="2.4" opacity=".45">
+      <path d="M-200,350 q10,-4 20,0 t20,0"/><path d="M500,345 q10,-4 20,0 t20,0"/><path d="M240,430 q10,-4 20,0 t20,0"/>
+      <path d="M120,470 q10,-4 20,0 t20,0"/><path d="M620,410 q10,-4 20,0 t20,0"/><path d="M-120,440 q10,-4 20,0 t20,0"/>
+      <path d="M380,520 q10,-4 20,0 t20,0"/><path d="M60,560 q10,-4 20,0 t20,0"/><path d="M560,600 q10,-4 20,0 t20,0"/>
+    </g>
+
+    <g id="target">
+      <ellipse cx="400" cy="384" rx="44" ry="13" fill="#0f3c45" opacity=".35"/>
+      <ellipse cx="400" cy="380" rx="40" ry="12" fill="none" stroke="#fff3dc" stroke-width="10"/>
+      <ellipse cx="400" cy="380" rx="40" ry="12" fill="none" stroke="#d9372c" stroke-width="10" stroke-dasharray="16 16" pathLength="128"/>
+      <ellipse cx="400" cy="380" rx="40" ry="12" fill="none" stroke="#2a170c" stroke-width="1.6" opacity=".5"/>
+    </g>
+
+    <g id="tower">
+      <rect x="44" y="176" width="9" height="160" fill="#7a4825" stroke="#2a170c" stroke-width="2"/>
+      <rect x="98" y="176" width="9" height="160" fill="#7a4825" stroke="#2a170c" stroke-width="2"/>
+      <g stroke="#7a4825" stroke-width="5"><path d="M53,200 L98,240 M98,200 L53,240 M53,250 L98,290 M98,250 L53,290"/></g>
+      <g stroke="#e6c08c" stroke-width="3.5" stroke-linecap="round"><path d="M110,190 V300 M126,190 V300"/></g>
+      <g stroke="#e6c08c" stroke-width="3" stroke-linecap="round"><path d="M110,205 H126 M110,225 H126 M110,245 H126 M110,265 H126 M110,285 H126"/></g>
+      <path d="M38,160 V176 M112,160 V176 M38,162 H112" stroke="#7a4825" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <rect x="34" y="174" width="84" height="10" rx="2" fill="url(#wood)" stroke="#2a170c" stroke-width="2.4"/>
+      <rect x="104" y="171" width="92" height="7" rx="3" fill="#e7c089" stroke="#2a170c" stroke-width="2.4"/>
+      <ellipse cx="75" cy="338" rx="44" ry="6" fill="#bff0e6" opacity=".35"/>
+    </g>
+
+    <g id="splash"></g>
+
+    <g id="bear" transform="translate(178,171)">
+      <g id="stand">
+        <rect x="-15" y="-18" width="11" height="18" rx="5" fill="#8a5631" stroke="#2a170c" stroke-width="2.6"/>
+        <rect x="4" y="-18" width="11" height="18" rx="5" fill="#8a5631" stroke="#2a170c" stroke-width="2.6"/>
+        <path id="armL" d="M-18,-48 Q-30,-40 -29,-27" fill="none" stroke="#2a170c" stroke-width="11" stroke-linecap="round"/>
+        <path d="M-18,-48 Q-30,-40 -29,-27" fill="none" stroke="#8a5631" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M18,-48 Q30,-40 29,-27" fill="none" stroke="#2a170c" stroke-width="11" stroke-linecap="round"/>
+        <path d="M18,-48 Q30,-40 29,-27" fill="none" stroke="#8a5631" stroke-width="6.5" stroke-linecap="round"/>
+        <ellipse cx="0" cy="-34" rx="22" ry="24" fill="#8a5631"/>
+        <rect x="-24" y="-31" width="48" height="24" fill="url(#stripes)" clip-path="url(#trunkClip)"/>
+        <ellipse cx="0" cy="-44" rx="12" ry="9" fill="#f1d3a6"/>
+        <ellipse cx="0" cy="-34" rx="22" ry="24" fill="none" stroke="#2a170c" stroke-width="3"/>
+        <use href="#head" transform="translate(0,-70)"/>
+      </g>
+      <g id="ball" style="display:none">
+        <circle r="25" fill="#8a5631"/>
+        <rect x="-26" y="2" width="52" height="26" fill="url(#stripes)" clip-path="url(#ballClip)"/>
+        <circle r="25" fill="none" stroke="#2a170c" stroke-width="3"/>
+        <circle cx="-9" cy="8" r="9" fill="#8a5631" stroke="#2a170c" stroke-width="2.6"/>
+        <circle cx="10" cy="8" r="9" fill="#8a5631" stroke="#2a170c" stroke-width="2.6"/>
+        <path d="M-22,-2 Q0,14 22,-2" fill="none" stroke="#2a170c" stroke-width="10" stroke-linecap="round"/>
+        <path d="M-22,-2 Q0,14 22,-2" fill="none" stroke="#8a5631" stroke-width="5.5" stroke-linecap="round"/>
+        <use href="#head" transform="translate(4,-24) scale(.92)"/>
+      </g>
+    </g>
+  </svg>
+
+  <div class="overlay">
+    <div class="title" id="title">
+      <p class="kicker">★ LAKE OLYMPIA ★</p>
+      <h1>CANNONBALL!</h1>
+      <p class="sub">Three dives. One bear. How big can you splash?</p>
+    </div>
+    <div class="hud" id="hud" hidden>
+      <span id="diveNo">Dive 1 of 3</span>
+      <span class="pips" id="pips"><i></i><i></i><i></i></span>
+      <b id="total">0 pts</b>
+    </div>
+    <p class="callout" id="callout" aria-live="polite"></p>
+
+    <div class="controls" id="controls">
+      <div class="meter" id="meter" aria-hidden="true"><span class="marker" id="marker"></span></div>
+      <p class="hint" id="hint">Tap when the marker hits the center</p>
+      <button class="dive" id="dive" type="button">DIVE!</button>
+    </div>
+
+    <div class="result" id="result" hidden>
+      <p class="kicker">★ FINAL SPLASH ★</p>
+      <p class="score"><b id="finalScore">0</b><small>/ 300</small></p>
+      <p class="rating" id="rating"></p>
+      <p class="breakdown" id="breakdown"></p>
+      <p class="best" id="best"></p>
+      <div class="row">
+        <button class="dive small" id="again" type="button">Dive again</button>
+        <button class="ghost" id="share" type="button">Share score ↗</button>
+      </div>
+      <p class="shared" id="shared" aria-live="polite"></p>
+      <a class="tee" id="tee" href="https://foothilldetours-shop.fourthwall.com/collections/lake-olympia-high-dive-team?utm_source=cannonball&amp;utm_medium=game&amp;utm_campaign=games&amp;utm_content=result" target="_blank" rel="noopener">Get the team tee ↗<small>Use code <b>FIRST20</b> for 20% off</small></a>
+    </div>
+  </div>
+</section>
+
+<section class="team">
+  <img src="../assets/olympia-team.png" width="480" height="439" alt="Lake Olympia High Dive Team logo: a bear cannonballing off a high dive">
+  <div>
+    <h2>LAKE OLYMPIA HIGH DIVE TEAM</h2>
+    <p>The high dive was real. We made up the team.</p>
+    <a class="shopgear" href="https://foothilldetours-shop.fourthwall.com/collections/lake-olympia-high-dive-team?utm_source=cannonball&amp;utm_medium=game&amp;utm_campaign=games&amp;utm_content=footer" target="_blank" rel="noopener">SHOP GEAR ↗</a>
+  </div>
+</section>
+<p class="fine"><a href="../">More Foothill Detours games</a> · Real places. Imaginary souvenirs.</p>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

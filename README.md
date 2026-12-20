@@ -1,0 +1,17 @@
+# Foothill Detours games
+
+Free browser games for [Foothill Detours](https://foothilldetours-shop.fourthwall.com/). Real places. Imaginary souvenirs.
+
+- **Daily Detour** (`/daily/`): a daily pin-drop map game set in western Nevada County.
+- **Lake Olympia Cannonball!** (`/cannonball/`): three dives, one bear, one big splash.
+
+Plain static files served by GitHub Pages at https://djdefi.github.io/foothill-detours/. No build step, no server, no accounts. Scores and progress stay in the player's browser (`localStorage`). Analytics: GA4 only.
+
+To run locally, serve the parent directory so the `/foothill-detours/` subpath matches production:
+
+```sh
+cd .. && python3 -m http.server 8000
+# open http://localhost:8000/foothill-detours/
+```
+
+Fonts: Fraunces and Work Sans (SIL Open Font License, see `assets/`). Team and club names are invented; the places are real.
