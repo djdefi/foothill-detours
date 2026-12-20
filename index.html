@@ -32,14 +32,20 @@ main{flex:1;width:min(100%,880px);margin:0 auto;padding:28px 16px 20px}
 .brand{display:flex;align-items:center;gap:12px}
 .brand img{width:56px;height:56px;border-radius:50%}
 h1{margin:0;font-family:Field,Georgia,serif;font-size:clamp(28px,7vw,44px);line-height:1.05;color:#ffc83a}
-.tag{margin:14px 0 26px;font-size:clamp(18px,4.6vw,22px);font-weight:700}
+.tag{margin:14px 0 16px;font-size:clamp(18px,4.6vw,22px);font-weight:700}
 .games{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .game{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;background:#0f242b;border:3px solid #0b1b20;border-radius:22px;padding:18px;transition:transform .15s,border-color .15s}
 .game:hover,.game:focus-visible{transform:translateY(-3px);border-color:#ffc83a;outline:none}
 .game img{width:56px;height:56px;border-radius:12px}
 .game h2{margin:6px 0 0;font-size:24px;line-height:1.1}
 .game p{margin:0;opacity:.88}
-.game .play{margin-top:auto;padding-top:10px;font-weight:900;color:#ffc83a}
+.game .play{margin-top:auto;align-self:flex-start;padding:10px 18px;border-radius:999px;background:#ffc83a;color:#1c1410;font-weight:900}
+.game p{margin-bottom:12px}
+.deal{display:flex;align-items:center;gap:14px;margin:0 0 22px;padding:10px 14px 10px 10px;background:#fff3dc;color:#1c1410;border-radius:18px;text-decoration:none}
+.deal img{width:76px;height:auto;border-radius:10px;background:#fff}
+.deal b{display:block;font-size:19px;line-height:1.15}
+.deal span{font-size:15px}
+.deal em{font-style:normal;font-weight:900;background:#ffc83a;padding:1px 6px;border-radius:6px}
 .shop{display:inline-block;margin-top:26px;padding:12px 20px;border-radius:999px;background:#ffc83a;color:#1c1410;font-weight:900;text-decoration:none;letter-spacing:.03em}
 footer{width:min(100%,880px);margin:0 auto;padding:18px 16px 28px;font-size:14px;opacity:.75}
 </style>
@@ -48,6 +54,7 @@ footer{width:min(100%,880px);margin:0 auto;padding:18px 16px 28px;font-size:14px
 <main>
   <div class="brand"><img src="assets/fd-icon.png" alt="" width="56" height="56"><h1>Foothill Detours games</h1></div>
   <p class="tag">Real places. Local legends.</p>
+  <a class="deal" href="https://foothilldetours-shop.fourthwall.com/products/lake-olympia-high-dive-team-dark-cotton-tee?utm_source=games_home&amp;utm_medium=game&amp;utm_campaign=games&amp;utm_content=top_deal" target="_blank" rel="noopener"><img src="assets/olympia-tee.jpg" alt="Lake Olympia High Dive Team tee" width="76" height="101"><div><b>Lake Olympia High Dive Team tee</b><span><em>20% off</em> with code FIRST20 ↗</span></div></a>
   <div class="games">
     <a class="game" href="daily/">
       <img src="assets/daily-icon.svg" alt="" width="56" height="56">
