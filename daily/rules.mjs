@@ -21,30 +21,33 @@ const packs=[
 ['Find a place to cross the South Yuba.','A bridge or named crossing over the South Yuba River.',[0,3,2,1,109]],
 ['Pin a lake, pond or reservoir.','Look for still water. Dam structures have separate pins.',[63,7,4,9,84,89,85,82,94,96]],
 ['Find a dam or reservoir.','A dam, or a lake the USGS lists as a reservoir.',[6,7,63,111,4,84,89,85,82,94,96]],
-['Find a river bar or bend.','A gravel bar or bend on the Yuba, or the mining camp named for one.',[108,110,189,98,187]]
+['Find a river bar or bend.','A gravel bar or bend on the Yuba, or the mining camp named for one.',[108,110,189,98,187]],
+['Find a place in Malakoff Diggins State Historic Park.','Inside the state park boundary around the old North Bloomfield hydraulic mine.',[5,68,155,34,96,182,66,94,154,185]]
 ],[
 ['Pin a mine.','Any mine, shaft, tunnel or diggings, including the parks and museums built on them.',[17,161,141,5,39,22,156,120,...range(117,171).filter(i=>![120,141,156,161].includes(i)),36,9,34,96]],
 ['Find old hydraulic diggings.','A pit that miners washed out with water cannons, which maps call Diggings or Diggins.',[5,155,168,167,117,121,158,9,34,96]],
 ['Find a hilltop.','A summit named on the USGS topo map. Towns and mines named Hill do not count.',[78,8,90,87,93,95,70,72,81,88,102,107,112,116]],
 ['Find a ridge.','A ridge named on the USGS topo map. The town of Cedar Ridge does not count.',[113,97,100,79,92,103,115,80]],
 ['Find a ravine or canyon.','A ravine, canyon or valley named on the USGS topo map.',[99,86,105,91,71,57]],
-['Find a flat.','Miners called level benches flats. Any place named Flat counts, town or not.',[58,59,184,192,76,83,104,106,114]]
+['Find a flat.','Miners called level benches flats. Any place named Flat counts, town or not.',[58,59,184,192,76,83,104,106,114]],
+['Find a place in Empire Mine State Historic Park.','Inside the state park boundary, including the old mines on its land.',[17,166,128,135,164,169,72,147,144,165]]
 ],[
 ['Find a California Historical Landmark.','A site with a numbered state landmark plaque.',[17,0,11,15,45,36,87,14,5,155,134,34]],
 ['Find a National Register site.','Listed by name on the National Register of Historic Places.',[0,17,15,45,5,68,20,155]],
-['Pin a place on the old narrow-gauge line.','The Nevada County Narrow Gauge Railroad ran from Colfax to Nevada City from 1876 to 1942.',[10,74,54]],
+['Pin a place on the old narrow-gauge line.','A town or station stop on the Nevada County Narrow Gauge Railroad, which ran from Colfax to Nevada City from 1876 to 1942.',[10,74,54,58,18,171]],
 ['Find an old roadhouse.','A stage stop or inn that the maps name House.',[65,175,181,185]],
-['Find a spot in South Yuba River State Park.','The park runs along the river from Malakoff Diggins down to Bridgeport.',[0,3,2,1,108,109]]
+['Find a spot in South Yuba River State Park.','The park runs along the river from Malakoff Diggins down to Bridgeport.',[0,3,2,1,108,109,98]]
 ],[
 ['Pin a school site.','A school or academy, open or closed. A town with a historic schoolhouse counts too.',/School|Academy/,[28,19,49,29,45],[10,64,68,69,75]],
 ['Find a park or public recreation ground.','A city, county or state park, a fairgrounds or a public campground.',[26,38,32,31,33,17,5,0,46,34,3,2,1,108,109]],
 ['Pin a museum, library or theatre.','A building open to the public for history, books or the stage.',[15,36,27,40]],
 ['Find a seat of local government.','A county courthouse or a city hall.',[37,30]],
+['Find a school that holds classes today.','A public school building where children still go to class.',[28,19,29,42,49,47,44,10]],
 ['Find an airfield.','A public or private airport, or the site of an old one.',[16,35,19]],
 ['Find a named community.','Any town or settlement in the atlas, living or gone.',[11,13,10,68,12,61,52,14,74,55,56,57,64,60,73,69,77,66,18,41,53,54,58,59,62,63,101,20,23,24,25,171,172,173,174,179,182,183,186,187,189,190,191,192]]
 ],[
 ['Pin a former landmark or settlement.','Any place the atlas marks historical, or a town that is gone.',[20,23,24,25,22,21,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192]],
-['Find a former school.','A school that no longer teaches children, or a town whose old schoolhouse still stands.',[21,176,177,50,69,68,64,75]],
+['Find a former school.','A school that no longer teaches children, or a town whose old schoolhouse still stands.',[21,176,177,50,51,69,68,64,75]],
 ['Find a gold-rush town.','A town or camp started by miners in the Gold Rush years, still there or gone.',[11,13,14,68,12,20,69,23,24,25,77,66,64,58,54,73,57]],
 ['Find a former town.','A town the USGS lists as historical, or one now gone.',[20,23,24,25,182,183,77,57,73,18,54,64,171,172,173,174,179,186,187,189,190,191,192]]
 ]

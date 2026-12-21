@@ -401,10 +401,11 @@
       "name": "Hennessy Elementary School",
       "lat": 39.21517,
       "lon": -121.06023,
-      "src": "https://www.topoquest.com/map/usgs-24k/california/grass-valley/70237",
+      "src": "https://www.cde.ca.gov/SchoolDirectory/details?cdscode=29663326111140",
       "kind": "School",
       "art": "Gilmore",
-      "historical": false
+      "historical": false,
+      "note": "Hennessy Elementary closed in 2012. Grass Valley Charter now teaches at the same address."
     },
     {
       "name": "Mount Saint Mary's Academy",
@@ -465,10 +466,11 @@
       "name": "Pleasant Valley Elementary School",
       "lat": 39.25906,
       "lon": -121.199679,
-      "src": "https://topoquest.com/place/california/stream/shady-creek/266024",
-      "kind": "School",
+      "src": "https://www.cde.ca.gov/SchoolDirectory/details?cdscode=29768776027171",
+      "kind": "Former school",
       "art": "Gilmore",
-      "historical": false
+      "historical": false,
+      "note": "Pleasant Valley Elementary closed in 2017."
     },
     {
       "name": "Cascade Shores",
