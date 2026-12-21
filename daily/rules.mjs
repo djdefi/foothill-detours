@@ -25,11 +25,11 @@ const packs=[
 ['Find a reservoir or dam.','The atlas counts impounded lakes and the structures that hold water.',[6,7,63,111,4,84,89,85,82,94,96]],
 ['Find a place with Lake, Pond or Dam in the name.','The word can appear anywhere in the name.',/\b(Lake|Pond|Dam)\b/,[6,63,4,9]]
 ],[
-['Pin a mine.','Look for a place with Mine in its full atlas name.',/\bMine\b/,[17,141,161,39,22,156,120]],
+['Pin a mine.','A mine or an old mine site, even if Mine is not in the name.',/\bMine\b/,[17,141,161,39,22,156,120],[9]],
 ['Find a place named for a hill.','Hill or Hills counts, including mines and schools.',/\bHills?\b/,[55,29,49,70,59,87]],
 ['Find a mountain or ridge.','Ridge or Mountain must be in the name. A settlement can count too.',/\b(Mountain|Ridge)\b/,[78,97,113,61,8]],
 ['Pin a place where the name mentions gold.','Gold and Golden both count.',/Gold/,[58,87]],
-['Find a place named for digging or underground work.','Look for a shaft, tunnel, Diggings or Diggins.',/Shaft|Tunnel|Diggins|Diggings/,[5,155,34,160]],
+['Find a place named for digging or underground work.','Look for a shaft, tunnel, Diggings or Diggins.',/Shaft|Tunnel|Diggins|Diggings/,[5,155,34,160],[9]],
 ['Find a name with a valley, canyon or ravine.','Settlements and schools can count too.',/Valley|Canyon|Ravine/,[57,71,51]],
 ['Find a mine with a state in its name.','The full name of a US state must appear.',/Idaho|Maryland|New York|Texas|Wisconsin|Wyoming|Pennsylvania/,[141,159]],
 ['Pin a name with a direction in it.','North, South, East or West as a separate word.',/\b(North|South|East|West)\b/,[13,68,161,36]]
@@ -63,8 +63,8 @@ export function clues(data,d){
  let n=d-data.start
  return packs.map((pack,k)=>{
  const i=((n*[1,3,4,2,5][k]+(k===3?Math.floor(n/7):0))%pack.length+pack.length)%pack.length
- const [title,hint,filter,front=[]]=pack[i]
- const ids=Array.isArray(filter)?filter:[...new Set([...front,...data.stops.flatMap((p,j)=>filter.test(p.name)?[j]:[])])]
+ const [title,hint,filter,front=[],tail=[]]=pack[i]
+ const ids=Array.isArray(filter)?filter:[...new Set([...front,...data.stops.flatMap((p,j)=>filter.test(p.name)?[j]:[]),...tail])]
  // When the base clue has lots of matches, rotate in regional variations.
  const turn=Math.floor(n/pack.length)%5
  const variants=[null,['north of Grass Valley',p=>p.lat>39.214],['south of Nevada City',p=>p.lat<39.263],['east of Grass Valley',p=>p.lon> -121.065],['west of Nevada City',p=>p.lon< -121.020]]
