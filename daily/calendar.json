@@ -455,10 +455,11 @@
       "name": "Blue Tent School",
       "lat": 39.30795,
       "lon": -120.96828,
-      "src": "https://www.topoquest.com/map/usgs-24k/california/north-bloomfield/32323",
-      "kind": "School",
+      "src": "https://en.wikipedia.org/wiki/Blue_Tent,_California",
+      "kind": "Former school",
       "art": "Gilmore",
-      "historical": false
+      "historical": false,
+      "note": "Blue Tent opened a school in 1868. This schoolhouse was moved here in 1892, taught children until 1961 and is now a private home."
     },
     {
       "name": "Pleasant Valley Elementary School",
@@ -581,10 +582,11 @@
       "name": "Blue Tent",
       "lat": 39.31017,
       "lon": -120.97356,
-      "src": "https://www.topoquest.com/map/usgs-24k/california/north-bloomfield/32323",
+      "src": "https://en.wikipedia.org/wiki/Blue_Tent,_California",
       "kind": "Settlement",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "note": "Miners founded Blue Tent in 1850. Its schoolhouse, moved to Blue Tent School Road in 1892, taught children until 1961 and is now a private home."
     },
     {
       "name": "Fivemile House",
@@ -617,19 +619,21 @@
       "name": "North Bloomfield",
       "lat": 39.368229,
       "lon": -120.89939,
-      "src": "https://www.topoquest.com/place/california/locale/north-bloomfield-forest-service-station/275156",
+      "src": "https://www.hmdb.org/m.asp?m=43662",
       "kind": "Settlement",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "note": "This hydraulic mining town sits in Malakoff Diggins State Historic Park. Its 1872 schoolhouse taught children until 1941 and still stands."
     },
     {
       "name": "North Columbia",
       "lat": 39.37267,
       "lon": -120.98717,
-      "src": "https://www.topoquest.com/map/usgs-24k/california/north-bloomfield/32323",
+      "src": "https://www.northcolumbiaschoolhouse.org/about/",
       "kind": "Settlement",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "note": "This old mining town on the San Juan Ridge built its schoolhouse in 1875. It still stands as the North Columbia Schoolhouse Cultural Center."
     },
     {
       "name": "Quaker Hill",
@@ -680,10 +684,11 @@
       "name": "Indian Springs",
       "lat": 39.179339,
       "lon": -121.193843,
-      "src": "https://www.topoquest.com/place/california/summit/american-ranch-hill/233413",
+      "src": "https://yubanet.com/regional/indian-springs-school-nevada-countys-newest-historical-landmark/",
       "kind": "Locale",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "note": "The Indian Springs School taught children here for nearly 100 years, until 1954. It is a county historical landmark."
     },
     {
       "name": "Indian Flat",
