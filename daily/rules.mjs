@@ -14,51 +14,41 @@ export function nickname(id){
 const parts=['Alder Aspen Amber Sunny Mossy Honey Copper Silver Shadow Cedar Ponderosa Sierra Lucky Misty Sugar Wild'.split(' '),'Pine Bear Trout Raven Fox Otter Jay Poppy Heron Badger Oak Quail Owl Coyote Falcon Rabbit'.split(' ')]
 return parts[0][parseInt(id[0],16)]+' '+parts[1][parseInt(id[1],16)]+' '+String(parseInt(id.slice(2,6),16)%1000).padStart(3,'0')
 }
+const range=(a,b)=>Array.from({length:b-a},(_,i)=>a+i)
 // Ordered from likely first guesses to less obvious finds. Player history takes over per clue.
 const packs=[
 [
-['Find a place to cross the South Yuba.','A bridge or a named crossing along the river.',[0,2,3,1,109]],
+['Find a place to cross the South Yuba.','A bridge or named crossing over the South Yuba River.',[0,3,2,1,109]],
 ['Pin a lake, pond or reservoir.','Look for still water. Dam structures have separate pins.',[63,7,4,9,84,89,85,82,94,96]],
-['Find a name with a water feature in it.','Lake, pond, creek, river, reservoir or springs, even on land.',/Lake|Pond|Creek|River|Reservoir|Springs/i,[63,4,7,9]],
-['Pin a place named for a crossing or bridge.','Even a former crossing counts.',/Crossing|Bridge/i,[0,2,3]],
-['Find a place whose name ends in Bar, Bend or Flat.','Try the river canyons and the old settlements.',/ (Bar|Bend|Flat)$/,[108,110,58]],
-['Find a reservoir or dam.','The atlas counts impounded lakes and the structures that hold water.',[6,7,63,111,4,84,89,85,82,94,96]],
-['Find a place with Lake, Pond or Dam in the name.','The word can appear anywhere in the name.',/\b(Lake|Pond|Dam)\b/,[6,63,4,9]]
+['Find a dam or reservoir.','A dam, or a lake the USGS lists as a reservoir.',[6,7,63,111,4,84,89,85,82,94,96]],
+['Find a river bar or bend.','A gravel bar or bend on the Yuba, or the mining camp named for one.',[108,110,189,98,187]]
 ],[
-['Pin a mine.','A mine or an old mine site, even if Mine is not in the name.',/\bMine\b/,[17,141,161,39,22,156,120],[9]],
-['Find a place named for a hill.','Hill or Hills counts, including mines and schools.',/\bHills?\b/,[55,29,49,70,59,87]],
-['Find a mountain or ridge.','Ridge or Mountain must be in the name. A settlement can count too.',/\b(Mountain|Ridge)\b/,[78,97,113,61,8]],
-['Pin a place where the name mentions gold.','Gold and Golden both count.',/Gold/,[58,87]],
-['Find a place named for digging or underground work.','Look for a shaft, tunnel, Diggings or Diggins.',/Shaft|Tunnel|Diggins|Diggings/,[5,155,34,160],[9]],
-['Find a name with a valley, canyon or ravine.','Settlements and schools can count too.',/Valley|Canyon|Ravine/,[57,71,51]],
-['Find a mine with a state in its name.','The full name of a US state must appear.',/Idaho|Maryland|New York|Texas|Wisconsin|Wyoming|Pennsylvania/,[141,159]],
-['Pin a name with a direction in it.','North, South, East or West as a separate word.',/\b(North|South|East|West)\b/,[13,68,161,36]]
+['Pin a mine.','Any mine, shaft, tunnel or diggings, including the parks and museums built on them.',[17,161,141,5,39,22,156,120,...range(117,171).filter(i=>![120,141,156,161].includes(i)),36,9,34,96]],
+['Find old hydraulic diggings.','A pit that miners washed out with water cannons, which maps call Diggings or Diggins.',[5,155,168,167,117,121,158,9,34,96]],
+['Find a hilltop.','A summit named on the USGS topo map. Towns and mines named Hill do not count.',[78,8,90,87,93,95,70,72,81,88,102,107,112,116]],
+['Find a ridge.','A ridge named on the USGS topo map. The town of Cedar Ridge does not count.',[113,97,100,79,92,103,115,80]],
+['Find a ravine or canyon.','A ravine, canyon or valley named on the USGS topo map.',[99,86,105,91,71,57]],
+['Find a flat.','Miners called level benches flats. Any place named Flat counts, town or not.',[58,59,184,192,76,83,104,106,114]]
 ],[
-['Find a place with a color in its name.','Red, blue, black, magenta or gold. Golden counts too.',/\b(Red|Blue|Black|Magenta|Gold|Golden)\b/,[20,64,58,87]],
-['Pin a place with an animal in its name.','Look for a deer, bear, wolf, dog, goat, badger or buck.',/\b(Deer|Bear|Wolf|Dog|Goat|Badger|Buck)\b/,[20,84,90]],
-['Find a name that starts with New or Old.','The first word has to match exactly.',/^(New|Old) /,[3,111,99]],
-['Pin a place named with a number.','A numeral, a number word, or a number inside a compound word.',[3,49,27,65]],
-['Find a place sharing a US state name.','Look for a full state name in any part of the label.',/Washington|Idaho|Maryland|New York|Kentucky|Texas|Wisconsin|Missouri|Rhode Island|Wyoming|Pennsylvania/,[141,100,99]],
-['Find a one-word place.','No spaces in its full atlas name.',/^[^ ]+$/,[18,74,73,77]],
-['Find a place whose name begins with B.','Look for the first letter of the full atlas name.',/^B/,[0,78,64,57]],
-['Find a name that repeats across this map.','Two sites, one identical atlas label. Either site counts.',[70,110,183,189]],
-['Find a place with a flower, tree or rock in the name.','Daisy, cedar, granite, rock or crystal.',/Daisy|Cedar|Granite|Rock|Crystal/,[61,112]]
+['Find a California Historical Landmark.','A site with a numbered state landmark plaque.',[17,0,11,15,45,36,87,14,5,155,134,34]],
+['Find a National Register site.','Listed by name on the National Register of Historic Places.',[0,17,15,45,5,68,20,155]],
+['Pin a place on the old narrow-gauge line.','The Nevada County Narrow Gauge Railroad ran from Colfax to Nevada City from 1876 to 1942.',[10,74,54]],
+['Find an old roadhouse.','A stage stop or inn that the maps name House.',[65,175,181,185]],
+['Find a spot in South Yuba River State Park.','The park runs along the river from Malakoff Diggins down to Bridgeport.',[0,3,2,1,108,109]]
 ],[
-['Pin a school site.','A school or academy, past or present.',/School|Academy/,[28,19,49,29,45]],
-['Find a park or public recreation ground.','Parks and fairgrounds count. Chicago Park is a community.',[26,38,32,33,5,31]],
-['Pin a place for books, history or the stage.','A museum, library or theatre.',[15,36,27,40]],
-['Find a place with a public role.','A courthouse, city hall, library or museum.',[37,30,36,27,40]],
-['Find a place with a house in its name.','House, courthouse and firehouse all count.',/house/i,[37,27,65]],
-['Pin a name connected to the sky.','Airport, star, comet or the school named for aviator Lyman Gilmore.',/Airport|Star|Comet|Gilmore/,[16,19,161,36]],
-['Find a community in the foothills.','A community, settlement or old mining town in the atlas.',[11,13,10,68,12,61,52,14,74,55,56,57,64,71,60,73,69,77,66,18,41,53,54,58,59,62,70,72,101,171,172,173,174,179,182,183,186,187,189,190,191,192,20,23,24,25]]
+['Pin a school site.','A school or academy, open or closed. A town with a historic schoolhouse counts too.',/School|Academy/,[28,19,49,29,45],[10,64,68,69,75]],
+['Find a park or public recreation ground.','A city, county or state park, a fairgrounds or a public campground.',[26,38,32,31,33,17,5,0,46,34,3,2,1,108,109]],
+['Pin a museum, library or theatre.','A building open to the public for history, books or the stage.',[15,36,27,40]],
+['Find a seat of local government.','A county courthouse or a city hall.',[37,30]],
+['Find an airport.','A public or private airfield.',[16,35]],
+['Find a named community.','Any town or settlement in the atlas, living or gone.',[11,13,10,68,12,61,52,14,74,55,56,57,64,60,73,69,77,66,18,41,53,54,58,59,62,63,101,20,23,24,25,171,172,173,174,179,182,183,186,187,189,190,191,192]]
 ],[
-['Pin a former landmark or settlement.','Look for places marked historical in the atlas or featured in our lost sites collection.',[20,23,24,25,22,21,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192]],
-['Find a former school or house.','Look for a historical school or a historical place called House.',[21,176,177,175,181,185]],
-['Find an old mining settlement.','One of the mining towns or camps in our local history notes.',[20,12,23,24,25]],
-['Find a historical settlement.','Former populated places on the topo sheets, including names still in use.',[183,189,182,171,172,173,174,179,186,187,190,191,192]],
-['Pin a lost name with two words.','Two words in the atlas and a former or historical site.',[20,23,21,171,173,174,175,179,180,181,183,184,185,186,187,188,189,191,192]],
-['Find a historic name that mentions water or land.','Former sites with Hill, Hills, Flat, Springs, Bar, Bridge or Ravine in the name.',[184,183,189,173,174,186,187,188,191,192]]
-]]
+['Pin a former landmark or settlement.','Any place the atlas marks historical, or a town that is gone.',[20,23,24,25,22,21,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192]],
+['Find a former school.','A school that no longer teaches children, or a town whose old schoolhouse still stands.',[21,176,177,50,69,68,64,75]],
+['Find a gold-rush town.','A town or camp started by miners in the Gold Rush years, still there or gone.',[11,13,14,68,12,20,69,23,24,25,77,66,64,58,54,73,57]],
+['Find a former town.','A town the USGS lists as historical, or one now gone.',[20,23,24,25,182,183,77,57,73,18,54,64,171,172,173,174,179,186,187,189,190,191,192]]
+]
+]
 export function clues(data,d){
  let n=d-data.start
  return packs.map((pack,k)=>{
