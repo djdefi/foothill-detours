@@ -4,23 +4,57 @@ const $=s=>document.querySelector(s)
 const NS='http://www.w3.org/2000/svg'
 const scene=$('#scene'),card=$('#card'),bear=$('#bear'),stand=$('#stand'),ball=$('#ball'),splashG=$('#splash')
 const marker=$('#marker'),diveBtn=$('#dive'),title=$('#title'),hud=$('#hud'),callout=$('#callout'),controls=$('#controls'),result=$('#result')
-const BEST='fd.cannonball.best',SOUND='fd.cannonball.sound'
+const BEST='fd.cannonball.best',SOUND='fd.cannonball.sound',DAILY='fd.cannonball.daily',STYLES_KEY='fd.cannonball.styles',STYLE_KEY='fd.cannonball.style',FACT_KEY='fd.cannonball.fact'
 const BOARD={x:178,y:171},RING={x:400,y:380}
 const periods=[1.5,1.2,0.95]
 const mem={}
 const store={get(k){try{const v=localStorage.getItem(k);return v==null?(k in mem?mem[k]:null):v}catch(e){return k in mem?mem[k]:null}},set(k,v){mem[k]=String(v);try{localStorage.setItem(k,v)}catch(e){}}}
+const canSave=(()=>{try{localStorage.setItem('fd.t','1');const ok=localStorage.getItem('fd.t')==='1';localStorage.removeItem('fd.t');return ok}catch(e){return false}})()
+const json=(k,d)=>{try{const v=JSON.parse(store.get(k));return v==null?d:v}catch(e){return d}}
 const EMOJI={perfect:'💯',great:'🌊',good:'💦',flop:'🫠'}
+const NCG='https://nevadacountygold.com/experience/festivals-fun-events/28-main-menu/about/history/115-even-great-places-can-slip-away'
+const NCHS='https://www.youtube.com/watch?v=Gf8A-7XLPA8'
 const FACTS=[
-  'Real history: Lake Olympia was a man-made swimming lake in the Glenbrook Basin, between Grass Valley and Nevada City. It had a four-tiered high-dive tower.',
-  'Real history: besides the high dive, Lake Olympia had rings to swing out over the water, plus canoes and rowboats.',
-  'Real history: the Miners’ Union Picnic at Lake Olympia had swimming and diving contests. The site is now the Glenbrook Plaza shopping center.'
+  ['Lake Olympia was made by damming Little Wolf Creek in the marshy Glenbrook Basin, between Grass Valley and Nevada City.',NCG],
+  ['The lake had a four-tiered high-dive tower, plus rings to swing out over the water.',NCG],
+  ['Olympia Park was a resort for swimming, boating, music, dancing and picnics from 1901 to 1958.',NCHS],
+  ['A raised walkway about 200 feet long led to an island pavilion, built around 1912, with a dance floor mounted on coil springs.',NCG],
+  ['In its heyday, nationally known jazz and swing bands played the island dance floor.',NCHS],
+  ['Locals recall swimming lessons from Frank Johnson, the one-armed lifeguard.',NCG],
+  ['The Miners’ Union Picnic at the lake had swimming and diving contests, plus mucking and drilling contests and Cornish wrestling.',NCG],
+  ['From 1901, Nevada County Traction Company streetcars ran between Grass Valley and Nevada City, as often as every 15 minutes on big event days.',NCG],
+  ['One account says pavilion fistfights could end with the loser tossed into the lake, and a staff member’s job was “retrieval by rowboat.”',NCG],
+  ['By the late 1950s the dam had washed out twice, and in 1958 the old dance floor, by then a roller rink, burned down.',NCG],
+  ['Building of the Glenbrook Plaza shopping center began on the old lake site in the mid-1970s.',NCG]
 ]
-const SRC='https://nevadacountygold.com/experience/festivals-fun-events/28-main-menu/about/history/115-even-great-places-can-slip-away'
+const STYLES=[{id:'cannonball',name:'Cannonball',em:'🐻',need:0,perfect:'PERFECT CANNONBALL!'},{id:'canopener',name:'Can opener',em:'🥫',need:200,perfect:'PERFECT CAN OPENER!'},{id:'swan',name:'Swan dive',em:'🦢',need:270,perfect:'GORGEOUS SWAN!'}]
 const track=(n,o)=>{try{if(window.gtag)gtag('event',n,o||{})}catch(e){}}
 
-let state='aim',dive=0,scores=[],kinds=[],t0=performance.now(),pos=.5,raf=0,soundOn=store.get(SOUND)==='1',audio,started=false,rounds=0
+function today(){
+  let y,m,d
+  try{const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());const g=t=>+parts.find(p=>p.type===t).value;y=g('year');m=g('month');d=g('day')}
+  catch(e){const n=new Date();y=n.getFullYear();m=n.getMonth()+1;d=n.getDate()}
+  return Math.round((Date.UTC(y,m-1,d)-Date.UTC(2026,11,20))/864e5)+1
+}
+function conditions(day){
+  const r=rand(day*9973+12345);r();r()
+  const winds=[-.12,-.08,-.05,0,.05,.08,.12],boards=[['Stiff board',1.15],['Standard board',1],['Springy board',.85]]
+  const wind=winds[Math.floor(r()*winds.length)],b=boards[Math.floor(r()*boards.length)],chop=r()<.35?.6:0
+  const strength=Math.abs(wind)>.1?'Gusty':Math.abs(wind)>.06?'Breezy':'Light'
+  const windLabel=wind===0?'Calm air':strength+' wind '+(wind>0?'➡️':'⬅️')
+  const aim=wind===0?'Aim dead center':'Aim '+(wind>0?'right':'left')+' of center'
+  return{center:.5+wind,k:b[1],chop,wind,windLabel,board:b[0],aim,summary:windLabel+' · '+b[0]+(chop?' · Choppy':'')}
+}
+const FREE={center:.5,k:1,chop:0,wind:0,summary:'Free play',aim:'Aim dead center'}
 
 function rand(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
+let state='aim',dive=0,scores=[],kinds=[],t0=performance.now(),pos=.5,raf=0,soundOn=store.get(SOUND)==='1',audio,started=false
+let day=today(),cond=conditions(day),mode='daily',practice=false
+let unlocked=json(STYLES_KEY,['cannonball']),style=store.get(STYLE_KEY)||'cannonball'
+if(unlocked.indexOf(style)<0)style='cannonball'
+function dailyState(){const d=json(DAILY,{});d.scores=d.scores||{};d.streak=d.streak||0;return d}
+function liveStreak(d){return d.last===day||d.last===day-1?d.streak:0}
+function cur(){return mode==='daily'?cond:FREE}
 function pines(){
   const r=rand(42),g=$('#pines');let d=''
   for(let x=-1200;x<1800;x+=9+r()*16){
@@ -40,13 +74,13 @@ function fit(){
 }
 function tri(t,period){const u=(t/period)%1;return u<.5?u*2:2-u*2}
 function loop(now){
-  if(state==='aim'){pos=tri((now-t0)/1000,periods[dive]);marker.style.left=(pos*100).toFixed(2)+'%'}
+  if(state==='aim'){const c=cur();let u=tri((now-t0)/1000,periods[Math.min(dive,2)]*c.k);if(c.chop)u=u-c.chop*Math.sin(2*Math.PI*u)/(2*Math.PI);pos=u;marker.style.left=(pos*100).toFixed(2)+'%'}
   raf=requestAnimationFrame(loop)
 }
 
 function grade(p){
-  const d=Math.abs(p-.5)
-  if(d<.04)return{pts:100,label:'PERFECT CANNONBALL!',kind:'perfect'}
+  const d=Math.abs(p-cur().center)
+  if(d<.04)return{pts:100,label:STYLES.find(x=>x.id===style).perfect,kind:'perfect'}
   if(d<.15)return{pts:Math.round(95-(d-.04)/.11*20),label:'Huge splash!',kind:'great'}
   if(d<.30)return{pts:Math.round(70-(d-.15)/.15*25),label:'Nice splash',kind:'good'}
   return{pts:Math.max(10,Math.round(35-(d-.30)/.2*25)),label:'Belly flop! Ouch.',kind:'flop'}
@@ -54,7 +88,7 @@ function grade(p){
 const feet=p=>Math.round(3+p*.27)
 
 function setBear(x,y,rot=0,sx=1,sy=1){bear.setAttribute('transform',`translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${sx},${sy})`)}
-function pose(which){stand.style.display=which==='stand'?'':'none';ball.style.display=which==='ball'?'':'none'}
+function pose(which,leg){stand.style.display=which==='stand'?'':'none';ball.style.display=which==='ball'?'':'none';$('#leg').style.display=leg?'':'none'}
 function anim(ms,step){return new Promise(res=>{const s=performance.now();const f=now=>{const u=Math.min(1,(now-s)/ms);step(u);u<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)})}
 const wait=ms=>new Promise(r=>setTimeout(r,ms))
 const ease=u=>1-Math.pow(1-u,3)
@@ -70,22 +104,27 @@ async function go(){
   title.classList.add('gone');hud.hidden=false
   if(soundOn)boing()
   await anim(160,u=>setBear(BOARD.x,BOARD.y,0,1,1-.12*Math.sin(u*Math.PI)))
-  const flop=g.kind==='flop',sx=BOARD.x,sy=flop?BOARD.y:BOARD.y-40,ex=RING.x,ey=flop?RING.y+8:RING.y,h=flop?110:150
-  if(!flop)pose('ball')
-  await anim(900,u=>{
+  const flop=g.kind==='flop',swan=style==='swan'&&!flop,can=style==='canopener'&&!flop
+  const sx=BOARD.x,sy=flop||swan?BOARD.y:BOARD.y-40,ex=RING.x,ey=flop?RING.y+8:RING.y,h=flop?110:swan?190:150
+  if(can)pose('ball',true);else if(!flop&&!swan)pose('ball')
+  if(soundOn&&!flop)setTimeout(whoosh,300)
+  await anim(swan?1050:900,u=>{
     const x=sx+(ex-sx)*u,y=sy+(ey-sy)*u-4*h*u*(1-u)
-    flop?setBear(x,y,-90*ease(u)):setBear(x,y,560*u)
+    if(flop)setBear(x,y,-90*ease(u))
+    else if(swan)setBear(x,y,170*u*u)
+    else if(can)setBear(x,y,-30+20*Math.sin(u*Math.PI*3))
+    else setBear(x,y,560*u)
   })
-  if(soundOn&&!flop)whoosh()
   bear.style.display='none'
-  splash(g.pts/100,flop)
-  if(soundOn)splashSound(g.pts/100)
+  const vis=swan?.18:g.pts/100
+  splash(vis,flop,can)
+  if(soundOn)splashSound(vis)
   scores.push(g.pts);kinds.push(g.kind);dive++
   updateHud()
-  $('#hint').textContent=dive>=3?'Final splash coming up…':dive===2?'Dive 3 of 3 · last one, fastest marker!':'Dive 2 of 3 · a bit faster now'
+  $('#hint').textContent=hintText()
   if(g.kind==='perfect'||flop)shake(flop?6:10)
   callout.className='callout '+g.kind
-  callout.innerHTML='<span class="em">'+EMOJI[g.kind]+'</span>'+g.label+'<small>'+(flop?'Smack. ':'')+feet(g.pts)+'-ft splash · +'+g.pts+'</small>'
+  callout.innerHTML='<span class="em">'+(swan?'🦢':EMOJI[g.kind])+'</span>'+g.label+'<small>'+(flop?'Smack. ':'')+(swan?'Judges: 10/10 grace. 2-ft splash':feet(g.pts)+'-ft splash')+' · +'+g.pts+'</small>'
   void callout.offsetWidth
   callout.classList.add('show')
   await wait(1250)
@@ -96,6 +135,39 @@ async function go(){
   if(dive>=3)return finish()
   state='aim';t0=performance.now();controls.classList.remove('off');diveBtn.disabled=false
 }
+function hintText(){
+  const pre=mode==='daily'?'Daily #'+day+(practice?' practice':'')+' · ':''
+  if(dive>=3)return 'Final splash coming up…'
+  return pre+'Dive '+(dive+1)+' of 3 · '+(dive===0?cur().aim.toLowerCase():dive===1?'a bit faster now':'last one, fastest!')
+}
+function paintMeter(){
+  const c=cur().center,p=x=>(Math.max(0,Math.min(1,x))*100).toFixed(1)+'%'
+  $('#meter').style.background='linear-gradient(90deg,#d9372c 0 '+p(c-.3)+',#f28a2e '+p(c-.3)+' '+p(c-.15)+',#5fbf5a '+p(c-.15)+' '+p(c-.04)+',#fff3dc '+p(c-.04)+' '+p(c+.04)+',#5fbf5a '+p(c+.04)+' '+p(c+.15)+',#f28a2e '+p(c+.15)+' '+p(c+.3)+',#d9372c '+p(c+.3)+')'
+  const w=cur().wind
+  $('#flag').setAttribute('transform',w===0?'translate(0,-24) scale(.3,1) translate(0,24)':'scale('+((w>0?1:-1)*(.6+Math.abs(w)*3.4)).toFixed(2)+',1)')
+}
+function renderTop(){
+  const d=dailyState(),done=d.last===day&&d.scores[day]!=null,st=liveStreak(d)
+  $('#modeDaily').textContent='☀️ Daily #'+day+(done?' ✓':'')
+  $('#modeDaily').setAttribute('aria-pressed',mode==='daily')
+  $('#modeFree').setAttribute('aria-pressed',mode==='free')
+  const s=STYLES.find(x=>x.id===style)
+  $('#styleBtn').textContent=s.em+' '+s.name+(unlocked.length>1?' ▸':'')
+  $('#sub').textContent=mode==='daily'?(practice?'Practice round. Today’s score: '+d.scores[day]+'. ':'Same lake for everyone today: ')+cond.summary+(st?' · 🔥 '+st:''):'Tap to dive. Stop the marker in the middle for a giant splash.'
+  $('#hint').textContent=hintText()
+  paintMeter();fit()
+}
+function setMode(m){
+  if(state!=='aim'||dive)return
+  mode=m;const d=dailyState();practice=mode==='daily'&&d.last===day&&d.scores[day]!=null
+  t0=performance.now();renderTop()
+}
+function cycleStyle(){
+  if(state!=='aim'||dive)return
+  if(unlocked.length<2){const nx=STYLES.find(x=>unlocked.indexOf(x.id)<0);$('#hint').textContent='Score '+nx.need+' to unlock '+nx.em+' '+nx.name;return}
+  const list=STYLES.filter(x=>unlocked.indexOf(x.id)>=0),i=list.findIndex(x=>x.id===style)
+  style=list[(i+1)%list.length].id;store.set(STYLE_KEY,style);renderTop()
+}
 function shake(px){if(!card.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;card.animate([{transform:'translate(0,0)'},{transform:'translate('+px+'px,'+(-px/2)+'px)'},{transform:'translate('+(-px)+'px,'+(px/3)+'px)'},{transform:'translate('+(px/2)+'px,0)'},{transform:'translate(0,0)'}],{duration:360})}
 
 function updateHud(){
@@ -104,7 +176,7 @@ function updateHud(){
   $('#total').textContent=scores.reduce((a,b)=>a+b,0)+' pts'
 }
 
-function splash(power,flop){
+function splash(power,flop,tilt){
   const parts=[],n=Math.round(10+28*power),G=900
   const col=document.createElementNS(NS,'path');col.setAttribute('fill','#e9fbf6');col.setAttribute('stroke','#12323a');col.setAttribute('stroke-width','2');splashG.append(col)
   const rings=[0,1,2].map(i=>{const e=document.createElementNS(NS,'ellipse');e.setAttribute('cx',RING.x);e.setAttribute('cy',RING.y+4);e.setAttribute('fill','none');e.setAttribute('stroke','#e9fbf6');e.setAttribute('stroke-width',3-i*.6);splashG.prepend(e);return e})
@@ -114,15 +186,15 @@ function splash(power,flop){
     c.setAttribute('fill',i%3?'#e9fbf6':'#9fe1d6');c.setAttribute('stroke','#12323a');c.setAttribute('stroke-width','1.2')
     splashG.append(c)
     const spread=flop?1.6:1
-    parts.push({c,x:RING.x+(Math.random()-.5)*20,y:RING.y,vx:(Math.random()-.5)*(80+200*power)*spread,vy:-(.55+Math.random()*.45)*(flop?160+120*power:200+460*power)})
+    parts.push({c,x:RING.x+(Math.random()-.5)*20,y:RING.y,vx:(Math.random()-.5)*(80+200*power)*spread+(tilt?90*power:0),vy:-(.55+Math.random()*.45)*(flop?160+120*power:200+460*power)})
   }
   const colH=flop?18+20*power:30+190*power,colW=flop?42:16+18*power
   const start=performance.now(),dur=1450
   const f=now=>{
     const t=(now-start)/1000,u=Math.min(1,(now-start)/dur)
     for(const p of parts){const x=p.x+p.vx*t,y=p.y+p.vy*t+.5*G*t*t;p.c.setAttribute('cx',x.toFixed(1));p.c.setAttribute('cy',Math.min(y,RING.y+2).toFixed(1));p.c.style.opacity=y>RING.y?0:1}
-    const k=Math.sin(Math.min(1,u*1.6)*Math.PI),hh=colH*k,ww=colW*(1+u*.6)
-    col.setAttribute('d',`M${RING.x-ww},${RING.y} Q${RING.x-ww*.5},${RING.y-hh*.6} ${RING.x-ww*.25},${RING.y-hh} Q${RING.x},${RING.y-hh*1.12} ${RING.x+ww*.25},${RING.y-hh} Q${RING.x+ww*.5},${RING.y-hh*.6} ${RING.x+ww},${RING.y}Z`)
+    const k=Math.sin(Math.min(1,u*1.6)*Math.PI),hh=colH*k,ww=colW*(1+u*.6),sk=tilt?hh*.35:0
+    col.setAttribute('d',`M${RING.x-ww},${RING.y} Q${RING.x-ww*.5+sk*.5},${RING.y-hh*.6} ${RING.x-ww*.25+sk},${RING.y-hh} Q${RING.x+sk},${RING.y-hh*1.12} ${RING.x+ww*.25+sk},${RING.y-hh} Q${RING.x+ww*.5+sk*.5},${RING.y-hh*.6} ${RING.x+ww},${RING.y}Z`)
     col.style.opacity=k<.02&&u>.3?0:1
     rings.forEach((e,i)=>{const v=Math.max(0,u-i*.12);e.setAttribute('rx',(20+v*(70+110*power)).toFixed(1));e.setAttribute('ry',(6+v*(18+26*power)).toFixed(1));e.style.opacity=(1-v)*.8})
     if(u<1)requestAnimationFrame(f);else splashG.replaceChildren()
@@ -133,33 +205,61 @@ function splash(power,flop){
 const ratings=[[285,'Olympic Bear 🥇','Coach says: frame it.'],[240,'Varsity Splasher','The lifeguard got wet. Nice.'],[180,'Junior Varsity','Solid tuck. Bigger next time.'],[100,'Dock Dipper','Respectable. The ducks noticed.'],[0,'Belly Flop Club','Ouch. The team believes in you.']]
 function finish(){
   state='done'
-  const total=scores.reduce((a,b)=>a+b,0),prev=+store.get(BEST)||0,best=Math.max(prev,total)
-  store.set(BEST,best)
+  const total=scores.reduce((a,b)=>a+b,0)
   const r=ratings.find(x=>total>=x[0])
+  let kicker,bestLine
+  if(mode==='daily'&&!practice){
+    const d=dailyState()
+    if(d.last!==day){d.streak=d.last===day-1?d.streak+1:1;d.last=day}
+    d.scores[day]=total;d.best=Math.max(d.best||0,d.streak)
+    const keep={};Object.keys(d.scores).map(Number).filter(k=>k>day-30).forEach(k=>keep[k]=d.scores[k]);d.scores=keep
+    store.set(DAILY,JSON.stringify(d))
+    kicker='★ DAILY #'+day+' ★';bestLine='🔥 '+d.streak+'-day streak'+(d.best>d.streak?' · best '+d.best:'')+' · new lake tomorrow'
+    track('cannonball_daily',{value:total,day,streak:d.streak})
+  }else if(mode==='daily'){
+    kicker='★ DAILY #'+day+' PRACTICE ★';bestLine='Practice only. Official Daily #'+day+' score: '+dailyState().scores[day]
+  }else{
+    const prev=+store.get(BEST)||0,best=Math.max(prev,total);store.set(BEST,best)
+    kicker='★ FREE PLAY ★';bestLine=total>prev&&prev?'New personal best! (was '+prev+')':'Personal best: '+best
+  }
+  if(!canSave)bestLine+=' · This browser won’t save it. Open in Safari/Chrome to keep streaks.'
+  const fresh=STYLES.filter(x=>total>=x.need&&unlocked.indexOf(x.id)<0)
+  fresh.forEach(x=>{unlocked.push(x.id);track('cannonball_unlock',{style:x.id,value:total})})
+  if(fresh.length)store.set(STYLES_KEY,JSON.stringify(unlocked))
+  const nx=STYLES.find(x=>unlocked.indexOf(x.id)<0)
+  $('#unlock').textContent=fresh.length?'🔓 Unlocked '+fresh.map(x=>x.em+' '+x.name).join(' + ')+'! Tap 🐻 to switch.':nx?'Next unlock: '+nx.em+' '+nx.name+' at '+nx.need+' pts':'All dive styles unlocked.'
+  $('#unlock').className='unlock'+(fresh.length?' new':'')
+  $('#resKicker').textContent=kicker
   $('#finalScore').textContent='0'
   $('#emojis').textContent=kinds.map(k=>EMOJI[k]).join(' ')
   $('#rating').textContent=r[1]
   $('#breakdown').textContent=scores.map((s,i)=>'Dive '+(i+1)+': '+s).join(' · ')+' · '+r[2]
-  $('#best').textContent=total>prev&&prev?'New personal best! (was '+prev+')':'Personal best: '+best
+  $('#best').textContent=bestLine
   $('#shared').textContent='';$('#copybox').hidden=true
-  const f=$('#fact');f.textContent=FACTS[rounds%FACTS.length]+' ';const a=document.createElement('a');a.href=SRC;a.target='_blank';a.rel='noopener';a.textContent='Source';f.append(a)
-  rounds++
+  const fi=(+store.get(FACT_KEY)||0)%FACTS.length,fc=FACTS[fi];store.set(FACT_KEY,fi+1)
+  const f=$('#fact');f.textContent='Real history: '+fc[0]+' ';const a=document.createElement('a');a.href=fc[1];a.target='_blank';a.rel='noopener';a.textContent='Source';f.append(a)
+  $('#again').textContent=mode==='daily'&&!practice?'Free play':'Dive again'
   controls.hidden=true;result.hidden=false;callout.classList.remove('show')
   result.classList.remove('pop');void result.offsetWidth;result.classList.add('pop')
   const el=$('#finalScore'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
   if(reduce)el.textContent=total
   else anim(700,u=>{el.textContent=Math.round(total*ease(u))}).then(()=>{if(soundOn)fanfare(total)})
   try{$('#again').focus({preventScroll:true})}catch(e){}
-  track('cannonball_finish',{value:total,rating:r[1]})
+  track('cannonball_finish',{value:total,rating:r[1],mode:mode+(practice?'_practice':'')})
 }
 function restart(){
+  const wasOfficial=mode==='daily'&&!practice
   dive=0;scores=[];kinds=[];updateHud();result.hidden=true;controls.hidden=false;controls.classList.remove('off');diveBtn.disabled=false
-  $('#hint').textContent='Dive 1 of 3 · stop the marker in the middle';state='aim';t0=performance.now()
+  title.classList.remove('gone');hud.hidden=true;state='aim'
+  const nd=today();if(nd!==day){day=nd;cond=conditions(day)}
+  setMode(wasOfficial?'free':mode)
   track('cannonball_replay')
 }
 function shareText(){
-  const total=scores.reduce((a,b)=>a+b,0)
-  return '🐻 Lake Olympia Cannonball '+total+'/300\n'+kinds.map(k=>EMOJI[k]).join('')+' '+$('#rating').textContent+'\n'+location.origin+location.pathname
+  const total=scores.reduce((a,b)=>a+b,0),d=dailyState(),st=liveStreak(d),em=kinds.map(k=>EMOJI[k]).join('')
+  const url=location.origin+location.pathname
+  if(mode==='daily'&&!practice)return '🐻 Lake Olympia Cannonball · Daily #'+day+'\n'+em+' '+total+'/300\n🔥 '+st+'-day streak · '+cond.windLabel+'\n'+url
+  return '🐻 Lake Olympia Cannonball · '+(mode==='daily'?'Daily #'+day+' practice':'Free play')+'\n'+em+' '+total+'/300 · '+$('#rating').textContent+'\n'+(d.scores[day]!=null?'☀️ Daily #'+day+': '+d.scores[day]+' · 🔥 '+st+'-day streak':'☀️ Daily #'+day+' is waiting')+'\n'+url
 }
 function legacyCopy(text){
   const box=$('#copybox');box.value=text;box.hidden=false
@@ -196,11 +296,14 @@ if(window.PointerEvent)card.addEventListener('pointerdown',onCard)
 else{card.addEventListener('touchstart',onCard,{passive:false});card.addEventListener('mousedown',onCard)}
 addEventListener('keydown',e=>{if((e.code==='Space'||e.key==='Enter')&&state==='aim'&&!(e.target.closest&&e.target.closest('a,button,textarea'))){e.preventDefault();go()}})
 $('#again').addEventListener('click',restart)
+$('#modeDaily').addEventListener('click',()=>setMode('daily'))
+$('#modeFree').addEventListener('click',()=>setMode('free'))
+$('#styleBtn').addEventListener('click',cycleStyle)
 $('#share').addEventListener('click',share)
 $('#sound').addEventListener('click',()=>{soundOn=!soundOn;store.set(SOUND,soundOn?'1':'0');renderSound();if(soundOn)tone(660,.12,.06)})
 addEventListener('resize',fit)
 if(window.ResizeObserver)new ResizeObserver(fit).observe(card)
 
-pines();fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);renderSound();updateHud();raf=requestAnimationFrame(loop)
-window.__cannonball={get state(){return state},get pos(){return pos},get scores(){return scores.slice()},shareText}
+pines();{const d=dailyState();if(d.last===day&&d.scores[day]!=null)mode='free'}renderTop();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);renderSound();updateHud();raf=requestAnimationFrame(loop)
+window.__cannonball={get state(){return state},get pos(){return pos},get center(){return cur().center},get mode(){return mode},get practice(){return practice},get day(){return day},get unlocked(){return unlocked.slice()},get style(){return style},cond:()=>cond,conditions,shareText,setMode}
 })()

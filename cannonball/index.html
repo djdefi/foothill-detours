@@ -114,6 +114,7 @@
       <rect x="34" y="174" width="84" height="10" rx="2" fill="url(#wood)" stroke="#2a170c" stroke-width="2.4"/>
       <rect x="104" y="171" width="92" height="7" rx="3" fill="#e7c089" stroke="#2a170c" stroke-width="2.4"/>
       <ellipse cx="75" cy="338" rx="44" ry="6" fill="#bff0e6" opacity=".35"/>
+      <g transform="translate(38,162)"><path d="M0,0 V-30" stroke="#2a170c" stroke-width="2.6" stroke-linecap="round"/><path id="flag" d="M0,-30 L24,-24 L0,-18Z" fill="#d9372c" stroke="#2a170c" stroke-width="1.6" stroke-linejoin="round"/></g>
     </g>
 
     <g id="splash"></g>
@@ -138,6 +139,7 @@
         <circle r="25" fill="none" stroke="#2a170c" stroke-width="3"/>
         <circle cx="-9" cy="8" r="9" fill="#8a5631" stroke="#2a170c" stroke-width="2.6"/>
         <circle cx="10" cy="8" r="9" fill="#8a5631" stroke="#2a170c" stroke-width="2.6"/>
+        <g id="leg" style="display:none"><rect x="-6" y="-4" width="12" height="40" rx="6" fill="#8a5631" stroke="#2a170c" stroke-width="2.6" transform="translate(12,10) rotate(-115)"/></g>
         <path d="M-22,-2 Q0,14 22,-2" fill="none" stroke="#2a170c" stroke-width="10" stroke-linecap="round"/>
         <path d="M-22,-2 Q0,14 22,-2" fill="none" stroke="#8a5631" stroke-width="5.5" stroke-linecap="round"/>
         <use href="#head" transform="translate(4,-24) scale(.92)"/>
@@ -149,7 +151,12 @@
     <div class="title" id="title">
       <p class="kicker">★ LAKE OLYMPIA ★</p>
       <h1>CANNONBALL!</h1>
-      <p class="sub">Tap to dive. Stop the marker in the middle for a giant splash.</p>
+      <p class="sub" id="sub">Tap to dive. Stop the marker in the middle for a giant splash.</p>
+      <div class="chips" id="chips">
+        <button type="button" class="chip" id="modeDaily" aria-pressed="true">☀️ Daily</button>
+        <button type="button" class="chip" id="modeFree" aria-pressed="false">🎯 Free play</button>
+        <button type="button" class="chip style" id="styleBtn" aria-label="Change dive style">🐻 Cannonball</button>
+      </div>
     </div>
     <div class="hud" id="hud" hidden>
       <span id="diveNo">Dive 1 of 3</span>
@@ -165,12 +172,13 @@
     </div>
 
     <div class="result" id="result" hidden>
-      <p class="kicker">★ FINAL SPLASH ★</p>
+      <p class="kicker" id="resKicker">★ FINAL SPLASH ★</p>
       <p class="score"><b id="finalScore">0</b><small>/ 300</small></p>
       <p class="emojis" id="emojis" aria-hidden="true"></p>
       <p class="rating" id="rating"></p>
       <p class="breakdown" id="breakdown"></p>
       <p class="best" id="best"></p>
+      <p class="unlock" id="unlock"></p>
       <div class="row">
         <button class="dive small" id="again" type="button">Dive again</button>
         <button class="ghost" id="share" type="button">Share result ↗</button>

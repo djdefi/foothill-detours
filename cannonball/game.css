@@ -74,3 +74,10 @@ h1{margin:2px 0 4px;font-weight:900;font-size:clamp(36px,10.6vw,84px);line-heigh
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .topdeal{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 8px;padding:4px 12px;min-height:40px;box-sizing:border-box;background:#fff3dc;color:#1c1410;border-radius:14px;font:600 14px/1.2 system-ui,sans-serif;text-decoration:none}.topdeal img{border-radius:4px;background:#fff}.topdeal b{background:#ffc83a;padding:1px 5px;border-radius:5px}.topdeal{max-width:980px;width:calc(100% - 20px)}
 .topdeal span{white-space:nowrap}@media(max-width:400px){.topdeal{font-size:13px;gap:8px}}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px}
+.chip{min-height:34px;padding:4px 11px;border-radius:999px;border:2px solid #12323a;background:rgba(255,243,220,.75);color:#12323a;font-weight:800;font-size:13px;white-space:nowrap}
+.chip[aria-pressed=true]{background:#12323a;color:var(--cream)}
+.chip.style{background:var(--sun);border-color:#12323a}
+.unlock{margin:4px 0 0;font-size:13.5px;font-weight:800;color:var(--sun)}.unlock.new{font-size:15px;animation:pop .5s .5s both cubic-bezier(.16,1,.3,1)}
+@media (max-height:640px){.chips{margin-top:4px}.chip{min-height:30px;padding:2px 9px;font-size:12px}}
+@media (max-height:640px){.breakdown,.best{font-size:12.5px;line-height:1.3}.unlock,.unlock.new{font-size:12.5px}.rating{font-size:20px}}
