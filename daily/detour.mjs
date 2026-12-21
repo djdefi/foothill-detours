@@ -70,39 +70,28 @@ map.onpointerup=e=>{
 map.onwheel=e=>{if(z===1&&!e.ctrlKey)return;e.preventDefault();let r=map.getBoundingClientRect();zoom(z*(e.deltaY<0?1.2:.8),e.clientX-r.left,e.clientY-r.top)}
 if(window.ResizeObserver)new ResizeObserver(transform).observe(map);else addEventListener('resize',transform)
 if(!window.PointerEvent)map.addEventListener('click',e=>{if(!rounds)return;const r=$('#world').getBoundingClientRect();pickAt((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)})
-let cells=[],centers=[],target,aim=[.5,.5]
-function atlas(){
- centers=data.stops.map(p=>xy(p).map(v=>v*1000))
- // Voronoi bisectors partition the atlas by nearest named landmark.
- cells=centers.map(([x,y],i)=>{
- let poly=[[0,0],[1000,0],[1000,1000],[0,1000]]
- centers.forEach(([u,v],j)=>{
- if(i===j)return
- const side=([a,b])=>(a-(u+x)/2)*(u-x)+(b-(v+y)/2)*(v-y)
- const out=[]
- poly.forEach((a,k)=>{
- let b=poly[(k+1)%poly.length],m=side(a),n=side(b)
- if(m<=0)out.push(a)
- if((m>0)!==(n>0))out.push(a.map((c,l)=>c+(b[l]-c)*m/(m-n)))
- })
- poly=out
- })
- return 'M'+poly.map(p=>p.map(v=>v.toFixed(2)).join(' ')).join('L')+'Z'
- })
-}
+let centers=[],target,aim=[.5,.5],nearMiss=-1
+function atlas(){centers=data.stops.map(p=>xy(p).map(v=>v*1000))}
+const unit=()=>1000/(map.clientWidth*z),reach=30
 function pickAt(x,y){
  if(end)return
  if(mode==='practice'&&reveal&&!peek)retry()
- aim=[x,y];let min=Infinity,idx=-1
+ let min=Infinity,idx=-1
  centers.forEach(([u,v],j)=>{let d=(x*1000-u)**2+(y*1000-v)**2;if(d<min){min=d;idx=j}})
- choose(idx)
+ // Only snap to a dot the player could have meant; a far tap picks nothing.
+ if(Math.sqrt(min)/unit()>reach)return choose(-1,true)
+ aim=xy(stop(idx));choose(idx)
 }
 map.onkeydown=e=>{
  if(end)return
  if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat&&!reveal&&selected>=0)commit();return}
  if(e.key.indexOf('Arrow')!==0)return
- e.preventDefault();let k=(e.shiftKey?.003:.018)/z
- pickAt(...aim.map((v,j)=>Math.min(1,Math.max(0,v+k*((e.key===(j?'ArrowDown':'ArrowRight'))-(e.key===(j?'ArrowUp':'ArrowLeft')))))))
+ e.preventDefault();const dir={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key],[ax,ay]=aim.map(v=>v*1000)
+ if(selected<0){pickAt(...aim);if(selected>=0)return}
+ // Arrow keys hop to the nearest dot in that direction.
+ let best=-1,score=Infinity
+ centers.forEach(([u,v],j)=>{if(j===selected)return;const along=(u-ax)*dir[0]+(v-ay)*dir[1],side=Math.abs((u-ax)*dir[1]-(v-ay)*dir[0]);if(along<=.5)return;const s=along+2*side;if(s<score){score=s;best=j}})
+ if(best>=0){aim=xy(stop(best));choose(best)}
 }
 const list=()=>rounds[index].list,pts=()=>pins.map((x,i)=>rounds[i].list[x].reward),sum=()=>pts().reduce((a,b)=>a+b,0)
 const palette=['#27786a','#2768ae','#843d9a','#c77504'],ink=p=>p&&p.valid?palette[p.tier]:'#b73d24'
@@ -110,13 +99,25 @@ const stop=i=>data.stops[i],name=i=>stop(i).name+(stop(i).historical?' · histor
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])
 const tellUs=' · <a href="https://www.facebook.com/profile.php?id=61597370147258" target="_blank" rel="noopener">Think we got this wrong? Tell us</a>'
 function paint(){
- const root=$('#markers')
- let shapes=cells.map((d,i)=>{
- const p=list()[i],active=selected===i,show=reveal&&p.valid&&(mode!=='practice'||peek||i===selected)
- return '<path d="'+d+'" fill="'+(show?ink(p):active?'#f8b440':'none')+'" fill-opacity="'+(show?.52:.45)+'" stroke="'+(show?ink(p):'#355739')+'" stroke-opacity="'+(show?.88:.35)+'" stroke-width="'+(show?2:1.25)/z+'"/>'
- }).join('')
- if(selected>=0)shapes+='<path d="'+cells[selected]+'" fill="none" stroke="'+(reveal?ink(list()[selected]):'#c04c20')+'" stroke-width="'+4/z+'"/>'
- html('#line',shapes)
+ const root=$('#markers'),u=unit(),w=map.clientWidth,view=[-tx/(w*z)*1000,-ty/(w*z)*1000,1000/z]
+ const seen=([x,y])=>x>view[0]-20*u&&x<view[0]+view[2]+20*u&&y>view[1]-20*u&&y<view[1]+view[2]+20*u
+ let dots='',ring='',labels=[],boxes=[]
+ if(nearMiss>=0&&reveal&&selected>=0){const [a,b]=centers[selected],[c,d]=centers[nearMiss];dots+='<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="#173d37" stroke-width="'+2*u+'" stroke-dasharray="'+5*u+' '+4*u+'"/>'}
+ centers.forEach((c,i)=>{
+ if(!seen(c))return
+ const p=list()[i],show=reveal&&p.valid&&(mode!=='practice'||peek||i===selected),big=i===selected||i===nearMiss
+ dots+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+(show?5.5:4)*u+'" fill="'+(show?ink(p):reveal?'#7b857c':'#203e65')+'" fill-opacity="'+(reveal&&!show?.55:.9)+'" stroke="#fffdf4" stroke-width="'+1.5*u+'"/>'
+ if(big)ring+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+11*u+'" fill="none" stroke="'+(i===nearMiss?palette[0]:reveal?ink(p):'#c04c20')+'" stroke-width="'+3*u+'"/>'
+ })
+ // Labels: famous places first, skipping any that would overlap.
+ if(!(hard&&!reveal)){
+ const order=centers.map((c,i)=>i).filter(i=>seen(centers[i])&&i!==selected&&(z>=1.5||stop(i).fame>=2)).sort((a,b)=>(stop(b).fame-stop(a).fame)||a-b)
+ if(nearMiss>=0)order.unshift(nearMiss)
+ order.forEach(i=>{const [x,y]=centers[i],n=stop(i).name,wd=(n.length*6.9+8)*u,h=15*u,bx=[x-wd/2,y-h-6*u,x+wd/2,y-6*u]
+ if(boxes.some(o=>bx[0]<o[2]&&bx[2]>o[0]&&bx[1]<o[3]&&bx[3]>o[1]))return
+ boxes.push(bx);labels.push('<text x="'+x+'" y="'+(y-8*u)+'" font-size="'+12*u+'">'+esc(n)+'</text>')})
+ }
+ html('#line',dots+ring+'<g class="names" stroke-width="'+3.5*u+'">'+labels.join('')+'</g>')
  root.innerHTML=''
  if(selected<0)return
  const [x,y]=aim
@@ -136,15 +137,15 @@ function label(){
  return (mode==='replay'?'Replay · ':carry?'Finishing '+date(day)+' · ':'')+'Clue '+(index+1)+' of 5'+(index===4?' · Lost places':'')+(challenged()?' · Beat '+fmt(rival[1]):'')
 }
 function next(){
- index=pins.length;selected=-1;reveal=false;peek=false;aim=[.5,.5];zoom(1);hud();document.body.classList.remove('reveal')
+ index=pins.length;selected=-1;nearMiss=-1;reveal=false;peek=false;aim=[.5,.5];zoom(1);hud();document.body.classList.remove('reveal')
  txt('#round',label());txt('#title',rounds[index].title);txt('#sub',rounds[index].hint);html('#key','')
  act.innerHTML='<button class="cta" id="go" disabled>Drop pin</button>';$('#go').onclick=commit;choose(-1);window.scrollTo(0,0)
 }
-function choose(i){
+function choose(i,far){
  selected=i;paint()
  if(reveal){if(!end)detail(i);return}
  const hide=hard&&i>=0
- panel.innerHTML='<small>'+(i<0?(hard?'Hard mode · names hidden':mode==='practice'?'Practice · no points':'Rarer answers earn more'):'Your pin · tap to move')+'</small><b>'+(i<0?'Tap anywhere on the map':hide?'Hidden place':esc(name(i)))+'</b>'
+ panel.innerHTML='<small>'+(far?'Too far from a dot':i<0?(hard?'Hard mode · names hidden':mode==='practice'?'Practice · no points':'Rarer answers earn more'):'Your pin · tap a dot to move')+'</small><b>'+(far?'No place here, tap a dot':i<0?'Tap a dot on the map':hide?'Hidden place':esc(name(i)))+'</b>'
  $('#go').disabled=i<0
 }
 function detail(i){
@@ -181,6 +182,7 @@ function fieldNote(p){
  return (/^[aeiou]/.test(kind)?'An ':'A ')+kind+' on USGS topo maps, '+(miles<.3?'in central '+place:miles.toFixed(1)+' mi '+dir+' of '+place)+'.'
 }
 const dist=(a,b)=>Math.hypot(stop(a).lat-stop(b).lat,(stop(a).lon-stop(b).lon)*.775)
+const way=(a,b)=>{const p=stop(a),q=stop(b),mi=measure(...xy(q),p,0).d,k=Math.round(Math.atan2((q.lon-p.lon)*.775,q.lat-p.lat)*4/Math.PI);return (mi<.1?'right next to it':(mi<1?mi.toFixed(1):Math.round(mi))+' mi '+['north','northeast','east','southeast','south','southwest','west','northwest'][(k+8)%8])}
 function commit(){
  if(reveal||selected<0)return
  reveal=true;pins.push(selected)
@@ -199,10 +201,11 @@ function commit(){
   $('#again').onclick=retry;$('#all').onclick=showPractice
   return
  }
- txt('#title',p.valid?tiers[p.tier]+'  +'+p.reward:'Missed this one')
+ txt('#title',p.valid?tiers[p.tier]+'  +'+p.reward:'Not this one')
  const close=q.ids.slice().sort((a,b)=>dist(a,selected)-dist(b,selected))[0]
- html('#sub','<b>'+esc(name(selected))+'</b> · '+esc(fieldNote(s))+(p.valid?'':' Not a match. Closest answer: '+esc(name(close))+'.')+source)
- peek=true;key(index);detail(selected)
+ nearMiss=p.valid?-1:close
+ html('#sub',(p.valid?'':'Nearest answer: <b>'+esc(name(close))+'</b>, '+way(selected,close)+'. It’s circled on the map.<br>')+'<b>'+esc(name(selected))+'</b> · '+esc(fieldNote(s))+source)
+ peek=true;key(index);detail(selected);paint()
  if(mode==='practice')return practiceActions()
  act.innerHTML='<button id="all">'+q.ids.length+' answers</button><button class="cta" id="advance">'+(index===4?'Finish':'Next')+' →</button>'
  $('#all').onclick=()=>answers(index);$('#advance').onclick=index===4?()=>finish(true):next
@@ -226,7 +229,7 @@ function stats(){
  return {rows,streak,best:Math.max.apply(null,[0].concat(rows.map(r=>r[1]))),gold:rows.reduce((s,r)=>s+r[2],0)}
 }
 function finish(fresh){
- end=reveal=true;document.body.classList.remove('reveal');document.body.classList.add('finish');index=4;selected=pins[4];aim=xy(stop(selected));zoom(1);paint();hud();html('#key','')
+ end=reveal=true;nearMiss=-1;document.body.classList.remove('reveal');document.body.classList.add('finish');index=4;selected=pins[4];aim=xy(stop(selected));zoom(1);paint();hud();html('#key','')
  const s=stats(),gems=pts().filter(v=>v===100).length
  if(fresh&&mode==='daily')track('detour_finish',{value:sum(),gems:gems,hard:hard});if(fresh&&mode==='replay')track('detour_finish',{value:sum(),gems:gems,mode:'replay'})
  txt('#round',mode==='replay'?'Replay · '+date(day)+' · not scored':'Route complete · '+s.streak+' day streak')
@@ -292,8 +295,8 @@ function passport(){
  modal('<small>Explorer passport</small><h2>'+alias()+'</h2><p class="hint">'+(local?'Your trail name and routes are saved in this browser on this device. Nothing is sent to a server.':'This browser is blocking storage. Your route is kept while this tab is open, but not after you leave. Open the game in Safari or Chrome to keep a streak.')+'</p><div class="stats"><div><b>'+s.rows.length+'</b>Routes</div><div><b>'+s.streak+'</b>Day streak</div><div><b>'+fmt(s.best)+'</b>Best</div></div><h3>Field stamps</h3>'+[[s.rows.length,'First detour','Finish a route'],[s.gold,'Off the map','Find a hidden gem'],[s.streak>=3,'Regular','Play three days in a row'],[s.best===500,'Trail master','Score 500']].map(([ok,label,goal])=>'<div class="stamp '+(ok?'earned':'')+'">'+(ok?'✓ ':'○ ')+label+' · '+goal+'</div>').join('')+(s.rows.length?'<h3>Recent routes</h3>'+s.rows.slice(0,7).map(([d,n,g])=>'<div class="rank">'+date(d)+'<span>'+g+' hidden gems</span>'+fmt(n)+'</div>').join(''):''))
 }
 function toggleHard(){hard=!hard;save('detour.hard',hard?'1':'0');status();if(rounds&&!reveal&&!end)choose(selected);else if(rounds)paint()}
-$('#how').onclick=()=>modal('<h2>Find the overlooked answer</h2><p>Each clue has several answers. Tap anywhere to select the nearest atlas place. Its name shows above your pin. Move the pin until you’re happy, then drop it. The less obvious your correct pick, the more you earn.</p>'+tiers.map((t,i)=>'<div class="rank"><b style="color:'+palette[i]+'">'+t+'</b>+'+(i+1)*25+' pts</div>').join('')+'<p>After each pin you see every answer, grouped by rarity, and a sourced fact about your pick.</p><p><b>Practice</b> gives you a clue from any day with unlimited tries. <b>Past days</b> lets you replay the last 30 routes. Neither counts toward your scores. <b>Hard mode</b> hides place names until you drop the pin.</p><p>Pinch or use + to zoom, drag to pan. Arrow keys move the pin, Shift takes smaller steps and Enter confirms. A new route opens at midnight Pacific. A route you started before midnight stays open until you finish it.</p>')
-$('#about').onclick=()=>modal('<h2>Western Nevada County</h2><p>Each outlined patch selects its nearest atlas landmark. These are game regions, not official boundaries. The illustrated map includes nearby foothills. Old sites may be approximate or on private land.</p><p>Our atlas includes TopoQuest features. Source links appear after each pick. Rarity is an editorial estimate.</p>')
+$('#how').onclick=()=>modal('<h2>Find the overlooked answer</h2><p>Each clue has several answers. Every dot is a place you can pick. Tap a dot and its name shows above your pin. Tap another dot to move it, then drop it. Zoom in to see more names. The less obvious your correct pick, the more you earn.</p>'+tiers.map((t,i)=>'<div class="rank"><b style="color:'+palette[i]+'">'+t+'</b>+'+(i+1)*25+' pts</div>').join('')+'<p>After each pin you see every answer, grouped by rarity, and a sourced fact about your pick.</p><p><b>Practice</b> gives you a clue from any day with unlimited tries. <b>Past days</b> lets you replay the last 30 routes. Neither counts toward your scores. <b>Hard mode</b> hides place names until you drop the pin.</p><p>Pinch or use + to zoom, drag to pan. Arrow keys move the pin, Shift takes smaller steps and Enter confirms. A new route opens at midnight Pacific. A route you started before midnight stays open until you finish it.</p>')
+$('#about').onclick=()=>modal('<h2>Western Nevada County</h2><p>Each dot is an atlas place. A tap picks the nearest dot, and only if it is close. The illustrated map includes nearby foothills. Old sites may be approximate or on private land.</p><p>Our atlas includes TopoQuest features. Source links appear after each pick. Rarity is an editorial estimate.</p>')
 $('#me').onclick=$('#sync').onclick=passport;$('#ranks').onclick=()=>board()
 $('#practice').onclick=()=>{if(data)practice()};$('#past').onclick=()=>{if(data)pastDays()};$('#hard').onclick=toggleHard
 status()
