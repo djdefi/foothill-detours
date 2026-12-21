@@ -257,7 +257,7 @@ function restart(){
 }
 function shareText(){
   const total=scores.reduce((a,b)=>a+b,0),d=dailyState(),st=liveStreak(d),em=kinds.map(k=>EMOJI[k]).join('')
-  const url=location.origin+location.pathname
+  const url='https://foothill.lessq.ing/cannonball/'
   if(mode==='daily'&&!practice)return '🐻 Lake Olympia Cannonball · Daily #'+day+'\n'+em+' '+total+'/300\n🔥 '+st+'-day streak · '+cond.windLabel+'\n'+url
   return '🐻 Lake Olympia Cannonball · '+(mode==='daily'?'Daily #'+day+' practice':'Free play')+'\n'+em+' '+total+'/300 · '+$('#rating').textContent+'\n'+(d.scores[day]!=null?'☀️ Daily #'+day+': '+d.scores[day]+' · 🔥 '+st+'-day streak':'☀️ Daily #'+day+' is waiting')+'\n'+url
 }
