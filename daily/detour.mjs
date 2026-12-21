@@ -136,7 +136,7 @@ function commit(){
  txt('#round','Clue '+(index+1)+' · '+q.title)
  txt('#title',p.valid?tiers[p.tier]+'  +'+p.reward:'Missed this one')
  $('#title').style.setProperty('--result',ink(p))
- html('#sub',name(selected)+' · '+(p.valid?fieldNote(s):s.kind+'. One match was '+name(q.ids[0])+'.')+' <a href="'+(s.story||s.src)+'" target="_blank" rel="noopener">Source ↗</a>')
+ html('#sub',name(selected)+' · '+(p.valid?fieldNote(s):s.kind+'. One match was '+name(q.ids[0])+'.')+' <a href="'+(s.story||s.src)+'" target="_blank" rel="noopener">Source ↗</a> · <a href="https://www.facebook.com/profile.php?id=61597370147258" target="_blank" rel="noopener">Think we got this wrong? Tell us</a>')
  detail(selected)
  act.innerHTML='<button id="all">'+q.ids.length+' answers</button><button class="cta" id="advance">'+(index===4?'Finish':'Next')+' →</button>'
  $('#all').onclick=()=>answers(index);$('#advance').onclick=index===4?finish:next
