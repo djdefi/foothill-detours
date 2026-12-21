@@ -7,7 +7,19 @@
       "note": "The bridge was built in 1862 on a toll route serving the mines.",
       "src": "https://en.wikipedia.org/wiki/Bridgeport_Covered_Bridge",
       "art": "Yuba",
-      "kind": "Covered bridge"
+      "kind": "Covered bridge",
+      "tags": [
+        "bridge",
+        "chl",
+        "crossing",
+        "nrhp",
+        "park",
+        "river",
+        "state-park",
+        "swim-spot",
+        "syrsp"
+      ],
+      "fame": 3
     },
     {
       "name": "Purdon Crossing",
@@ -16,7 +28,17 @@
       "note": "This point is just above the crossing, where the USGS recorded the South Yuba.",
       "src": "https://waterqualitydata.epa.gov/provider/NWIS/USGS-CA/USGS-391938121022901/",
       "art": "Yuba",
-      "kind": "River crossing"
+      "kind": "River crossing",
+      "tags": [
+        "bridge",
+        "crossing",
+        "park",
+        "river",
+        "state-park",
+        "swim-spot",
+        "syrsp"
+      ],
+      "fame": 2
     },
     {
       "name": "Edwards Crossing",
@@ -25,7 +47,17 @@
       "note": "Follow the South Yuba upstream from Purdon and you’ll reach Edwards Crossing.",
       "src": "https://topoquest.com/place/california/crossing/edwards-crossing/1658476",
       "art": "Yuba",
-      "kind": "River crossing"
+      "kind": "River crossing",
+      "tags": [
+        "bridge",
+        "crossing",
+        "park",
+        "river",
+        "state-park",
+        "swim-spot",
+        "syrsp"
+      ],
+      "fame": 2
     },
     {
       "name": "Old Highway 49 Bridge",
@@ -34,7 +66,17 @@
       "note": "The old arch crossing survives beside its replacement over the South Yuba.",
       "src": "https://historicbridges.org/b_h_fipsm.php?bsearch=06057",
       "art": "Yuba",
-      "kind": "Bridge"
+      "kind": "Bridge",
+      "tags": [
+        "bridge",
+        "crossing",
+        "park",
+        "river",
+        "state-park",
+        "swim-spot",
+        "syrsp"
+      ],
+      "fame": 2
     },
     {
       "name": "Lake Vera",
@@ -43,7 +85,13 @@
       "note": "The reservoir sits just north of Nevada City, south of the river.",
       "src": "https://topoquest.com/map/usgs-24k/california/nevada-city/31617",
       "art": "Roadster",
-      "kind": "Reservoir"
+      "kind": "Reservoir",
+      "tags": [
+        "lake",
+        "reservoir",
+        "water"
+      ],
+      "fame": 1
     },
     {
       "name": "Malakoff Diggins",
@@ -52,7 +100,18 @@
       "note": "Look northeast of Nevada City, across the South Yuba. This pin represents the historic park.",
       "src": "https://topoquest.com/place/california/park/malakoff-diggins-state-historic-park/1662456",
       "art": "Roadster",
-      "kind": "State historic park"
+      "kind": "State historic park",
+      "tags": [
+        "chl",
+        "hydraulic",
+        "malakoff-shp",
+        "mine",
+        "museum",
+        "nrhp",
+        "park",
+        "state-park"
+      ],
+      "fame": 3
     },
     {
       "name": "Scotts Flat Dam",
@@ -61,7 +120,18 @@
       "note": "The dam marks the western end of the reservoir east of Nevada City.",
       "src": "https://www.anyplaceamerica.com/directory/ca/nevada-county-06057/dams/scotts-flat-61-018-dam-1663487/",
       "art": "Roadster",
-      "kind": "Dam"
+      "kind": "Dam",
+      "tags": [
+        "campground",
+        "creek",
+        "dam",
+        "lake",
+        "park",
+        "reservoir",
+        "swim-spot",
+        "water"
+      ],
+      "fame": 2
     },
     {
       "name": "Rollins Reservoir",
@@ -70,7 +140,16 @@
       "note": "The reservoir follows the Bear River. This pin marks its mapped reference point.",
       "src": "https://topoquest.com/place/california/reservoir/rollins-reservoir/265554",
       "art": "Roadster",
-      "kind": "Reservoir"
+      "kind": "Reservoir",
+      "tags": [
+        "dam",
+        "lake",
+        "reservoir",
+        "river",
+        "swim-spot",
+        "water"
+      ],
+      "fame": 2
     },
     {
       "name": "Round Mountain",
@@ -79,7 +158,11 @@
       "note": "The summit sits between Nevada City and Edwards Crossing.",
       "src": "https://topoquest.com/place/california/summit/round-mountain/1659791",
       "art": "Roadster",
-      "kind": "Summit"
+      "kind": "Summit",
+      "tags": [
+        "summit"
+      ],
+      "fame": 1
     },
     {
       "name": "Hirschman Pond",
@@ -88,7 +171,15 @@
       "note": "This pond sits in the old Hirschman Diggins, a hydraulic gold mine worked from the 1860s until about 1900, northwest of downtown Nevada City.",
       "src": "https://nevadacountylandmarks.wordpress.com/2021/01/22/whats-in-a-name-hirschmans-pond/",
       "art": "Roadster",
-      "kind": "Mine site"
+      "kind": "Mine site",
+      "tags": [
+        "hydraulic",
+        "lake",
+        "mine",
+        "trail",
+        "water"
+      ],
+      "fame": 1
     },
     {
       "name": "Chicago Park",
@@ -97,7 +188,14 @@
       "note": "This community west of Rollins Reservoir was once called Storms Station.",
       "src": "https://en.wikipedia.org/wiki/Chicago_Park,_California",
       "art": "Roadster",
-      "kind": "Community"
+      "kind": "Community",
+      "tags": [
+        "narrow-gauge",
+        "open-school",
+        "school",
+        "settlement"
+      ],
+      "fame": 2
     },
     {
       "name": "Rough and Ready",
@@ -106,7 +204,14 @@
       "note": "Heading west from Grass Valley, you reach Rough and Ready before Penn Valley.",
       "src": "https://en.wikipedia.org/wiki/Rough_and_Ready,_California",
       "art": "Roadster",
-      "kind": "Community"
+      "kind": "Community",
+      "tags": [
+        "chl",
+        "gold-rush-town",
+        "mining-town",
+        "settlement"
+      ],
+      "fame": 3
     },
     {
       "name": "You Bet",
@@ -115,7 +220,16 @@
       "note": "Yes, that’s the name. It sits east of Grass Valley, just south of the old Red Dog townsite.",
       "src": "https://en.wikipedia.org/wiki/You_Bet,_California",
       "art": "Roadster",
-      "kind": "Community"
+      "kind": "Community",
+      "tags": [
+        "former-settlement",
+        "gold-rush-town",
+        "hydraulic",
+        "mining-town",
+        "school",
+        "settlement"
+      ],
+      "fame": 2
     },
     {
       "name": "North San Juan",
@@ -124,7 +238,15 @@
       "note": "Highway 49 reaches this community north of the South Yuba.",
       "src": "https://topoquest.com/place/california/populated-place/north-san-juan/1659251",
       "art": "Roadster",
-      "kind": "Community"
+      "kind": "Community",
+      "tags": [
+        "church",
+        "gold-rush-town",
+        "hydraulic",
+        "mining-town",
+        "settlement"
+      ],
+      "fame": 2
     },
     {
       "name": "French Corral",
@@ -133,7 +255,15 @@
       "note": "This foothill community lies northeast of the Bridgeport crossing.",
       "src": "https://edits.nationalmap.gov/apps/gaz-domestic/public/search/names/260372",
       "art": "Roadster",
-      "kind": "Community"
+      "kind": "Community",
+      "tags": [
+        "former-settlement",
+        "gold-rush-town",
+        "hydraulic",
+        "mining-town",
+        "settlement"
+      ],
+      "fame": 2
     },
     {
       "name": "Nevada Theatre",
@@ -142,7 +272,13 @@
       "note": "The Broad Street theatre opened in 1865. Mark Twain appeared on its stage.",
       "src": "https://nevadatheatre.com/about.html",
       "art": "Broad",
-      "kind": "Theatre"
+      "kind": "Theatre",
+      "tags": [
+        "chl",
+        "nrhp",
+        "theatre"
+      ],
+      "fame": 3
     },
     {
       "name": "Nevada County Airport",
@@ -151,7 +287,11 @@
       "note": "Look east of Grass Valley. The local Loma Rica airfield once served flights carrying gold to the Mint.",
       "src": "https://www.airnav.com/airport/kgoo",
       "art": "Air",
-      "kind": "Airport"
+      "kind": "Airport",
+      "tags": [
+        "airfield"
+      ],
+      "fame": 2
     },
     {
       "name": "Empire Mine",
@@ -160,7 +300,17 @@
       "note": "The mine is southeast of downtown Grass Valley. This pin marks the mine site.",
       "src": "https://www.topoquest.com/place/california/mine/empire-mine/223201",
       "art": "Ravine",
-      "kind": "Mine"
+      "kind": "Mine",
+      "tags": [
+        "chl",
+        "empire-mine-shp",
+        "mine",
+        "museum",
+        "nrhp",
+        "park",
+        "state-park"
+      ],
+      "fame": 3
     },
     {
       "name": "Glenbrook",
@@ -169,7 +319,13 @@
       "note": "The basin between the two towns was home to Lake Olympia and its spring-mounted dance floor.",
       "src": "https://nevadacountylandmarks.wordpress.com/wp-content/uploads/2017/05/glenbrook-basin.pdf#page=7",
       "art": "Olympia",
-      "kind": "Former settlement"
+      "kind": "Former settlement",
+      "tags": [
+        "former-settlement",
+        "narrow-gauge",
+        "settlement"
+      ],
+      "fame": 1
     },
     {
       "name": "Lyman Gilmore Middle School",
@@ -178,7 +334,13 @@
       "note": "The athletic field occupies Gilmore’s former airfield. His 1902 flight claim remains unconfirmed.",
       "src": "https://gilmore.gvsd.us/News--Events/2015---2016-Gilmore-News/Flight-Day-2016/index.html",
       "art": "Gilmore",
-      "kind": "School"
+      "kind": "School",
+      "tags": [
+        "airfield",
+        "open-school",
+        "school"
+      ],
+      "fame": 2
     },
     {
       "name": "Red Dog",
@@ -187,7 +349,17 @@
       "note": "The former mining town had another name, Brooklyn. The old townsite is just north of You Bet.",
       "src": "https://en.wikipedia.org/wiki/Red_Dog%2C_California",
       "art": "Roadster",
-      "kind": "Mining town"
+      "kind": "Mining town",
+      "tags": [
+        "former-settlement",
+        "gold-rush-town",
+        "hydraulic",
+        "mining-town",
+        "nrhp",
+        "school",
+        "settlement"
+      ],
+      "fame": 1
     },
     {
       "name": "Central School",
@@ -196,7 +368,12 @@
       "note": "The Chicago Park topo sheet marks this former school just northeast of today’s Nevada County Airport.",
       "src": "https://www.topoquest.com/place/california/school/central-school-historical/1682857",
       "art": "Air",
-      "kind": "Former school"
+      "kind": "Former school",
+      "tags": [
+        "former-school",
+        "school"
+      ],
+      "fame": 0
     },
     {
       "name": "Old Allison Ranch Mine",
@@ -206,7 +383,12 @@
       "src": "https://www.anyplaceamerica.com/directory/ca/nevada-county-06057/mines/old-allison-ranch-mine-229958/",
       "art": "Ravine",
       "kind": "Mine site",
-      "story": "https://www.nevadacountyca.gov/DocumentCenter/View/11497/April-13-1869-The-Grass-Valley-Daily-Union-Newspaper-PDF?bidId=#page=2"
+      "story": "https://www.nevadacountyca.gov/DocumentCenter/View/11497/April-13-1869-The-Grass-Valley-Daily-Union-Newspaper-PDF?bidId=#page=2",
+      "tags": [
+        "former-site",
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Little York",
@@ -215,7 +397,17 @@
       "note": "Also called Little New York, this mining town stood on Lowell Ridge between Steephollow Creek and the Bear River.",
       "src": "https://en.wikipedia.org/wiki/Little_York%2C_California",
       "art": "Roadster",
-      "kind": "Mining town"
+      "kind": "Mining town",
+      "tags": [
+        "former-school",
+        "former-settlement",
+        "gold-rush-town",
+        "hydraulic",
+        "mining-town",
+        "school",
+        "settlement"
+      ],
+      "fame": 1
     },
     {
       "name": "Cherokee",
@@ -224,7 +416,17 @@
       "note": "This former mining community also went by Patterson, Melrose and Tyler.",
       "src": "https://en.wikipedia.org/wiki/Cherokee%2C_Nevada_County%2C_California",
       "art": "Roadster",
-      "kind": "Mining camp"
+      "kind": "Mining camp",
+      "tags": [
+        "former-school",
+        "former-settlement",
+        "gold-rush-town",
+        "hydraulic",
+        "mining-town",
+        "school",
+        "settlement"
+      ],
+      "fame": 1
     },
     {
       "name": "Birchville",
@@ -233,7 +435,16 @@
       "note": "Before 1853 this mining and farming community was called Johnson’s Diggings.",
       "src": "https://en.wikipedia.org/wiki/Birchville%2C_California",
       "art": "Roadster",
-      "kind": "Historic settlement"
+      "kind": "Historic settlement",
+      "tags": [
+        "former-settlement",
+        "gold-rush-town",
+        "hydraulic",
+        "mining-town",
+        "school",
+        "settlement"
+      ],
+      "fame": 0
     },
     {
       "name": "Condon Park",
@@ -242,7 +453,11 @@
       "src": "https://www.topoquest.com/place/california/summit/american-ranch-hill/233413",
       "kind": "Park",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "park"
+      ],
+      "fame": 2
     },
     {
       "name": "Firehouse Number 1 Museum",
@@ -251,7 +466,12 @@
       "src": "https://topoquest.com/place/california/civil/city-of-nevada-city/2411225",
       "kind": "Museum",
       "art": "Broad",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "museum",
+        "nrhp"
+      ],
+      "fame": 2
     },
     {
       "name": "Nevada Union High School",
@@ -260,7 +480,12 @@
       "src": "https://www.topoquest.com/place/california/summit/american-ranch-hill/233413",
       "kind": "School",
       "art": "Gilmore",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "open-school",
+        "school"
+      ],
+      "fame": 3
     },
     {
       "name": "Union Hill Elementary School",
@@ -269,7 +494,12 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/grass-valley/70237",
       "kind": "School",
       "art": "Gilmore",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "open-school",
+        "school"
+      ],
+      "fame": 1
     },
     {
       "name": "Grass Valley City Hall",
@@ -278,7 +508,11 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/grass-valley/70237",
       "kind": "City hall",
       "art": "Broad",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "government"
+      ],
+      "fame": 2
     },
     {
       "name": "Watt Park",
@@ -287,7 +521,11 @@
       "src": "https://topoquest.com/place/california/civil/city-of-nevada-city/2411225",
       "kind": "Park",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "park"
+      ],
+      "fame": 1
     },
     {
       "name": "Memorial Park",
@@ -296,7 +534,12 @@
       "src": "https://www.topoquest.com/place/california/post-office/chicago-park-post-office/2789118",
       "kind": "Park",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "park",
+        "swim-spot"
+      ],
+      "fame": 2
     },
     {
       "name": "Nevada County Fairgrounds",
@@ -305,7 +548,11 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/grass-valley/70237",
       "kind": "Park",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "park"
+      ],
+      "fame": 3
     },
     {
       "name": "Diggins Loop Trail",
@@ -314,7 +561,17 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/north-bloomfield/32323",
       "kind": "Trail",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "hydraulic",
+        "malakoff-shp",
+        "mine",
+        "nrhp",
+        "park",
+        "state-park",
+        "trail"
+      ],
+      "fame": 1
     },
     {
       "name": "Alta Sierra Airport",
@@ -323,7 +580,11 @@
       "src": "https://topoquest.com/place/california/summit/pine-hill/230700",
       "kind": "Airport",
       "art": "Gilmore",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "airfield"
+      ],
+      "fame": 1
     },
     {
       "name": "North Star Museum",
@@ -332,7 +593,13 @@
       "src": "https://www.topoquest.com/place/california/summit/american-ranch-hill/233413",
       "kind": "Museum",
       "art": "Broad",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "chl",
+        "mine",
+        "museum"
+      ],
+      "fame": 2
     },
     {
       "name": "Nevada County Courthouse",
@@ -341,7 +608,12 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/nevada-city/31617",
       "kind": "Courthouse",
       "art": "Broad",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "government",
+        "nrhp"
+      ],
+      "fame": 3
     },
     {
       "name": "Pioneer Park",
@@ -350,7 +622,12 @@
       "src": "https://topoquest.com/place/california/civil/city-of-nevada-city/2411225",
       "kind": "Park",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "park",
+        "swim-spot"
+      ],
+      "fame": 2
     },
     {
       "name": "Lava Cap Mine",
@@ -359,7 +636,11 @@
       "src": "https://topoquest.com/place/california/dam/deer-creek-diversion-61-003-dam/1663481",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 1
     },
     {
       "name": "Searls Historical Library",
@@ -368,7 +649,13 @@
       "src": "https://topoquest.com/map/usgs-24k/california/nevada-city/31617",
       "kind": "Library",
       "art": "Broad",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "library",
+        "museum",
+        "nrhp"
+      ],
+      "fame": 2
     },
     {
       "name": "Banner Crest",
@@ -377,7 +664,11 @@
       "src": "https://topoquest.com/place/california/valley/jones-ravine/262007",
       "kind": "Settlement",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "settlement"
+      ],
+      "fame": 0
     },
     {
       "name": "Deer Creek Elementary School",
@@ -386,7 +677,12 @@
       "src": "https://topoquest.com/map/usgs-24k/california/nevada-city/31617",
       "kind": "School",
       "art": "Gilmore",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "open-school",
+        "school"
+      ],
+      "fame": 1
     },
     {
       "name": "First Congregational Church",
@@ -395,7 +691,11 @@
       "src": "https://topoquest.com/map/usgs-24k/california/grass-valley/70237",
       "kind": "Church",
       "art": "Broad",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "church"
+      ],
+      "fame": 1
     },
     {
       "name": "Hennessy Elementary School",
@@ -405,7 +705,13 @@
       "kind": "School",
       "art": "Gilmore",
       "historical": false,
-      "note": "Hennessy Elementary closed in 2012. Grass Valley Charter now teaches at the same address."
+      "note": "Hennessy Elementary closed in 2012. Grass Valley Charter now teaches at the same address.",
+      "tags": [
+        "former-school",
+        "open-school",
+        "school"
+      ],
+      "fame": 1
     },
     {
       "name": "Mount Saint Mary's Academy",
@@ -414,7 +720,14 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/grass-valley/70237",
       "kind": "School",
       "art": "Gilmore",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "chl",
+        "church",
+        "nrhp",
+        "school"
+      ],
+      "fame": 2
     },
     {
       "name": "South Yuba Campground",
@@ -423,7 +736,13 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/north-bloomfield/32323",
       "kind": "Campground",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "campground",
+        "park",
+        "river"
+      ],
+      "fame": 1
     },
     {
       "name": "Alta Sierra Elementary School",
@@ -432,7 +751,12 @@
       "src": "https://topoquest.com/place/california/summit/pine-hill/230700",
       "kind": "School",
       "art": "Gilmore",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "open-school",
+        "school"
+      ],
+      "fame": 1
     },
     {
       "name": "Banner Grange",
@@ -441,7 +765,11 @@
       "src": "https://topoquest.com/place/california/populated-place/penn-valley/1867050",
       "kind": "Locale",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "settlement"
+      ],
+      "fame": 0
     },
     {
       "name": "Seven Hills Intermediate School",
@@ -450,7 +778,12 @@
       "src": "https://topoquest.com/map/usgs-24k/california/nevada-city/31617",
       "kind": "School",
       "art": "Gilmore",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "open-school",
+        "school"
+      ],
+      "fame": 1
     },
     {
       "name": "Blue Tent School",
@@ -460,7 +793,12 @@
       "kind": "Former school",
       "art": "Gilmore",
       "historical": false,
-      "note": "Blue Tent opened a school in 1868. This schoolhouse was moved here in 1892, taught children until 1961 and is now a private home."
+      "note": "Blue Tent opened a school in 1868. This schoolhouse was moved here in 1892, taught children until 1961 and is now a private home.",
+      "tags": [
+        "former-school",
+        "school"
+      ],
+      "fame": 0
     },
     {
       "name": "Pleasant Valley Elementary School",
@@ -470,7 +808,12 @@
       "kind": "Former school",
       "art": "Gilmore",
       "historical": false,
-      "note": "Pleasant Valley Elementary closed in 2017."
+      "note": "Pleasant Valley Elementary closed in 2017.",
+      "tags": [
+        "former-school",
+        "school"
+      ],
+      "fame": 0
     },
     {
       "name": "Cascade Shores",
@@ -479,7 +822,12 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/north-bloomfield/32323",
       "kind": "Settlement",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "settlement",
+        "swim-spot"
+      ],
+      "fame": 1
     },
     {
       "name": "Alta Hill",
@@ -488,7 +836,11 @@
       "src": "https://topoquest.com/place/california/summit/round-mountain/1659791",
       "kind": "Settlement",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "settlement"
+      ],
+      "fame": 0
     },
     {
       "name": "Town Talk",
@@ -497,7 +849,15 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/grass-valley/70237",
       "kind": "Settlement",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "former-settlement",
+        "mine",
+        "mining-town",
+        "narrow-gauge",
+        "settlement"
+      ],
+      "fame": 0
     },
     {
       "name": "Union Hill",
@@ -506,7 +866,14 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/grass-valley/70237",
       "kind": "Settlement",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mining-town",
+        "narrow-gauge",
+        "school",
+        "settlement"
+      ],
+      "fame": 1
     },
     {
       "name": "Bitney Corner",
@@ -515,7 +882,11 @@
       "src": "https://www.topoquest.com/place/california/populated-place/frenches-ravine-historical/1703489",
       "kind": "Settlement",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "settlement"
+      ],
+      "fame": 0
     },
     {
       "name": "Boston Ravine",
@@ -524,7 +895,15 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/grass-valley/70237",
       "kind": "Settlement",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "former-settlement",
+        "gold-rush-town",
+        "mining-town",
+        "settlement",
+        "valley"
+      ],
+      "fame": 1
     },
     {
       "name": "Gold Flat",
@@ -533,7 +912,15 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/grass-valley/70237",
       "kind": "Settlement",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "flat",
+        "gold-rush-town",
+        "mining-town",
+        "narrow-gauge",
+        "settlement"
+      ],
+      "fame": 1
     },
     {
       "name": "Hills Flat",
@@ -542,7 +929,12 @@
       "src": "https://www.topoquest.com/place/california/summit/american-ranch-hill/233413",
       "kind": "Settlement",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "flat",
+        "settlement"
+      ],
+      "fame": 1
     },
     {
       "name": "La Barr Meadows",
@@ -551,7 +943,11 @@
       "src": "https://www.topoquest.com/place/california/populated-place/colfax/1655912",
       "kind": "Settlement",
       "art": "Yuba",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "settlement"
+      ],
+      "fame": 1
     },
     {
       "name": "Cedar Ridge",
@@ -560,7 +956,12 @@
       "src": "https://topoquest.com/place/california/populated-place/grass-valley/277525",
       "kind": "Settlement",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "ridge",
+        "settlement"
+      ],
+      "fame": 1
     },
     {
       "name": "Spring Hill",
@@ -569,7 +970,11 @@
       "src": "https://topoquest.com/map/usgs-24k/california/grass-valley/70237",
       "kind": "Settlement",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "settlement"
+      ],
+      "fame": 0
     },
     {
       "name": "Lake Wildwood",
@@ -578,7 +983,15 @@
       "src": "https://topoquest.com/place/california/populated-place/frenches-ravine-historical/1703489",
       "kind": "Reservoir",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "lake",
+        "reservoir",
+        "settlement",
+        "swim-spot",
+        "water"
+      ],
+      "fame": 2
     },
     {
       "name": "Blue Tent",
@@ -588,7 +1001,17 @@
       "kind": "Settlement",
       "art": "Roadster",
       "historical": false,
-      "note": "Miners founded Blue Tent in 1850. Its schoolhouse, moved to Blue Tent School Road in 1892, taught children until 1961 and is now a private home."
+      "note": "Miners founded Blue Tent in 1850. Its schoolhouse, moved to Blue Tent School Road in 1892, taught children until 1961 and is now a private home.",
+      "tags": [
+        "former-school",
+        "former-settlement",
+        "gold-rush-town",
+        "hydraulic",
+        "mining-town",
+        "school",
+        "settlement"
+      ],
+      "fame": 1
     },
     {
       "name": "Fivemile House",
@@ -597,7 +1020,12 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/north-bloomfield/32323",
       "kind": "Locale",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "former-site",
+        "roadhouse"
+      ],
+      "fame": 0
     },
     {
       "name": "Lake City",
@@ -606,7 +1034,15 @@
       "src": "https://topoquest.com/place/california/dam/deer-creek-diversion-61-003-dam/1663481",
       "kind": "Settlement",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "former-settlement",
+        "malakoff-shp",
+        "park",
+        "settlement",
+        "state-park"
+      ],
+      "fame": 0
     },
     {
       "name": "Lone Grave",
@@ -615,7 +1051,11 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/north-bloomfield/32323",
       "kind": "Cemetery",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "cemetery"
+      ],
+      "fame": 0
     },
     {
       "name": "North Bloomfield",
@@ -625,7 +1065,23 @@
       "kind": "Settlement",
       "art": "Roadster",
       "historical": false,
-      "note": "This hydraulic mining town sits in Malakoff Diggins State Historic Park. Its 1872 schoolhouse taught children until 1941 and still stands."
+      "note": "This hydraulic mining town sits in Malakoff Diggins State Historic Park. Its 1872 schoolhouse taught children until 1941 and still stands.",
+      "tags": [
+        "chl",
+        "former-school",
+        "former-settlement",
+        "gold-rush-town",
+        "hydraulic",
+        "malakoff-shp",
+        "mining-town",
+        "museum",
+        "nrhp",
+        "park",
+        "school",
+        "settlement",
+        "state-park"
+      ],
+      "fame": 2
     },
     {
       "name": "North Columbia",
@@ -635,7 +1091,16 @@
       "kind": "Settlement",
       "art": "Roadster",
       "historical": false,
-      "note": "This old mining town on the San Juan Ridge built its schoolhouse in 1875. It still stands as the North Columbia Schoolhouse Cultural Center."
+      "note": "This old mining town on the San Juan Ridge built its schoolhouse in 1875. It still stands as the North Columbia Schoolhouse Cultural Center.",
+      "tags": [
+        "former-school",
+        "gold-rush-town",
+        "hydraulic",
+        "mining-town",
+        "school",
+        "settlement"
+      ],
+      "fame": 1
     },
     {
       "name": "Quaker Hill",
@@ -644,7 +1109,11 @@
       "src": "https://www.topoquest.com/place/california/populated-place/little-york-historical/1682911",
       "kind": "Summit",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "summit"
+      ],
+      "fame": 0
     },
     {
       "name": "Willow Valley",
@@ -653,7 +1122,11 @@
       "src": "https://topoquest.com/place/california/civil/city-of-nevada-city/2411225",
       "kind": "Valley",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "valley"
+      ],
+      "fame": 0
     },
     {
       "name": "Ophir Hill",
@@ -662,7 +1135,17 @@
       "src": "https://www.topoquest.com/place/california/summit/american-ranch-hill/233413",
       "kind": "Summit",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "chl",
+        "empire-mine-shp",
+        "mine",
+        "nrhp",
+        "park",
+        "state-park",
+        "summit"
+      ],
+      "fame": 0
     },
     {
       "name": "Newtown",
@@ -671,7 +1154,11 @@
       "src": "https://www.topoquest.com/place/california/summit/american-ranch-hill/233413",
       "kind": "Settlement",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "settlement"
+      ],
+      "fame": 0
     },
     {
       "name": "Peardale",
@@ -680,7 +1167,12 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/chicago-park/8471",
       "kind": "Settlement",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "narrow-gauge",
+        "settlement"
+      ],
+      "fame": 1
     },
     {
       "name": "Indian Springs",
@@ -690,7 +1182,13 @@
       "kind": "Locale",
       "art": "Roadster",
       "historical": false,
-      "note": "The Indian Springs School taught children here for nearly 100 years, until 1954. It is a county historical landmark."
+      "note": "The Indian Springs School taught children here for nearly 100 years, until 1954. It is a county historical landmark.",
+      "tags": [
+        "former-school",
+        "school",
+        "settlement"
+      ],
+      "fame": 0
     },
     {
       "name": "Indian Flat",
@@ -699,7 +1197,11 @@
       "src": "https://www.topoquest.com/place/california/summit/american-ranch-hill/233413",
       "kind": "Flat",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "flat"
+      ],
+      "fame": 0
     },
     {
       "name": "Sweetland",
@@ -708,7 +1210,14 @@
       "src": "https://topoquest.com/map/usgs-24k/california/nevada-city/31617",
       "kind": "Settlement",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "former-settlement",
+        "gold-rush-town",
+        "mining-town",
+        "settlement"
+      ],
+      "fame": 0
     },
     {
       "name": "Banner Mountain",
@@ -717,7 +1226,11 @@
       "src": "https://www.topoquest.com/place/california/populated-place/little-york-historical/1682911",
       "kind": "Summit",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "summit"
+      ],
+      "fame": 2
     },
     {
       "name": "Buckeye Ridge",
@@ -726,7 +1239,11 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/chicago-park/8471",
       "kind": "Ridge",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "ridge"
+      ],
+      "fame": 0
     },
     {
       "name": "Cement Hill",
@@ -735,7 +1252,12 @@
       "src": "https://topoquest.com/map/usgs-24k/california/nevada-city/31617",
       "kind": "Ridge",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "ridge",
+        "summit"
+      ],
+      "fame": 0
     },
     {
       "name": "Cold Spring Hill",
@@ -744,7 +1266,11 @@
       "src": "https://topoquest.com/map/usgs-24k/california/dutch-flat/13161",
       "kind": "Summit",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "summit"
+      ],
+      "fame": 0
     },
     {
       "name": "Alta Hill Reservoir",
@@ -753,7 +1279,13 @@
       "src": "https://topoquest.com/place/california/summit/round-mountain/1659791",
       "kind": "Reservoir",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "lake",
+        "reservoir",
+        "water"
+      ],
+      "fame": 0
     },
     {
       "name": "Deadmans Flat",
@@ -762,7 +1294,11 @@
       "src": "https://topoquest.com/place/california/civil/city-of-nevada-city/2411225",
       "kind": "Flat",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "flat"
+      ],
+      "fame": 0
     },
     {
       "name": "Deer Creek Reservoir",
@@ -771,7 +1307,14 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/north-bloomfield/32323",
       "kind": "Reservoir",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "creek",
+        "lake",
+        "reservoir",
+        "water"
+      ],
+      "fame": 0
     },
     {
       "name": "Banner Reservoir",
@@ -780,7 +1323,13 @@
       "src": "https://www.topoquest.com/place/california/mine/banner-mountain-mine/218650",
       "kind": "Reservoir",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "lake",
+        "reservoir",
+        "water"
+      ],
+      "fame": 0
     },
     {
       "name": "French Ravine",
@@ -789,7 +1338,11 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/grass-valley/70237",
       "kind": "Valley",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "valley"
+      ],
+      "fame": 0
     },
     {
       "name": "Gold Hill",
@@ -798,7 +1351,13 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/grass-valley/70237",
       "kind": "Summit",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "chl",
+        "mine",
+        "summit"
+      ],
+      "fame": 1
     },
     {
       "name": "Granite Hill",
@@ -807,7 +1366,11 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/grass-valley/70237",
       "kind": "Summit",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "summit"
+      ],
+      "fame": 0
     },
     {
       "name": "Grass Valley Reservoir",
@@ -816,7 +1379,13 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/grass-valley/70237",
       "kind": "Reservoir",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "lake",
+        "reservoir",
+        "water"
+      ],
+      "fame": 0
     },
     {
       "name": "Wolf Mountain",
@@ -825,7 +1394,11 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/grass-valley/70237",
       "kind": "Summit",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "summit"
+      ],
+      "fame": 1
     },
     {
       "name": "Slide Ravine",
@@ -834,7 +1407,11 @@
       "src": "https://topoquest.com/map/usgs-24k/california/grass-valley/70237",
       "kind": "Valley",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "valley"
+      ],
+      "fame": 0
     },
     {
       "name": "Horton Ridge",
@@ -843,7 +1420,11 @@
       "src": "https://www.topoquest.com/place/california/summit/american-ranch-hill/233413",
       "kind": "Ridge",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "ridge"
+      ],
+      "fame": 0
     },
     {
       "name": "Iron Mountain",
@@ -852,7 +1433,11 @@
       "src": "https://www.topoquest.com/place/california/summit/american-ranch-hill/233413",
       "kind": "Summit",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "summit"
+      ],
+      "fame": 0
     },
     {
       "name": "Blair Lake",
@@ -861,7 +1446,17 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/north-bloomfield/32323",
       "kind": "Reservoir",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "lake",
+        "malakoff-shp",
+        "park",
+        "reservoir",
+        "state-park",
+        "swim-spot",
+        "water"
+      ],
+      "fame": 0
     },
     {
       "name": "Buck Mountain",
@@ -870,7 +1465,11 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/north-bloomfield/32323",
       "kind": "Summit",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "summit"
+      ],
+      "fame": 0
     },
     {
       "name": "Diggins Pond",
@@ -879,7 +1478,19 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/north-bloomfield/32323",
       "kind": "Reservoir",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "hydraulic",
+        "lake",
+        "malakoff-shp",
+        "mine",
+        "nrhp",
+        "park",
+        "reservoir",
+        "state-park",
+        "water"
+      ],
+      "fame": 0
     },
     {
       "name": "Harmony Ridge",
@@ -888,7 +1499,11 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/north-bloomfield/32323",
       "kind": "Ridge",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "ridge"
+      ],
+      "fame": 1
     },
     {
       "name": "Missouri Bar",
@@ -897,7 +1512,16 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/north-bloomfield/32323",
       "kind": "Bar",
       "art": "Yuba",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "park",
+        "river",
+        "river-bar",
+        "state-park",
+        "swim-spot",
+        "syrsp"
+      ],
+      "fame": 0
     },
     {
       "name": "New York Canyon",
@@ -906,7 +1530,11 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/north-bloomfield/32323",
       "kind": "Valley",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "valley"
+      ],
+      "fame": 0
     },
     {
       "name": "Washington Ridge",
@@ -915,7 +1543,11 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/north-bloomfield/32323",
       "kind": "Ridge",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "ridge"
+      ],
+      "fame": 0
     },
     {
       "name": "Olympia Glade",
@@ -924,7 +1556,11 @@
       "src": "https://topoquest.com/place/california/flat/sailor-flat/265734",
       "kind": "Settlement",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "settlement"
+      ],
+      "fame": 0
     },
     {
       "name": "Osborne Hill",
@@ -933,7 +1569,12 @@
       "src": "https://www.topoquest.com/place/california/populated-place/colfax/1655912",
       "kind": "Summit",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine",
+        "summit"
+      ],
+      "fame": 0
     },
     {
       "name": "Osceola Ridge",
@@ -942,7 +1583,11 @@
       "src": "https://topoquest.com/map/usgs-24k/california/grass-valley/70237",
       "kind": "Ridge",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "ridge"
+      ],
+      "fame": 0
     },
     {
       "name": "Randolph Flat",
@@ -951,7 +1596,11 @@
       "src": "https://topoquest.com/place/california/stream/shady-creek/266024",
       "kind": "Flat",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "flat"
+      ],
+      "fame": 0
     },
     {
       "name": "Rhode Island Ravine",
@@ -960,7 +1609,11 @@
       "src": "https://topoquest.com/place/california/stream/shady-creek/266024",
       "kind": "Valley",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "valley"
+      ],
+      "fame": 0
     },
     {
       "name": "Scadden Flat",
@@ -969,7 +1622,11 @@
       "src": "https://topoquest.com/map/usgs-24k/california/grass-valley/70237",
       "kind": "Flat",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "flat"
+      ],
+      "fame": 0
     },
     {
       "name": "George Washington Hill",
@@ -978,7 +1635,11 @@
       "src": "https://www.topoquest.com/place/california/populated-place/frenches-ravine-historical/1703489",
       "kind": "Summit",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "summit"
+      ],
+      "fame": 0
     },
     {
       "name": "Buttermilk Bend",
@@ -987,7 +1648,17 @@
       "src": "https://www.topoquest.com/place/california/bend/buttermilk-bend/257781",
       "kind": "Bend",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "park",
+        "river",
+        "river-bar",
+        "state-park",
+        "swim-spot",
+        "syrsp",
+        "trail"
+      ],
+      "fame": 1
     },
     {
       "name": "Hoyt Crossing",
@@ -996,7 +1667,17 @@
       "src": "https://topoquest.com/place/california/populated-place/north-san-juan/1659251",
       "kind": "Crossing",
       "art": "Yuba",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "crossing",
+        "park",
+        "river",
+        "state-park",
+        "swim-spot",
+        "syrsp",
+        "trail"
+      ],
+      "fame": 1
     },
     {
       "name": "Jones Bar",
@@ -1005,7 +1686,16 @@
       "src": "https://topoquest.com/place/california/populated-place/north-san-juan/1659251",
       "kind": "Bar",
       "art": "Yuba",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "park",
+        "river",
+        "river-bar",
+        "state-park",
+        "swim-spot",
+        "syrsp"
+      ],
+      "fame": 1
     },
     {
       "name": "New Bullards Bar Dam",
@@ -1014,7 +1704,15 @@
       "src": "https://topoquest.com/place/california/populated-place/north-san-juan/1659251",
       "kind": "Dam",
       "art": "Yuba",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "dam",
+        "lake",
+        "reservoir",
+        "river",
+        "water"
+      ],
+      "fame": 2
     },
     {
       "name": "Goat Rock",
@@ -1023,7 +1721,11 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/chicago-park/8471",
       "kind": "Summit",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "summit"
+      ],
+      "fame": 0
     },
     {
       "name": "San Juan Ridge",
@@ -1032,7 +1734,11 @@
       "src": "https://topoquest.com/place/california/locale/our-house/255005",
       "kind": "Ridge",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "ridge"
+      ],
+      "fame": 2
     },
     {
       "name": "Selby Flat",
@@ -1041,7 +1747,11 @@
       "src": "https://topoquest.com/map/usgs-24k/california/nevada-city/31617",
       "kind": "Flat",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "flat"
+      ],
+      "fame": 0
     },
     {
       "name": "Kentucky Ridge",
@@ -1050,7 +1760,11 @@
       "src": "https://www.topoquest.com/place/california/summit/american-ranch-hill/233413",
       "kind": "Ridge",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "ridge"
+      ],
+      "fame": 0
     },
     {
       "name": "Red Bluff",
@@ -1059,7 +1773,11 @@
       "src": "https://topoquest.com/place/california/stream/shady-creek/266024",
       "kind": "Summit",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "summit"
+      ],
+      "fame": 0
     },
     {
       "name": "Buckeye Diggings",
@@ -1068,7 +1786,12 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/chicago-park/8471",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "hydraulic",
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Canada Hill Mine",
@@ -1077,7 +1800,11 @@
       "src": "https://topoquest.com/place/california/valley/gas-canyon/260498",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Centennial Mine",
@@ -1086,7 +1813,11 @@
       "src": "https://www.topoquest.com/place/california/summit/american-ranch-hill/233413",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Champion Mine",
@@ -1095,7 +1826,11 @@
       "src": "https://www.topoquest.com/place/california/summit/american-ranch-hill/233413",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 1
     },
     {
       "name": "Christmas Hill Diggings",
@@ -1104,7 +1839,12 @@
       "src": "https://topoquest.com/map/usgs-24k/california/dutch-flat/13161",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "hydraulic",
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Alpha Mine",
@@ -1113,7 +1853,11 @@
       "src": "https://topoquest.com/place/california/summit/round-mountain/1659791",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Banner Mine",
@@ -1122,7 +1866,11 @@
       "src": "https://www.topoquest.com/place/california/populated-place/little-york-historical/1682911",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Banner Mountain Mine",
@@ -1131,7 +1879,11 @@
       "src": "https://www.topoquest.com/place/california/mine/banner-mountain-mine/218650",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Comet Tunnel",
@@ -1140,7 +1892,11 @@
       "src": "https://www.topoquest.com/place/california/summit/american-ranch-hill/233413",
       "kind": "Mine",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Crown Point Mine",
@@ -1149,7 +1905,11 @@
       "src": "https://www.topoquest.com/place/california/summit/american-ranch-hill/233413",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Daisy Blue Mine",
@@ -1158,7 +1918,11 @@
       "src": "https://topoquest.com/map/usgs-24k/california/nevada-city/31617",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Daisy Hill Mine",
@@ -1167,7 +1931,16 @@
       "src": "https://www.topoquest.com/place/california/post-office/chicago-park-post-office/2789118",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "chl",
+        "empire-mine-shp",
+        "mine",
+        "nrhp",
+        "park",
+        "state-park"
+      ],
+      "fame": 0
     },
     {
       "name": "Empress Mine",
@@ -1176,7 +1949,11 @@
       "src": "https://www.topoquest.com/place/california/populated-place/frenches-ravine-historical/1703489",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "New Brunswick Mine",
@@ -1185,7 +1962,11 @@
       "src": "https://www.topoquest.com/place/california/summit/american-ranch-hill/233413",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "New Eureka Mine",
@@ -1194,7 +1975,11 @@
       "src": "https://www.topoquest.com/place/california/summit/american-ranch-hill/233413",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "New Hope Mine",
@@ -1203,7 +1988,11 @@
       "src": "https://www.topoquest.com/place/california/summit/american-ranch-hill/233413",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Texas Mine",
@@ -1212,7 +2001,11 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/north-bloomfield/32323",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Gold Hill Mine",
@@ -1221,7 +2014,12 @@
       "src": "https://www.topoquest.com/place/california/mine/gold-hill-mine/1693093",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "chl",
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Golden Treasure Mine",
@@ -1230,7 +2028,16 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/grass-valley/70237",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "chl",
+        "empire-mine-shp",
+        "mine",
+        "nrhp",
+        "park",
+        "state-park"
+      ],
+      "fame": 0
     },
     {
       "name": "Gracie Mine",
@@ -1239,7 +2046,11 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/grass-valley/70237",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Hartery Mine",
@@ -1248,7 +2059,11 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/grass-valley/70237",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Hermosa Mine",
@@ -1257,7 +2072,11 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/grass-valley/70237",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Homeward Bound Mine",
@@ -1266,7 +2085,11 @@
       "src": "https://www.topoquest.com/place/california/summit/american-ranch-hill/233413",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Hudson Bay Mine",
@@ -1275,7 +2098,11 @@
       "src": "https://www.topoquest.com/place/california/summit/american-ranch-hill/233413",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Idaho-Maryland Mine",
@@ -1284,7 +2111,11 @@
       "src": "https://www.topoquest.com/place/california/summit/american-ranch-hill/233413",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 2
     },
     {
       "name": "Last Chance Mine",
@@ -1293,7 +2124,11 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/grass-valley/70237",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Lone Jack Mine",
@@ -1302,7 +2137,11 @@
       "src": "https://www.topoquest.com/place/california/post-office/chicago-park-post-office/2789118",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Telegraph Mine",
@@ -1311,7 +2150,16 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/grass-valley/70237",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "chl",
+        "empire-mine-shp",
+        "mine",
+        "nrhp",
+        "park",
+        "state-park"
+      ],
+      "fame": 0
     },
     {
       "name": "Wisconsin Mine",
@@ -1320,7 +2168,11 @@
       "src": "https://topoquest.com/place/california/civil/city-of-nevada-city/2411225",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Electric Mine",
@@ -1329,7 +2181,11 @@
       "src": "https://www.topoquest.com/place/california/post-office/chicago-park-post-office/2789118",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Magenta Mine",
@@ -1338,7 +2194,16 @@
       "src": "https://www.topoquest.com/place/california/post-office/chicago-park-post-office/2789118",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "chl",
+        "empire-mine-shp",
+        "mine",
+        "nrhp",
+        "park",
+        "state-park"
+      ],
+      "fame": 0
     },
     {
       "name": "Maslin Shaft",
@@ -1347,7 +2212,11 @@
       "src": "https://www.topoquest.com/place/california/post-office/chicago-park-post-office/2789118",
       "kind": "Mine",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Scotia Mine",
@@ -1356,7 +2225,11 @@
       "src": "https://topoquest.com/map/usgs-24k/california/grass-valley/70237",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "South Star Mine",
@@ -1365,7 +2238,11 @@
       "src": "https://www.topoquest.com/place/california/populated-place/bridgeport/257455",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Spring Hill Mine",
@@ -1374,7 +2251,11 @@
       "src": "https://topoquest.com/map/usgs-24k/california/grass-valley/70237",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Black Bear Mine",
@@ -1383,7 +2264,11 @@
       "src": "https://www.topoquest.com/place/california/populated-place/frenches-ravine-historical/1703489",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "San Juan Mine",
@@ -1392,7 +2277,11 @@
       "src": "https://www.topoquest.com/place/california/valley/celestial-valley/258157",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Crystal Hill Mine",
@@ -1401,7 +2290,15 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/north-bloomfield/32323",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "malakoff-shp",
+        "mine",
+        "nrhp",
+        "park",
+        "state-park"
+      ],
+      "fame": 0
     },
     {
       "name": "Malakoff Diggings",
@@ -1410,7 +2307,17 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/north-bloomfield/32323",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "chl",
+        "hydraulic",
+        "malakoff-shp",
+        "mine",
+        "nrhp",
+        "park",
+        "state-park"
+      ],
+      "fame": 1
     },
     {
       "name": "Murchie Mine",
@@ -1419,7 +2326,11 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/north-bloomfield/32323",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Saint Louis Mine",
@@ -1428,7 +2339,11 @@
       "src": "https://www.topoquest.com/place/california/populated-place/little-york-historical/1682911",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Blue Devil Diggings",
@@ -1437,7 +2352,12 @@
       "src": "https://topoquest.com/map/usgs-24k/california/dutch-flat/13161",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "hydraulic",
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "New York Hill Mine",
@@ -1446,7 +2366,11 @@
       "src": "https://www.topoquest.com/place/california/summit/american-ranch-hill/233413",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "North Star Central Shaft",
@@ -1455,7 +2379,11 @@
       "src": "https://www.topoquest.com/place/california/summit/american-ranch-hill/233413",
       "kind": "Mine",
       "art": "Roadster",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "North Star Mine",
@@ -1464,7 +2392,13 @@
       "src": "https://www.topoquest.com/place/california/summit/american-ranch-hill/233413",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "chl",
+        "mine",
+        "nrhp"
+      ],
+      "fame": 2
     },
     {
       "name": "Old Brunswick Mine",
@@ -1473,7 +2407,11 @@
       "src": "https://topoquest.com/place/california/flat/sailor-flat/265734",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Omaha Mine",
@@ -1482,7 +2420,11 @@
       "src": "https://www.topoquest.com/place/california/summit/american-ranch-hill/233413",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Orleans Mine",
@@ -1491,7 +2433,16 @@
       "src": "https://topoquest.com/map/usgs-24k/california/grass-valley/70237",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "chl",
+        "empire-mine-shp",
+        "mine",
+        "nrhp",
+        "park",
+        "state-park"
+      ],
+      "fame": 0
     },
     {
       "name": "Osborne Hill Mine",
@@ -1500,7 +2451,16 @@
       "src": "https://www.topoquest.com/place/california/populated-place/colfax/1655912",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "chl",
+        "empire-mine-shp",
+        "mine",
+        "nrhp",
+        "park",
+        "state-park"
+      ],
+      "fame": 0
     },
     {
       "name": "Pennsylvania Mine",
@@ -1509,7 +2469,16 @@
       "src": "https://topoquest.com/place/california/civil/city-of-nevada-city/2411225",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "chl",
+        "empire-mine-shp",
+        "mine",
+        "nrhp",
+        "park",
+        "state-park"
+      ],
+      "fame": 0
     },
     {
       "name": "Little York Diggings",
@@ -1518,7 +2487,12 @@
       "src": "https://www.topoquest.com/place/california/populated-place/colfax/1655912",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "hydraulic",
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Red Dog You Bet Diggings",
@@ -1527,7 +2501,12 @@
       "src": "https://www.topoquest.com/place/california/populated-place/little-york-historical/1682911",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "hydraulic",
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "WYOD Mine",
@@ -1536,7 +2515,16 @@
       "src": "https://topoquest.com/place/california/civil/city-of-nevada-city/2411225",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "chl",
+        "empire-mine-shp",
+        "mine",
+        "nrhp",
+        "park",
+        "state-park"
+      ],
+      "fame": 0
     },
     {
       "name": "Wyoming Mine",
@@ -1545,7 +2533,11 @@
       "src": "https://topoquest.com/place/california/civil/city-of-nevada-city/2411225",
       "kind": "Mine",
       "art": "Ravine",
-      "historical": false
+      "historical": false,
+      "tags": [
+        "mine"
+      ],
+      "fame": 0
     },
     {
       "name": "Buena Vista",
@@ -1554,7 +2546,13 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/chicago-park/8471",
       "kind": "Settlement",
       "art": "Roadster",
-      "historical": true
+      "historical": true,
+      "tags": [
+        "former-settlement",
+        "narrow-gauge",
+        "settlement"
+      ],
+      "fame": 0
     },
     {
       "name": "Champion",
@@ -1563,7 +2561,13 @@
       "src": "https://www.topoquest.com/place/california/summit/american-ranch-hill/233413",
       "kind": "Settlement",
       "art": "Roadster",
-      "historical": true
+      "historical": true,
+      "tags": [
+        "former-settlement",
+        "mining-town",
+        "settlement"
+      ],
+      "fame": 0
     },
     {
       "name": "Crystal Springs",
@@ -1572,7 +2576,12 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/north-bloomfield/32323",
       "kind": "Settlement",
       "art": "Roadster",
-      "historical": true
+      "historical": true,
+      "tags": [
+        "former-settlement",
+        "settlement"
+      ],
+      "fame": 0
     },
     {
       "name": "Badger Hill",
@@ -1581,7 +2590,15 @@
       "src": "https://topoquest.com/place/california/summit/round-mountain/1659791",
       "kind": "Settlement",
       "art": "Roadster",
-      "historical": true
+      "historical": true,
+      "tags": [
+        "former-settlement",
+        "gold-rush-town",
+        "hydraulic",
+        "mining-town",
+        "settlement"
+      ],
+      "fame": 0
     },
     {
       "name": "Brighton House",
@@ -1590,7 +2607,12 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/grass-valley/70237",
       "kind": "Building",
       "art": "Broad",
-      "historical": true
+      "historical": true,
+      "tags": [
+        "former-site",
+        "roadhouse"
+      ],
+      "fame": 0
     },
     {
       "name": "Grant Public School",
@@ -1599,7 +2621,12 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/grass-valley/70237",
       "kind": "School",
       "art": "Gilmore",
-      "historical": true
+      "historical": true,
+      "tags": [
+        "former-school",
+        "school"
+      ],
+      "fame": 0
     },
     {
       "name": "Washington Public School",
@@ -1608,7 +2635,12 @@
       "src": "https://topoquest.com/place/california/civil/city-of-nevada-city/2411225",
       "kind": "School",
       "art": "Gilmore",
-      "historical": true
+      "historical": true,
+      "tags": [
+        "former-school",
+        "school"
+      ],
+      "fame": 0
     },
     {
       "name": "Wolf Creek Ranch",
@@ -1617,7 +2649,11 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/grass-valley/70237",
       "kind": "Locale",
       "art": "Roadster",
-      "historical": true
+      "historical": true,
+      "tags": [
+        "former-site"
+      ],
+      "fame": 0
     },
     {
       "name": "Forest Spring",
@@ -1626,7 +2662,12 @@
       "src": "https://topoquest.com/map/usgs-24k/california/grass-valley/70237",
       "kind": "Settlement",
       "art": "Roadster",
-      "historical": true
+      "historical": true,
+      "tags": [
+        "former-settlement",
+        "settlement"
+      ],
+      "fame": 0
     },
     {
       "name": "Ruths Ranch",
@@ -1635,7 +2676,11 @@
       "src": "https://www.topoquest.com/place/california/populated-place/bridgeport/257455",
       "kind": "Locale",
       "art": "Roadster",
-      "historical": true
+      "historical": true,
+      "tags": [
+        "former-site"
+      ],
+      "fame": 0
     },
     {
       "name": "Kennebec House",
@@ -1644,7 +2689,12 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/north-bloomfield/32323",
       "kind": "Locale",
       "art": "Roadster",
-      "historical": true
+      "historical": true,
+      "tags": [
+        "former-site",
+        "roadhouse"
+      ],
+      "fame": 0
     },
     {
       "name": "Malakoff",
@@ -1653,7 +2703,19 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/north-bloomfield/32323",
       "kind": "Settlement",
       "art": "Roadster",
-      "historical": true
+      "historical": true,
+      "tags": [
+        "former-settlement",
+        "hydraulic",
+        "malakoff-shp",
+        "mine",
+        "mining-town",
+        "nrhp",
+        "park",
+        "settlement",
+        "state-park"
+      ],
+      "fame": 1
     },
     {
       "name": "Quaker Hill",
@@ -1662,7 +2724,12 @@
       "src": "https://www.topoquest.com/place/california/populated-place/little-york-historical/1682911",
       "kind": "Settlement",
       "art": "Roadster",
-      "historical": true
+      "historical": true,
+      "tags": [
+        "former-settlement",
+        "settlement"
+      ],
+      "fame": 0
     },
     {
       "name": "Scotts Flat",
@@ -1671,7 +2738,13 @@
       "src": "https://www.topoquest.com/place/california/populated-place/little-york-historical/1682911",
       "kind": "Flat",
       "art": "Roadster",
-      "historical": true
+      "historical": true,
+      "tags": [
+        "flat",
+        "former-settlement",
+        "settlement"
+      ],
+      "fame": 0
     },
     {
       "name": "Backbone House",
@@ -1680,7 +2753,15 @@
       "src": "https://topoquest.com/place/california/summit/round-mountain/1659791",
       "kind": "Locale",
       "art": "Roadster",
-      "historical": true
+      "historical": true,
+      "tags": [
+        "former-site",
+        "malakoff-shp",
+        "park",
+        "roadhouse",
+        "state-park"
+      ],
+      "fame": 0
     },
     {
       "name": "Frenches Ravine",
@@ -1689,7 +2770,13 @@
       "src": "https://topoquest.com/place/california/populated-place/north-san-juan/1659251",
       "kind": "Settlement",
       "art": "Ravine",
-      "historical": true
+      "historical": true,
+      "tags": [
+        "former-settlement",
+        "settlement",
+        "valley"
+      ],
+      "fame": 0
     },
     {
       "name": "Condemned Bar",
@@ -1698,7 +2785,16 @@
       "src": "https://topoquest.com/place/california/populated-place/north-san-juan/1659251",
       "kind": "Settlement",
       "art": "Yuba",
-      "historical": true
+      "historical": true,
+      "tags": [
+        "former-settlement",
+        "gold-rush-town",
+        "mining-town",
+        "river",
+        "river-bar",
+        "settlement"
+      ],
+      "fame": 0
     },
     {
       "name": "Freemans Bridge",
@@ -1707,7 +2803,14 @@
       "src": "https://topoquest.com/place/california/populated-place/north-san-juan/1659251",
       "kind": "Bridge",
       "art": "Yuba",
-      "historical": true
+      "historical": true,
+      "tags": [
+        "bridge",
+        "crossing",
+        "former-site",
+        "river"
+      ],
+      "fame": 1
     },
     {
       "name": "Jones Bar",
@@ -1716,7 +2819,19 @@
       "src": "https://topoquest.com/place/california/populated-place/north-san-juan/1659251",
       "kind": "Settlement",
       "art": "Yuba",
-      "historical": true
+      "historical": true,
+      "tags": [
+        "former-settlement",
+        "mining-town",
+        "park",
+        "river",
+        "river-bar",
+        "settlement",
+        "state-park",
+        "swim-spot",
+        "syrsp"
+      ],
+      "fame": 0
     },
     {
       "name": "Providence",
@@ -1725,7 +2840,12 @@
       "src": "https://topoquest.com/place/california/stream/shady-creek/266024",
       "kind": "Settlement",
       "art": "Roadster",
-      "historical": true
+      "historical": true,
+      "tags": [
+        "former-settlement",
+        "settlement"
+      ],
+      "fame": 0
     },
     {
       "name": "Hunts Hill",
@@ -1734,7 +2854,14 @@
       "src": "https://www.topoquest.com/map/usgs-24k/california/chicago-park/8471",
       "kind": "Settlement",
       "art": "Roadster",
-      "historical": true
+      "historical": true,
+      "tags": [
+        "former-settlement",
+        "gold-rush-town",
+        "mining-town",
+        "settlement"
+      ],
+      "fame": 0
     },
     {
       "name": "Shelby Flat",
@@ -1743,7 +2870,13 @@
       "src": "https://topoquest.com/map/usgs-24k/california/nevada-city/31617",
       "kind": "Settlement",
       "art": "Roadster",
-      "historical": true
+      "historical": true,
+      "tags": [
+        "flat",
+        "former-settlement",
+        "settlement"
+      ],
+      "fame": 0
     }
   ],
   "days": [
