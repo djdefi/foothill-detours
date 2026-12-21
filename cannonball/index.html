@@ -149,7 +149,7 @@
     <div class="title" id="title">
       <p class="kicker">★ LAKE OLYMPIA ★</p>
       <h1>CANNONBALL!</h1>
-      <p class="sub">Three dives. One bear. How big can you splash?</p>
+      <p class="sub">Tap to dive. Stop the marker in the middle for a giant splash.</p>
     </div>
     <div class="hud" id="hud" hidden>
       <span id="diveNo">Dive 1 of 3</span>
@@ -160,31 +160,34 @@
 
     <div class="controls" id="controls">
       <div class="meter" id="meter" aria-hidden="true"><span class="marker" id="marker"></span></div>
-      <p class="hint" id="hint">Tap when the marker hits the center</p>
-      <button class="dive" id="dive" type="button">DIVE!</button>
+      <p class="hint" id="hint">Dive 1 of 3 · stop the marker in the middle</p>
+      <button class="dive pulse" id="dive" type="button">TAP TO DIVE!</button>
     </div>
 
     <div class="result" id="result" hidden>
       <p class="kicker">★ FINAL SPLASH ★</p>
       <p class="score"><b id="finalScore">0</b><small>/ 300</small></p>
+      <p class="emojis" id="emojis" aria-hidden="true"></p>
       <p class="rating" id="rating"></p>
       <p class="breakdown" id="breakdown"></p>
       <p class="best" id="best"></p>
       <div class="row">
         <button class="dive small" id="again" type="button">Dive again</button>
-        <button class="ghost" id="share" type="button">Share score ↗</button>
+        <button class="ghost" id="share" type="button">Share result ↗</button>
       </div>
       <p class="shared" id="shared" aria-live="polite"></p>
-      <a class="tee" id="tee" href="https://foothilldetours-shop.fourthwall.com/collections/lake-olympia-high-dive-team?utm_source=cannonball&amp;utm_medium=game&amp;utm_campaign=games&amp;utm_content=result" target="_blank" rel="noopener"><img src="../assets/olympia-team.png" alt="" width="56" height="51" style="vertical-align:middle;margin-right:8px">Get the team tee ↗<small>Use code <b>FIRST20</b> for 20% off</small></a>
+      <textarea class="copybox" id="copybox" rows="4" readonly hidden aria-label="Your result to copy"></textarea>
+      <p class="fact" id="fact"></p>
+      <a class="tee" id="tee" href="https://foothilldetours-shop.fourthwall.com/collections/lake-olympia-high-dive-team?utm_source=cannonball&amp;utm_medium=game&amp;utm_campaign=games&amp;utm_content=result" target="_blank" rel="noopener"><img src="../assets/olympia-team.png" alt="" width="56" height="51" loading="lazy" decoding="async" style="vertical-align:middle;margin-right:8px">Get the team tee ↗<small>Use code <b>FIRST20</b> for 20% off</small></a>
     </div>
   </div>
 </section>
 
 <section class="team">
-  <img src="../assets/olympia-team.png" width="480" height="439" alt="Lake Olympia High Dive Team logo: a bear cannonballing off a high dive">
+  <img src="../assets/olympia-team.png" width="480" height="439" loading="lazy" decoding="async" alt="Lake Olympia High Dive Team logo: a bear cannonballing off a high dive">
   <div>
     <h2>LAKE OLYMPIA HIGH DIVE TEAM</h2>
-    <p>The high dive was real. Wear the team colors.</p>
+    <p>The high dive was real: Lake Olympia had a four-tiered diving tower. Wear the team colors.</p>
     <a class="shopgear" href="https://foothilldetours-shop.fourthwall.com/collections/lake-olympia-high-dive-team?utm_source=cannonball&amp;utm_medium=game&amp;utm_campaign=games&amp;utm_content=footer" target="_blank" rel="noopener">SHOP GEAR ↗</a>
   </div>
 </section>
