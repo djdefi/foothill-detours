@@ -40,7 +40,7 @@ const packs=[
 ['Find a park or public recreation ground.','A city, county or state park, a fairgrounds or a public campground.',[26,38,32,31,33,17,5,0,46,34,3,2,1,108,109]],
 ['Pin a museum, library or theatre.','A building open to the public for history, books or the stage.',[15,36,27,40]],
 ['Find a seat of local government.','A county courthouse or a city hall.',[37,30]],
-['Find an airport.','A public or private airfield.',[16,35]],
+['Find an airfield.','A public or private airport, or the site of an old one.',[16,35,19]],
 ['Find a named community.','Any town or settlement in the atlas, living or gone.',[11,13,10,68,12,61,52,14,74,55,56,57,64,60,73,69,77,66,18,41,53,54,58,59,62,63,101,20,23,24,25,171,172,173,174,179,182,183,186,187,189,190,191,192]]
 ],[
 ['Pin a former landmark or settlement.','Any place the atlas marks historical, or a town that is gone.',[20,23,24,25,22,21,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192]],

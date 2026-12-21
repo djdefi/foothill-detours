@@ -7,7 +7,7 @@
       "note": "The bridge was built in 1862 on a toll route serving the mines.",
       "src": "https://en.wikipedia.org/wiki/Bridgeport_Covered_Bridge",
       "art": "Yuba",
-      "kind": "Water"
+      "kind": "Covered bridge"
     },
     {
       "name": "Purdon Crossing",
@@ -16,7 +16,7 @@
       "note": "This point is just above the crossing, where the USGS recorded the South Yuba.",
       "src": "https://waterqualitydata.epa.gov/provider/NWIS/USGS-CA/USGS-391938121022901/",
       "art": "Yuba",
-      "kind": "Water"
+      "kind": "River crossing"
     },
     {
       "name": "Edwards Crossing",
@@ -25,7 +25,7 @@
       "note": "Follow the South Yuba upstream from Purdon and you’ll reach Edwards Crossing.",
       "src": "https://topoquest.com/place/california/crossing/edwards-crossing/1658476",
       "art": "Yuba",
-      "kind": "Water"
+      "kind": "River crossing"
     },
     {
       "name": "Old Highway 49 Bridge",
@@ -34,7 +34,7 @@
       "note": "The old arch crossing survives beside its replacement over the South Yuba.",
       "src": "https://historicbridges.org/b_h_fipsm.php?bsearch=06057",
       "art": "Yuba",
-      "kind": "Water"
+      "kind": "Bridge"
     },
     {
       "name": "Lake Vera",
@@ -43,7 +43,7 @@
       "note": "The reservoir sits just north of Nevada City, south of the river.",
       "src": "https://topoquest.com/map/usgs-24k/california/nevada-city/31617",
       "art": "Roadster",
-      "kind": "Water"
+      "kind": "Reservoir"
     },
     {
       "name": "Malakoff Diggins",
@@ -52,7 +52,7 @@
       "note": "Look northeast of Nevada City, across the South Yuba. This pin represents the historic park.",
       "src": "https://topoquest.com/place/california/park/malakoff-diggins-state-historic-park/1662456",
       "art": "Roadster",
-      "kind": "Outdoors"
+      "kind": "State historic park"
     },
     {
       "name": "Scotts Flat Dam",
@@ -61,7 +61,7 @@
       "note": "The dam marks the western end of the reservoir east of Nevada City.",
       "src": "https://www.anyplaceamerica.com/directory/ca/nevada-county-06057/dams/scotts-flat-61-018-dam-1663487/",
       "art": "Roadster",
-      "kind": "Outdoors"
+      "kind": "Dam"
     },
     {
       "name": "Rollins Reservoir",
@@ -70,7 +70,7 @@
       "note": "The reservoir follows the Bear River. This pin marks its mapped reference point.",
       "src": "https://topoquest.com/place/california/reservoir/rollins-reservoir/265554",
       "art": "Roadster",
-      "kind": "Outdoors"
+      "kind": "Reservoir"
     },
     {
       "name": "Round Mountain",
@@ -79,7 +79,7 @@
       "note": "The summit sits between Nevada City and Edwards Crossing.",
       "src": "https://topoquest.com/place/california/summit/round-mountain/1659791",
       "art": "Roadster",
-      "kind": "Outdoors"
+      "kind": "Summit"
     },
     {
       "name": "Hirschman Pond",
@@ -142,7 +142,7 @@
       "note": "The Broad Street theatre opened in 1865. Mark Twain appeared on its stage.",
       "src": "https://nevadatheatre.com/about.html",
       "art": "Broad",
-      "kind": "Landmark"
+      "kind": "Theatre"
     },
     {
       "name": "Nevada County Airport",
@@ -151,7 +151,7 @@
       "note": "Look east of Grass Valley. The local Loma Rica airfield once served flights carrying gold to the Mint.",
       "src": "https://www.airnav.com/airport/kgoo",
       "art": "Air",
-      "kind": "Landmark"
+      "kind": "Airport"
     },
     {
       "name": "Empire Mine",
@@ -160,7 +160,7 @@
       "note": "The mine is southeast of downtown Grass Valley. This pin marks the mine site.",
       "src": "https://www.topoquest.com/place/california/mine/empire-mine/223201",
       "art": "Ravine",
-      "kind": "Landmark"
+      "kind": "Mine"
     },
     {
       "name": "Glenbrook",
@@ -169,7 +169,7 @@
       "note": "The basin between the two towns was home to Lake Olympia and its spring-mounted dance floor.",
       "src": "https://nevadacountylandmarks.wordpress.com/wp-content/uploads/2017/05/glenbrook-basin.pdf#page=7",
       "art": "Olympia",
-      "kind": "Landmark"
+      "kind": "Former settlement"
     },
     {
       "name": "Lyman Gilmore Middle School",
@@ -178,7 +178,7 @@
       "note": "The athletic field occupies Gilmore’s former airfield. His 1902 flight claim remains unconfirmed.",
       "src": "https://gilmore.gvsd.us/News--Events/2015---2016-Gilmore-News/Flight-Day-2016/index.html",
       "art": "Gilmore",
-      "kind": "Landmark"
+      "kind": "School"
     },
     {
       "name": "Red Dog",
@@ -249,7 +249,7 @@
       "lat": 39.263227,
       "lon": -121.017726,
       "src": "https://topoquest.com/place/california/civil/city-of-nevada-city/2411225",
-      "kind": "Building",
+      "kind": "Museum",
       "art": "Broad",
       "historical": false
     },
@@ -276,7 +276,7 @@
       "lat": 39.21906,
       "lon": -121.06106,
       "src": "https://www.topoquest.com/map/usgs-24k/california/grass-valley/70237",
-      "kind": "Building",
+      "kind": "City hall",
       "art": "Broad",
       "historical": false
     },
@@ -330,7 +330,7 @@
       "lat": 39.20795,
       "lon": -121.069672,
       "src": "https://www.topoquest.com/place/california/summit/american-ranch-hill/233413",
-      "kind": "Building",
+      "kind": "Museum",
       "art": "Broad",
       "historical": false
     },
@@ -339,7 +339,7 @@
       "lat": 39.26378,
       "lon": -121.018,
       "src": "https://www.topoquest.com/map/usgs-24k/california/nevada-city/31617",
-      "kind": "Building",
+      "kind": "Courthouse",
       "art": "Broad",
       "historical": false
     },
@@ -366,7 +366,7 @@
       "lat": 39.26323,
       "lon": -121.01856,
       "src": "https://topoquest.com/map/usgs-24k/california/nevada-city/31617",
-      "kind": "Building",
+      "kind": "Library",
       "art": "Broad",
       "historical": false
     },
@@ -420,7 +420,7 @@
       "lat": 39.34212,
       "lon": -120.96856,
       "src": "https://www.topoquest.com/map/usgs-24k/california/north-bloomfield/32323",
-      "kind": "Locale",
+      "kind": "Campground",
       "art": "Roadster",
       "historical": false
     },
