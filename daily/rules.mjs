@@ -1,4 +1,4 @@
-export const today=()=>{let p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return Date.UTC(p.year,p.month-1,p.day)/86400000}
+export const today=()=>{let p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).forEach(x=>{p[x.type]=x.value});return Date.UTC(p.year,p.month-1,p.day)/86400000}
 export const route=(data,d)=>data.days[((d-data.start)%data.days.length+data.days.length)%data.days.length].map(n=>data.stops[n])
 export const xy=p=>[(p.lon+121.253)/.425,(39.407-p.lat)/.330]
 export function measure(x,y,p,i){
@@ -71,7 +71,7 @@ export const awards=[25,50,75,100]
 export function computeWeights(data,d,rows){
  const tally={}
  for(const row of rows)for(const [key,id] of JSON.parse(row.picks)){
- const counts=tally[key]??={};counts[id]=(counts[id]||0)+1
+ const counts=tally[key]=tally[key]||{};counts[id]=(counts[id]||0)+1
  }
  const out={}
  for(const q of clues(data,d)){
@@ -82,7 +82,7 @@ export function computeWeights(data,d,rows){
 }
 export function trails(data,d){
  return clues(data,d).map(q=>{
- const history=data.weights?.[d]?.[q.id]
+ const history=data.weights&&data.weights[d]&&data.weights[d][q.id]
  const list=data.stops.map((p,i)=>{
  const rank=q.ids.indexOf(i)
  let tier=Math.floor(rank*4/q.ids.length)
