@@ -26,7 +26,7 @@ const packs=[
 ['Pin a spot on a river.','A crossing, bar, bend, dam, reservoir or riverside camp on the Yuba or Bear River.',['river']],
 ['Find a place to swim.','A South Yuba swimming hole, a lake with a beach, or a city pool park.',['swim-spot']]
 ],[
-['Pin a mine.','Any mine, shaft, tunnel or diggings, including the parks, museums, ponds and trails on them.',['mine'],/Mine$|Shaft$|Tunnel$|Diggings$/],
+['Pin a mine.','Any mine, stamp mill, shaft, tunnel or diggings, including the parks, museums, ponds, trails and houses on them.',['mine'],/Mine$|Shaft$|Tunnel$|Diggings$/],
 ['Find old hydraulic diggings.','A pit miners washed out with water cannons, a pond or trail in one, or a town built on hydraulic mining.',['hydraulic']],
 ['Find a hill or mountain.','A summit on the topo map, or any place named Hill, Mountain, Bluff or Rock that is not a mine.',['summit'],/ (Hill|Mountain|Bluff|Rock)$/],
 ['Find a ridge.','A ridge on the topo map, or a place named Ridge.',['ridge'],/Ridge$/],
@@ -36,14 +36,14 @@ const packs=[
 ],[
 ['Find a California Historical Landmark.','A site named on a numbered state landmark plaque, or a place inside the park it marks.',['chl']],
 ['Find a National Register site.','Listed on the National Register of Historic Places, or inside a listed district such as downtown Nevada City or Malakoff Diggins.',['nrhp']],
-['Pin a place on the old narrow-gauge line.','A town or station stop on the Nevada County Narrow Gauge Railroad, which ran from Colfax to Nevada City from 1876 to 1942.',['narrow-gauge']],
-['Find an old roadhouse.','A stage stop or inn that the maps name House.',['roadhouse'],/ House$/],
+['Pin a place on the old narrow-gauge line.','A town or station stop on the Nevada County Narrow Gauge Railroad, which ran from Colfax to Nevada City from 1876 to 1942, or its museum.',['narrow-gauge']],
+['Find an old roadhouse.','A stage stop or inn on an old wagon road. Most were named House.',['roadhouse']],
 ['Find a spot in South Yuba River State Park.','The park and its river access points, from the Purdon and Edwards crossings down to Bridgeport.',['syrsp']]
 ],[
 ['Pin a school site.','A school or academy, open or closed, or a town with a known schoolhouse.',['school','former-school','open-school'],/School|Academy/],
 ['Find a park or public recreation ground.','A city, county or state park, a fairgrounds, a public campground or trail, or any place inside a state park.',['park','state-park','campground','trail']],
 ['Pin a museum, library or theatre.','A building open to the public for history, books or the stage, or a state park with a museum.',['museum','library','theatre']],
-['Find a seat of local government.','A county courthouse or a city hall.',['government']],
+['Find a seat of local government.','A county courthouse, the county offices or a city hall.',['government']],
 ['Find an airfield.','A public or private airport, or the site of an old one.',['airfield']],
 ['Find a named community.','Any town or settlement in the atlas, living or gone.',['settlement']],
 ['Find a school that holds classes today.','A public school building where children still go to class, or a town with an open public school.',['open-school']]

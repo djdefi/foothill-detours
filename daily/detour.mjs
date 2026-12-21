@@ -50,12 +50,15 @@ async function start(){
  if(params.has('passport'))passport()
 }
 let z=1,tx=0,ty=0,drag=null,fingers=new Map(),gap=0
+let crisp
 function transform(){
+ // Keep the map on its own layer while moving, then drop it so the browser redraws it sharp at this zoom.
+ const w=$('#world');w.style.willChange='transform';clearTimeout(crisp);crisp=setTimeout(()=>{w.style.willChange='auto'},250)
  let m=map.clientWidth*(1-z)
  tx=Math.max(m,Math.min(0,tx));ty=Math.max(m,Math.min(0,ty))
  if(rounds&&index!==undefined)paint();$('#world').style.transform='translate('+tx+'px,'+ty+'px) scale('+z+')';map.style.setProperty('--inv',1/z)
 }
-function zoom(v,x=map.clientWidth/2,y=x){let k=Math.min(7,Math.max(1,v))/z;tx=x-(x-tx)*k;ty=y-(y-ty)*k;z*=k;transform()}
+function zoom(v,x=map.clientWidth/2,y=x){let k=Math.min(20,Math.max(1,v))/z;tx=x-(x-tx)*k;ty=y-(y-ty)*k;z*=k;transform()}
 $('#plus').onclick=()=>zoom(z*1.6);$('#minus').onclick=()=>zoom(z/1.6);$('#reset').onclick=()=>zoom(1)
 map.onpointerdown=e=>{if(e.button!==0)return;map.setPointerCapture(e.pointerId);fingers.set(e.pointerId,e);gap=0;drag={x:e.clientX,y:e.clientY,tx,ty,moved:fingers.size>1}}
 map.onpointermove=e=>{if(!drag||!fingers.has(e.pointerId))return;fingers.set(e.pointerId,e)
@@ -76,10 +79,12 @@ const unit=()=>1000/(map.clientWidth*z),reach=30
 function pickAt(x,y){
  if(end)return
  if(mode==='practice'&&reveal&&!peek)retry()
- let min=Infinity,idx=-1
- centers.forEach(([u,v],j)=>{let d=(x*1000-u)**2+(y*1000-v)**2;if(d<min){min=d;idx=j}})
+ const u=unit(),dist=centers.map(([a,b])=>Math.hypot(x*1000-a,y*1000-b)/u)
+ let idx=dist.indexOf(Math.min(...dist))
  // Only snap to a dot the player could have meant; a far tap picks nothing.
- if(Math.sqrt(min)/unit()>reach)return choose(-1,true)
+ if(dist[idx]>reach)return choose(-1,true)
+ // Unless the tap lands on a dot, prefer a better-known place nearby; zoom in to reach the others.
+ if(dist[idx]>3)dist.forEach((g,j)=>{if(g<=reach&&g-4*(stop(j).fame||0)<dist[idx]-4*(stop(idx).fame||0))idx=j})
  aim=xy(stop(idx));choose(idx)
 }
 map.onkeydown=e=>{

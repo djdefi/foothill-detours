@@ -2877,6 +2877,467 @@
         "settlement"
       ],
       "fame": 0
+    },
+    {
+      "name": "Grass Valley",
+      "lat": 39.21917,
+      "lon": -121.05833,
+      "note": "Gold was found at Gold Hill in 1850, and the town grew up around the mines. Its first name was Boston Ravine.",
+      "src": "https://en.wikipedia.org/wiki/Grass_Valley,_California",
+      "art": "Gilmore",
+      "kind": "City",
+      "tags": [
+        "gold-rush-town",
+        "mining-town",
+        "narrow-gauge",
+        "open-school",
+        "school",
+        "settlement"
+      ],
+      "fame": 3
+    },
+    {
+      "name": "Nevada City",
+      "lat": 39.26139,
+      "lon": -121.01861,
+      "note": "Miners settled here on Deer Creek in 1849. In 1850 and 1851 it was the state's most important mining town.",
+      "src": "https://en.wikipedia.org/wiki/Nevada_City,_California",
+      "art": "Broad",
+      "kind": "City",
+      "tags": [
+        "creek",
+        "gold-rush-town",
+        "mining-town",
+        "narrow-gauge",
+        "nrhp",
+        "open-school",
+        "school",
+        "settlement"
+      ],
+      "fame": 3
+    },
+    {
+      "name": "Penn Valley",
+      "lat": 39.19833,
+      "lon": -121.18889,
+      "note": "The town may be named for Madame Penn, who first owned the town site.",
+      "src": "https://en.wikipedia.org/wiki/Penn_Valley,_California",
+      "art": "Roadster",
+      "kind": "Community",
+      "tags": [
+        "open-school",
+        "school",
+        "settlement"
+      ],
+      "fame": 2
+    },
+    {
+      "name": "Alta Sierra",
+      "lat": 39.12889,
+      "lon": -121.0525,
+      "note": "Developers laid out this golf course community in the 1960s. It has its own airport and an elementary school.",
+      "src": "https://en.wikipedia.org/wiki/Alta_Sierra,_California",
+      "art": "Gilmore",
+      "kind": "Community",
+      "tags": [
+        "open-school",
+        "school",
+        "settlement"
+      ],
+      "fame": 1
+    },
+    {
+      "name": "National Exchange Hotel",
+      "lat": 39.26229,
+      "lon": -121.01806,
+      "note": "The Broad Street hotel opened on August 20, 1856. It is one of the oldest hotels still open west of the Rockies.",
+      "src": "https://ohp.parks.ca.gov/?page_id=21443",
+      "art": "Broad",
+      "kind": "Hotel",
+      "tags": [
+        "chl",
+        "nrhp"
+      ],
+      "fame": 2
+    },
+    {
+      "name": "Holbrooke Hotel",
+      "lat": 39.21919,
+      "lon": -121.06334,
+      "note": "The hotel was built in 1862 around the Golden Gate Saloon, which dates from 1852.",
+      "src": "https://ohp.parks.ca.gov/?page_id=21443",
+      "art": "Broad",
+      "kind": "Hotel",
+      "tags": [
+        "chl"
+      ],
+      "fame": 2
+    },
+    {
+      "name": "Miners Foundry",
+      "lat": 39.26202,
+      "lon": -121.0204,
+      "note": "Built in 1856. The first Pelton water wheels were made here in 1879, and they changed hard-rock mining.",
+      "src": "https://ohp.parks.ca.gov/?page_id=21443",
+      "art": "Broad",
+      "kind": "Foundry",
+      "tags": [
+        "chl"
+      ],
+      "fame": 2
+    },
+    {
+      "name": "North Star House",
+      "lat": 39.194167,
+      "lon": -121.076389,
+      "note": "Julia Morgan designed this house in 1904 for James Hague, who owned the North Star Mine.",
+      "src": "https://en.wikipedia.org/wiki/North_Star_House_(Grass_Valley,_California)",
+      "art": "Ravine",
+      "kind": "Historic house",
+      "tags": [
+        "mine",
+        "nrhp"
+      ],
+      "fame": 2
+    },
+    {
+      "name": "Nevada County Narrow Gauge Railroad Museum",
+      "lat": 39.2495,
+      "lon": -121.01855,
+      "note": "A museum of the narrow-gauge railroad that ran from Colfax to Nevada City.",
+      "src": "https://en.wikipedia.org/wiki/Nevada_County_Narrow_Gauge_Railroad_Museum",
+      "art": "Roadster",
+      "kind": "Museum",
+      "tags": [
+        "museum",
+        "narrow-gauge"
+      ],
+      "fame": 2
+    },
+    {
+      "name": "Scotts Flat Lake",
+      "lat": 39.27517,
+      "lon": -120.92443,
+      "note": "The lake has beaches, a marina and campsites. Its 1948 dam holds back Deer Creek.",
+      "src": "https://en.wikipedia.org/wiki/Scotts_Flat_Reservoir",
+      "art": "Roadster",
+      "kind": "Lake",
+      "tags": [
+        "campground",
+        "creek",
+        "lake",
+        "park",
+        "reservoir",
+        "swim-spot",
+        "water"
+      ],
+      "fame": 2
+    },
+    {
+      "name": "Independence Trail",
+      "lat": 39.2913,
+      "lon": -121.09766,
+      "note": "Volunteers rebuilt the old Excelsior mining ditch into the first wheelchair-accessible wilderness trail in the nation.",
+      "src": "https://en.wikipedia.org/wiki/Independence_Trail",
+      "art": "Yuba",
+      "kind": "Trail",
+      "tags": [
+        "park",
+        "state-park",
+        "syrsp",
+        "trail"
+      ],
+      "fame": 2
+    },
+    {
+      "name": "Davis Mill",
+      "lat": 39.29056,
+      "lon": -120.98833,
+      "note": "This stamp mill crushed ore for the Davis family's Randolph Mine from 1915 to 1940.",
+      "src": "https://en.wikipedia.org/wiki/Davis_Mill_(Nevada_City,_California)",
+      "art": "Ravine",
+      "kind": "Stamp mill",
+      "tags": [
+        "mine",
+        "nrhp"
+      ],
+      "fame": 0
+    },
+    {
+      "name": "Ott's Assay Office",
+      "lat": 39.26331,
+      "lon": -121.01731,
+      "note": "In 1859 James Ott tested the silver ore that started the Comstock rush. The South Yuba Canal office next door is a state landmark.",
+      "src": "https://en.wikipedia.org/wiki/Ott%27s_Assay_Office",
+      "art": "Broad",
+      "kind": "Assay office",
+      "tags": [
+        "chl",
+        "nrhp"
+      ],
+      "fame": 1
+    },
+    {
+      "name": "Nevada Brewery",
+      "lat": 39.2618,
+      "lon": -121.01603,
+      "note": "A brewery stood here from 1857. Its granite walls went up in 1882.",
+      "src": "https://en.wikipedia.org/wiki/Nevada_Brewery",
+      "art": "Broad",
+      "kind": "Historic building",
+      "tags": [
+        "nrhp"
+      ],
+      "fame": 0
+    },
+    {
+      "name": "Aaron A. Sargent House",
+      "lat": 39.26396,
+      "lon": -121.02147,
+      "note": "Aaron and Ellen Sargent made their home here after 1852. The Broad Street house was built before 1856.",
+      "src": "https://en.wikipedia.org/wiki/Aaron_A._Sargent_House",
+      "art": "Broad",
+      "kind": "Historic house",
+      "tags": [
+        "nrhp"
+      ],
+      "fame": 0
+    },
+    {
+      "name": "Doris Foley Library",
+      "lat": 39.2636,
+      "lon": -121.01878,
+      "note": "Nevada City's Carnegie library was built in 1907. It is now the county's library for historical research.",
+      "src": "https://en.wikipedia.org/wiki/Doris_Foley_Library_for_Historical_Research",
+      "art": "Broad",
+      "kind": "Library",
+      "tags": [
+        "library",
+        "nrhp"
+      ],
+      "fame": 1
+    },
+    {
+      "name": "Grass Valley Library",
+      "lat": 39.21692,
+      "lon": -121.06335,
+      "note": "This Carnegie library on Mill Street stands where philosopher Josiah Royce was born.",
+      "src": "https://en.wikipedia.org/wiki/Grass_Valley_Public_Library",
+      "art": "Broad",
+      "kind": "Library",
+      "tags": [
+        "library",
+        "nrhp"
+      ],
+      "fame": 1
+    },
+    {
+      "name": "Lola Montez Home",
+      "lat": 39.21661,
+      "lon": -121.06401,
+      "note": "Lola Montez settled in Grass Valley in 1852 and built the only home she ever owned here.",
+      "src": "https://ohp.parks.ca.gov/?page_id=21443",
+      "art": "Broad",
+      "kind": "Historic house",
+      "tags": [
+        "chl"
+      ],
+      "fame": 1
+    },
+    {
+      "name": "Sierra College Nevada County Campus",
+      "lat": 39.23382,
+      "lon": -121.05064,
+      "note": "Sierra College opened its Grass Valley campus in 1996.",
+      "src": "https://www.sierracollege.edu/visit-sierra-college/nevada-county-campus/",
+      "art": "Roadster",
+      "kind": "College",
+      "tags": [
+        "school"
+      ],
+      "fame": 2
+    },
+    {
+      "name": "Bell Hill Academy",
+      "lat": 39.21569,
+      "lon": -121.06788,
+      "note": "A public elementary school on South School Street in Grass Valley.",
+      "src": "https://www.cde.ca.gov/SchoolDirectory/details?cdscode=29663320125955",
+      "art": "Gilmore",
+      "kind": "School",
+      "tags": [
+        "open-school",
+        "school"
+      ],
+      "fame": 1
+    },
+    {
+      "name": "Ready Springs Elementary School",
+      "lat": 39.19522,
+      "lon": -121.18184,
+      "note": "A public school in Penn Valley for grades 4 to 8.",
+      "src": "https://www.cde.ca.gov/SchoolDirectory/details?cdscode=29768776027189",
+      "art": "Roadster",
+      "kind": "School",
+      "tags": [
+        "open-school",
+        "school"
+      ],
+      "fame": 1
+    },
+    {
+      "name": "Grizzly Hill School",
+      "lat": 39.37128,
+      "lon": -120.9905,
+      "note": "A public K-8 school on the San Juan Ridge.",
+      "src": "https://www.cde.ca.gov/SchoolDirectory/details?cdscode=29664156089403",
+      "art": "Roadster",
+      "kind": "School",
+      "tags": [
+        "open-school",
+        "school"
+      ],
+      "fame": 1
+    },
+    {
+      "name": "Clear Creek Elementary School",
+      "lat": 39.14267,
+      "lon": -121.14356,
+      "note": "A public K-8 school off McCourtney Road. It is the only school in its district.",
+      "src": "https://www.cde.ca.gov/SchoolDirectory/details?cdscode=29663246027098",
+      "art": "Roadster",
+      "kind": "School",
+      "tags": [
+        "open-school",
+        "school"
+      ],
+      "fame": 1
+    },
+    {
+      "name": "Silver Springs High School",
+      "lat": 39.21076,
+      "lon": -121.06307,
+      "note": "A public continuation high school on Park Avenue in Grass Valley.",
+      "src": "https://www.cde.ca.gov/SchoolDirectory/details?cdscode=29663572930071",
+      "art": "Ravine",
+      "kind": "School",
+      "tags": [
+        "open-school",
+        "school"
+      ],
+      "fame": 0
+    },
+    {
+      "name": "Williams Ranch Elementary School",
+      "lat": 39.25321,
+      "lon": -121.20491,
+      "note": "A public school in Penn Valley for kindergarten to grade 3.",
+      "src": "https://www.cde.ca.gov/SchoolDirectory/details?cdscode=29768776110746",
+      "art": "Gilmore",
+      "kind": "School",
+      "tags": [
+        "open-school",
+        "school"
+      ],
+      "fame": 0
+    },
+    {
+      "name": "Yuba River Charter School",
+      "lat": 39.22637,
+      "lon": -121.08278,
+      "note": "A public K-8 charter school in Grass Valley.",
+      "src": "https://www.cde.ca.gov/SchoolDirectory/details?cdscode=29102980114322",
+      "art": "Roadster",
+      "kind": "School",
+      "tags": [
+        "open-school",
+        "school"
+      ],
+      "fame": 0
+    },
+    {
+      "name": "Nevada City School of the Arts",
+      "lat": 39.25458,
+      "lon": -121.14668,
+      "note": "A public K-8 charter school on Bitney Springs Road.",
+      "src": "https://www.cde.ca.gov/SchoolDirectory/details?cdscode=29102980114330",
+      "art": "Ravine",
+      "kind": "School",
+      "tags": [
+        "open-school",
+        "school"
+      ],
+      "fame": 0
+    },
+    {
+      "name": "Western Gateway Park",
+      "lat": 39.2031,
+      "lon": -121.19153,
+      "note": "An 88-acre park in Penn Valley. It first opened in 1976.",
+      "src": "https://www.westerngatewaypark.com/about",
+      "art": "Roadster",
+      "kind": "Park",
+      "tags": [
+        "park"
+      ],
+      "fame": 2
+    },
+    {
+      "name": "Sugarloaf Mountain",
+      "lat": 39.27339,
+      "lon": -121.0178,
+      "note": "Nevada City bought the peak north of town in 2011. It is now a 30-acre open space preserve.",
+      "src": "https://bylt.org/trail/sugarloaf-mountain-trail/",
+      "art": "Broad",
+      "kind": "Summit",
+      "tags": [
+        "park",
+        "summit",
+        "trail"
+      ],
+      "fame": 1
+    },
+    {
+      "name": "Deer Creek Tribute Trail",
+      "lat": 39.26142,
+      "lon": -121.03085,
+      "note": "Nearly 8 miles of paths and trails along Deer Creek, starting in downtown Nevada City.",
+      "src": "https://bylt.org/trail/deer-creek-tribute-trail-system/",
+      "art": "Gilmore",
+      "kind": "Trail",
+      "tags": [
+        "creek",
+        "park",
+        "trail"
+      ],
+      "fame": 1
+    },
+    {
+      "name": "Eric W. Rood Administrative Center",
+      "lat": 39.27004,
+      "lon": -121.02649,
+      "note": "Most county departments have offices in this building at the north edge of Nevada City.",
+      "src": "https://nevadacountyca.gov/935/Nevada-City-Office",
+      "art": "Roadster",
+      "kind": "County offices",
+      "tags": [
+        "government"
+      ],
+      "fame": 1
+    },
+    {
+      "name": "Nevada City City Hall",
+      "lat": 39.26267,
+      "lon": -121.01953,
+      "note": "Built in 1937 as a WPA project. The courthouse architect, George Sellon, designed it.",
+      "src": "https://en.wikipedia.org/wiki/Nevada_City_City_Hall",
+      "art": "Broad",
+      "kind": "City hall",
+      "tags": [
+        "government",
+        "nrhp"
+      ],
+      "fame": 1
     }
   ],
   "days": [
