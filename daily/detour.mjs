@@ -6,6 +6,7 @@ const opened=()=>dlg.hasAttribute('open')
 function modal(t){info.innerHTML=t;if(!opened()){if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}dlg.scrollTop=0}
 function shut(){if(dlg.close)dlg.close();else dlg.removeAttribute('open')}
 $('dialog form button').onclick=e=>{if(!dlg.close){e.preventDefault();shut()}}
+const site='https://foothill.lessq.ing/daily/'
 const track=(n,o)=>{try{if(window.gtag)gtag('event',n,o||{})}catch(e){}}
 // Static build: no server. Rarity is editorial, rankings come from this device only.
 const api=async(path,body)=>{if(body)return {ok:true,offline:true};if(path==='profile')return {offline:true};if(path.indexOf('board?atlas')===0)return {};return {results:[]}}
@@ -248,7 +249,7 @@ function countdown(){
 // Only roll over to a new day when no route is half played.
 setInterval(()=>{if(mode==='daily'&&today()!==now&&!document.hidden&&!end&&!pins.length&&!opened())location.reload();else countdown()},30000)
 function shareText(){
- return 'Daily Detour · '+date(day)+(hard?' · Hard mode':'')+'\n'+pts().map(v=>['⬜','🟩','🟦','🟪','🟨'][v/25]).join('')+' '+fmt(sum())+'/500\n'+location.origin+location.pathname+'?challenge='+day+'-'+sum()
+ return 'Daily Detour · '+date(day)+(hard?' · Hard mode':'')+'\n'+pts().map(v=>['⬜','🟩','🟦','🟪','🟨'][v/25]).join('')+' '+fmt(sum())+'/500\n'+site+'?challenge='+day+'-'+sum()
 }
 function copyBox(text){
  const box=$('#copybox');box.hidden=false;box.value=text
@@ -273,7 +274,7 @@ async function card(){
  c.textAlign='center';function line(t,y,size,font='Work',color='#fff6de'){c.font='bold '+size+'px '+font;c.fillStyle=color;c.fillText(t,540,y,850)}
  line('NEVADA COUNTY   /   '+date(day).toUpperCase(),257,34,'Work','#faca68');line('Daily Detour',395,112,'Field');line(fmt(sum())+' / 500',550,98)
  pts().forEach((v,i)=>{c.fillStyle=['#f8f2df','#76d0a7','#94c5ec','#d9b0f5','#fac65c'][v/25];c.beginPath();c.arc(240+i*150,661,62,0,7);c.fill();c.fillStyle='#153e39';c.font='bold 34px Work';c.fillText(v,240+i*150,674)})
- line('Can you beat my route?',812,48,'Field');line((location.host+location.pathname).replace(/\/(index\.html)?$/,''),875,29,'Work','#faca68')
+ line('Can you beat my route?',812,48,'Field');line('foothill.lessq.ing/daily',875,29,'Work','#faca68')
  const a=document.createElement('a');a.download='daily-detour-'+day+'.png';a.href=canvas.toDataURL();a.click()
 }
 function board(){
