@@ -7,6 +7,7 @@ var SHOP='https://foothilldetours-shop.fourthwall.com/products/';
 var KEY='fd.hidden.v1';
 var DAY_MS=864e5;
 function $(id){return document.getElementById(id)}
+function icon(n){return '<svg class="i" aria-hidden="true"><use href="../assets/icons.svg#'+n+'"/></svg>'}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function track(n,o){try{if(window.gtag)window.gtag('event',n,o||{})}catch(e){}}
 
@@ -59,7 +60,7 @@ function play(d,isPractice){
   if(practice){rec={picks:[],done:false,won:false,answer:r.a}}
   else{rec=data.days[day];if(!rec||rec.id!==r.id){rec={id:r.id,picks:[],done:false,won:false,answer:r.a}}}
   $('date').textContent=(practice?'Past day · ':'')+fmtDate(day)+' · #'+num(day);
-  var st=streak(today);$('streak').textContent=st?'🔥 '+st+'-day streak':'';
+  var st=streak(today);$('streak').innerHTML=st?icon('flame')+st+'-day streak':'';
   var now=$('now');now.src='img/'+r.id+'-now.jpg';now.alt=r.now;
   var then=$('then');then.alt='Historic view: '+r.then;then.removeAttribute('src');
   $('place').textContent=r.place;$('q').textContent=r.q;
@@ -111,7 +112,7 @@ function dragFrom(e){
 function reveal(fresh){
   var then=$('then');then.src='img/'+r.id+'-then.jpg';
   setSlider(true);
-  $('labthen').textContent='THEN';
+  $('labthen').textContent='Then';
   $('cap').innerHTML='<b>Then:</b> '+esc(r.then)+'. '+credit(r.tc,'Image')+'<br><b>Now:</b> '+esc(r.now)+'. '+credit(r.nc,'Photo');
   $('ask').hidden=true;
   var tries=rec.picks.length,won=rec.won;
@@ -119,21 +120,22 @@ function reveal(fresh){
     '<h2>'+esc(r.title)+'</h2><p class="hint"><b>Answer:</b> '+esc(r.a)+'</p><ul class="facts">';
   for(var i=0;i<r.facts.length;i++)h+='<li>'+esc(r.facts[i])+'</li>';
   h+='</ul><p class="src">Source'+(r.src.length>1?'s':'')+': ';
-  for(i=0;i<r.src.length;i++)h+=(i?' · ':'')+'<a href="'+esc(r.src[i][1])+'" target="_blank" rel="noopener">'+esc(r.src[i][0])+' ↗</a>';
+  for(i=0;i<r.src.length;i++)h+=(i?' · ':'')+'<a href="'+esc(r.src[i][1])+'" target="_blank" rel="noopener">'+esc(r.src[i][0])+icon('arrow-up-right')+'</a>';
   h+='</p><p class="hint">Drag the slider on the photo to compare then and now.</p>';
   h+='<div class="card">';
   if(practice)h+='<p class="practice">Past day: just for fun, not scored.</p>';
-  h+='<div class="grid" aria-label="Your result">'+grid(rec)+(won?'':'⬜')+'</div>';
+  h+='<div class="tally"><span class="scale" aria-hidden="true">';for(i=0;i<2;i++){var pk=rec.picks[i];h+='<i class="'+(pk==null?'':pk===r.a?'hit':'miss')+'"></i>'}
+  h+='</span><span class="cap">'+(won?'Solved in '+tries+(tries===1?' try':' tries'):'Not solved')+'</span></div>';
   h+='<div class="row"><button type="button" class="cta" id="share">Share result</button>'+(practice?'<button type="button" class="link" id="back">Back to today</button>':'<span class="hint" id="next"></span>')+'</div>';
   h+='<textarea class="copybox" id="copybox" rows="5" readonly hidden></textarea><p class="hint" id="copied" aria-live="polite"></p>';
   if(!practice){var p=stats();h+='<div class="stats"><div><b>'+p.played+'</b>Played</div><div><b>'+p.won+'</b>Solved</div><div><b>'+streak(today)+'</b>Streak</div></div>'}
   h+='<p class="row" style="margin:12px 0 0"><button type="button" class="link" id="more">Play past days</button></p></div>';
   var g=GEAR[r.tee];
-  if(g)h+='<p class="tee">Like this place? The <a href="'+esc(SHOP+g[1]+'?utm_source=hidden_plain_sight&utm_medium=game&utm_campaign=games&utm_content='+r.id)+'" target="_blank" rel="noopener">'+esc(g[0])+' tee</a> is a nod to it ↗</p>';
+  if(g)h+='<p class="tee">Like this place? The <a href="'+esc(SHOP+g[1]+'?utm_source=hidden_plain_sight&utm_medium=game&utm_campaign=games&utm_content='+r.id)+'" target="_blank" rel="noopener">'+esc(g[0])+' tee</a> is a nod to it.</p>';
   var box=$('reveal');box.innerHTML=h;box.hidden=false;
   $('share').onclick=share;$('more').onclick=showPast;
   if($('back'))$('back').onclick=function(){play(today,false)};
-  var st=streak(today);$('streak').textContent=st?'🔥 '+st+'-day streak':'';
+  var st=streak(today);$('streak').innerHTML=st?icon('flame')+st+'-day streak':'';
   tick();
   if(fresh){try{$('photo').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){try{$('photo').scrollIntoView(true)}catch(e2){}}}
 }
@@ -141,7 +143,7 @@ function stats(){var p=0,w=0;for(var k in data.days)if(data.days.hasOwnProperty(
 var timer;
 function tick(){
   clearTimeout(timer);var el=$('next');if(!el)return;
-  if(pacificDay()!==today){el.innerHTML='<button type="button" class="link" id="fresh">A new spot is ready ↻</button>';$('fresh').onclick=function(){today=pacificDay();play(today,false)};return}
+  if(pacificDay()!==today){el.innerHTML='<button type="button" class="link" id="fresh">A new spot is ready</button>';$('fresh').onclick=function(){today=pacificDay();play(today,false)};return}
   var n=new Date(),left;
   try{var parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(n),hh=0,mm=0;
     for(var i=0;i<parts.length;i++){if(parts[i].type==='hour')hh=+parts[i].value;if(parts[i].type==='minute')mm=+parts[i].value}
@@ -150,8 +152,8 @@ function tick(){
   timer=setTimeout(tick,30000);
 }
 function shareText(){
-  return '🔎 Hidden in Plain Sight #'+num(day)+(practice?' (past day)':'')+'\n'+grid(rec)+(rec.won?'':'⬜')+' '+(rec.won?'solved in '+rec.picks.length+(rec.picks.length===1?' try':' tries'):'missed it')+
-    (practice?'':'\n🔥 '+streak(today)+'-day streak')+'\n'+URL;
+  return 'Hidden in Plain Sight #'+num(day)+(practice?' (past day)':'')+'\n'+grid(rec)+(rec.won?'':'⬜')+' '+(rec.won?'solved in '+rec.picks.length+(rec.picks.length===1?' try':' tries'):'missed it')+
+    (practice?'':'\n'+streak(today)+'-day streak')+'\n'+URL;
 }
 function share(){
   var text=shareText();track('hidden_share',{round:r.id,day:num(day)});
@@ -167,8 +169,8 @@ function sheet(html){$('info').innerHTML=html;$('sheet').hidden=false;try{$('clo
 function closeSheet(){$('sheet').hidden=true}
 function showPast(){
   var h='<h2 id="sheettitle">Past days</h2><p class="hint">Replay any of the last 30 days. Past days are just for fun and don’t change your streak.</p><div class="days">',any=false;
-  for(var d=today-1;d>=Math.max(LAUNCH,today-30);d--){any=true;var x=data.days[d],mark=x&&x.done?(x.won?' ✅':' ❌'):'';
-    h+='<button type="button" data-day="'+d+'">#'+num(d)+mark+'<span>'+esc(fmtDate(d))+'</span></button>'}
+  for(var d=today-1;d>=Math.max(LAUNCH,today-30);d--){any=true;var x=data.days[d],mark=x&&x.done?(x.won?icon('check')+'<span class="sr">solved</span>':icon('x')+'<span class="sr">missed</span>'):'';
+    h+='<button type="button" data-day="'+d+'"'+(x&&x.done?' class="'+(x.won?'won':'lost')+'"':'')+'><b>#'+num(d)+mark+'</b><span>'+esc(fmtDate(d))+'</span></button>'}
   h+='</div>';
   if(!any)h+='<p>Hidden in Plain Sight started today, so there are no past days yet. Come back tomorrow for a new spot, and today’s will be here to replay.</p>';
   if(practice||day!==today)h+='<p><button type="button" class="link" data-day="'+today+'">Back to today</button></p>';
@@ -180,7 +182,7 @@ function showHow(){
   sheet('<h2 id="sheettitle">How to play</h2><p>Every day there’s one real spot in or near Nevada County, shown as it looks today. Most people drive past without a second look.</p><p>Pick what used to be there, or what the place is hiding. You get two tries.</p><p>Then slide between the old photo or map and today’s view, read what happened there, and follow the source to learn more.</p><p>Everyone gets the same spot each day. A new one comes at midnight Pacific time.</p><p class="hint">'+(canSave?'Your streak is saved on this device.':'This browser is blocking storage, so your streak resets when you close the page.')+'</p>');
 }
 function showCredits(){
-  var h='<h2 id="sheettitle">Photo credits &amp; sources</h2><p class="hint">We only use public-domain or freely licensed images. Photos marked CC are cropped and resized. Facts come from the sources linked with each spot.</p><ul class="credits">';
+  var h='<h2 id="sheettitle">Photo credits and sources</h2><p class="hint">We only use public-domain or freely licensed images. Photos marked CC are cropped and resized. Facts come from the sources linked with each spot.</p><ul class="credits">';
   h+='<li><b>Today</b>: '+esc(r.title)+'<br>'+credit(r.nc,'Now')+'<br>'+(rec.done?credit(r.tc,'Then'):'Then: shown after you answer')+'</li>';
   h+='</ul><p class="hint">Credits for every spot are shown on screen with its photos.</p>';
   sheet(h);

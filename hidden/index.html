@@ -7,7 +7,9 @@
 <meta name="description" content="One real Nevada County spot a day. You've probably driven past it. Can you say what used to be there?">
 <link rel="canonical" href="https://foothill.lessq.ing/hidden/">
 <link rel="icon" href="../assets/hidden-icon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#103b36">
+<meta name="theme-color" content="#fbfbf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1613" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Foothill Detours">
 <meta property="og:title" content="Hidden in Plain Sight • Nevada County">
@@ -21,24 +23,31 @@
 <meta name="twitter:title" content="Hidden in Plain Sight • Nevada County">
 <meta name="twitter:description" content="One real spot a day. You've probably driven past it. What used to be here?">
 <meta name="twitter:image" content="https://foothill.lessq.ing/hidden/share.jpg">
+<link rel="preload" href="../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/modern-normalize.css">
+<link rel="stylesheet" href="../assets/theme.css">
 <link rel="stylesheet" href="game.css">
 <!-- GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDE1TRLTH0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JDE1TRLTH0');</script>
 </head>
 <body>
-<header><a class="brand" href="../" title="More Foothill Detours games"><img src="../assets/hidden-icon.svg" width="30" height="30" alt="">Hidden in Plain Sight</a><nav><button id="how" type="button" aria-label="How to play">?</button><button id="past" type="button">Past days</button></nav></header>
-<a class="topdeal" href="https://foothilldetours-shop.fourthwall.com/products/lake-olympia-high-dive-team-dark-cotton-tee?utm_source=hidden_plain_sight&amp;utm_medium=game&amp;utm_campaign=games&amp;utm_content=top_deal" target="_blank" rel="noopener"><img src="../assets/olympia-tee.jpg" alt="" width="24" height="32"><span>Lake Olympia tee · <b>20% off</b> with FIRST20 ↗</span></a>
+<header class="collar">
+  <a class="mark" href="../" title="More Foothill Detours games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 20H2Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="14.5" r="2.2" fill="currentColor"/></svg><span class="long">Foothill Detours</span></a>
+  <span class="sheet">Hidden in Plain Sight</span>
+  <nav class="end" aria-label="Game menu"><button class="btn quiet tool" id="how" type="button" aria-label="How to play"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#circle-help"/></svg><span>How</span></button><button class="btn quiet tool" id="past" type="button" aria-label="Past days"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#calendar"/></svg><span>Past days</span></button></nav>
+</header>
+<div class="dealrow"><a class="deal" href="https://foothilldetours-shop.fourthwall.com/products/lake-olympia-high-dive-team-dark-cotton-tee?utm_source=hidden_plain_sight&amp;utm_medium=game&amp;utm_campaign=games&amp;utm_content=top_deal" target="_blank" rel="noopener"><img src="../assets/olympia-tee.jpg" alt="" width="24" height="32"><span class="off">20% off</span><span>Lake Olympia tee · code <code>FIRST20</code></span><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg></a></div>
 <main id="game">
-<div id="hud"><small id="date">NEVADA COUNTY</small><small id="streak"></small></div>
-<figure id="photo"><div id="frame"><img id="now" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="800" height="600" fetchpriority="high"><div id="thenwrap" hidden><img id="then" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="800" height="600"></div><i id="bar" hidden></i><span class="lab" id="labthen" hidden>THEN</span><span class="lab" id="labnow" hidden>NOW</span></div>
+<div id="hud"><span id="date" class="cap">Nevada County</span><span id="streak" class="cap"></span></div>
+<figure id="photo"><div id="frame" class="neat"><img id="now" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="800" height="600" fetchpriority="high"><div id="thenwrap" hidden><img id="then" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="800" height="600"></div><i id="bar" hidden><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#chevrons-left-right"/></svg></i><span class="lab" id="labthen" hidden>Then</span><span class="lab" id="labnow" hidden>Now</span></div>
 <input id="slide" type="range" min="0" max="100" value="50" aria-label="Slide between then and now" hidden>
 <figcaption id="cap"></figcaption></figure>
-<section id="ask" aria-live="polite"><small id="place"></small><h1 id="q">Loading today’s spot…</h1><p id="hint"></p><div id="choices"></div></section>
+<section id="ask" aria-live="polite"><p id="place" class="cap"></p><h1 id="q">Loading today’s spot…</h1><p id="hint"></p><div id="choices"></div></section>
 <section id="reveal" hidden aria-live="polite"></section>
 </main>
-<footer><button id="credits" type="button">Photo credits &amp; sources</button> · <a href="https://foothilldetours-shop.fourthwall.com/?utm_source=hidden_plain_sight&amp;utm_medium=game&amp;utm_campaign=games" target="_blank" rel="noopener">Foothill Detours</a> · <span id="saved">Saved on this device</span></footer>
-<div id="sheet" hidden><div id="sheetbox" role="dialog" aria-modal="true" aria-labelledby="sheettitle"><button id="close" type="button" aria-label="Close">×</button><div id="info"></div></div></div>
+<footer class="colophon"><button id="credits" type="button">Photo credits and sources</button><a href="https://foothilldetours-shop.fourthwall.com/?utm_source=hidden_plain_sight&amp;utm_medium=game&amp;utm_campaign=games" target="_blank" rel="noopener">Foothill Detours shop</a><span id="saved">Saved on this device</span></footer>
+<div id="sheet" hidden><div id="sheetbox" role="dialog" aria-modal="true" aria-labelledby="sheettitle"><button id="close" type="button" aria-label="Close"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#x"/></svg></button><div id="info"></div></div></div>
 <script src="rounds.js"></script>
 <script src="game.js"></script>
 </body>
