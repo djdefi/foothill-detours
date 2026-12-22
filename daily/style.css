@@ -165,3 +165,5 @@ a.rank:hover{background:var(--paper-2)}
   #panel small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #panel>b{font-size:1rem}
 }
+
+@media (max-width:480px){#zoom{right:0;bottom:0;border-width:0 0 0 1.5px;border-top:1.5px solid #1b1f1c}#zoom button{width:34px;height:34px;position:relative}#zoom button::after{content:'';position:absolute;inset:-5px}}
