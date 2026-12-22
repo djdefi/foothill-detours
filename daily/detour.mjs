@@ -101,6 +101,9 @@ map.onkeydown=e=>{
 const list=()=>rounds[index].list,pts=()=>pins.map((x,i)=>rounds[i].list[x].reward),sum=()=>pts().reduce((a,b)=>a+b,0)
 // Map dots use fixed inks (the map is always a light sheet); page text uses theme tokens so dark mode stays readable.
 const palette=['#1e7a46','#1d6697','#7a3e98','#b07a00'],ink=p=>p&&p.valid?palette[p.tier]:'#c4321f',tone=p=>p&&p.valid?'var(--tier'+p.tier+')':'var(--miss)',toneN=t=>'var(--tier'+t+')'
+// Map furniture baked into map.svg (map units): road shields, compass, scale bar, Colfax, river names.
+const FURNITURE=[[311,220,365,256],[337,857,391,893],[226,586,280,622],[827,308,881,344],[574,681,628,717],[726,840,780,876],[25,0,130,140],[45,880,195,950],[585,920,725,968],[455,115,705,205],[515,840,680,905]]
+const TOWNS=new Set(['Grass Valley','Nevada City','Penn Valley','Alta Sierra'])
 const stop=i=>data.stops[i],name=i=>stop(i).name+(stop(i).historical?' · historic':'')
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])
 const tellUs=' · <a href="https://www.facebook.com/profile.php?id=61597370147258" target="_blank" rel="noopener">Think we got this wrong? Tell us</a>'
@@ -115,13 +118,30 @@ function paint(){
  dots+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+(show?5.5:4)*u+'" fill="'+(show?ink(p):reveal?'#7d847e':'#1b1f1c')+'" fill-opacity="'+(reveal&&!show?.55:.9)+'" stroke="#ffffff" stroke-width="'+1.5*u+'"/>'
  if(big)ring+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+11*u+'" fill="none" stroke="'+(i===nearMiss?palette[0]:reveal?ink(p):'#c4321f')+'" stroke-width="'+3*u+'"/>'
  })
- // Labels: famous places first, skipping any that would overlap.
+ // Labels: towns and famous places first. Each tries above, below, right, left of its dot and is dropped if every spot hits a dot, another label, map furniture or the edge.
  if(!(hard&&!reveal)){
- const order=centers.map((c,i)=>i).filter(i=>seen(centers[i])&&i!==selected&&(z>=1.5||stop(i).fame>=2)).sort((a,b)=>(stop(b).fame-stop(a).fame)||a-b)
- if(nearMiss>=0)order.unshift(nearMiss)
- order.forEach(i=>{const [x,y]=centers[i],n=stop(i).name,wd=(n.length*6.9+8)*u,h=15*u,bx=[x-wd/2,y-h-6*u,x+wd/2,y-6*u]
- if(boxes.some(o=>bx[0]<o[2]&&bx[2]>o[0]&&bx[1]<o[3]&&bx[3]>o[1]))return
- boxes.push(bx);labels.push('<text x="'+x+'" y="'+(y-8*u)+'" font-size="'+12*u+'">'+esc(n)+'</text>')})
+ const minFame=z>=2.5?0:z>=1.5?1:w<480?3:2,pad=5*u,box=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]
+ const blocks=FURNITURE.slice(),inside=b=>b[0]>view[0]+3*u&&b[1]>view[1]+3*u&&b[2]<view[0]+view[2]-3*u&&b[3]<view[1]+view[2]-3*u
+ // zoom buttons sit over the map's bottom-right corner
+ const zb=$('#zoom').getBoundingClientRect(),mb=map.getBoundingClientRect(),px=v=>v*u
+ if(zb.width)blocks.push([view[0]+px(zb.left-mb.left-4),view[1]+px(zb.top-mb.top-4),view[0]+view[2],view[1]+view[2]])
+ if(selected>=0){const [ax,ay]=[aim[0]*1000,aim[1]*1000],tw=(stop(selected).name.length*8+20)*u;blocks.push([ax-Math.max(20*u,tw/2),ay-(end||hard&&!reveal?46:74)*u,ax+Math.max(20*u,tw/2),ay+8*u])}
+ centers.forEach((c,i)=>{if(seen(c))blocks.push([c[0]-pad,c[1]-pad,c[0]+pad,c[1]+pad,i])})
+ const order=centers.map((c,i)=>i).filter(i=>seen(centers[i])&&i!==selected&&(TOWNS.has(stop(i).name)||stop(i).fame>=minFame)).sort((a,b)=>(TOWNS.has(stop(b).name)-TOWNS.has(stop(a).name))||(stop(b).fame-stop(a).fame)||a-b)
+ if(nearMiss>=0&&nearMiss!==selected)order.unshift(nearMiss)
+ order.forEach(i=>{const [x,y]=centers[i],town=TOWNS.has(stop(i).name),n=town?stop(i).name.toUpperCase():stop(i).name,f=(town?(w<400?12.5:14):12)*u,wd=n.length*f*(town?.62:.54)+4*u,h=f*1.15,g=6*u
+ const spots=[[x,y-g-h,'middle'],[x,y+g,'middle'],[x+g+1*u,y-h/2,'start'],[x-g-1*u,y-h/2,'end']]
+ // Towns are area names: if the dot's own sides are crowded, set the name in the nearest clear space around the town.
+ if(town)for(let r=12;r<=100;r+=8)for(let a=0;a<16;a++){const t=a*Math.PI/8;spots.push([x+Math.cos(t)*r*1.6*u,y+Math.sin(t)*r*u-h/2,'middle',1])}
+ for(const [sx,top,anchor,far] of spots){
+  const l=anchor==='middle'?sx-wd/2:anchor==='start'?sx:sx-wd,bx=[l,top,l+wd,top+h]
+  if(!inside(bx)||blocks.some(o=>o[4]!==i&&box(bx,o)))continue
+  // a set-off town name gets a hairline back to its dot, which must not cross another name
+  const lx=Math.max(bx[0],Math.min(x,bx[2])),ly=Math.max(bx[1],Math.min(y,bx[3]))
+  if(far&&blocks.some(o=>o.length===4&&[.15,.3,.45,.6,.75,.9].some(t=>{const px=lx+(x-lx)*t,py=ly+(y-ly)*t;return px>o[0]&&px<o[2]&&py>o[1]&&py<o[3]})))continue
+  blocks.push(bx)
+  if(far)labels.unshift('<line class="lead" x1="'+lx+'" y1="'+ly+'" x2="'+x+'" y2="'+y+'" stroke-width="'+1.2*u+'"/>')
+  labels.push('<text'+(town?' class="town" stroke-width="'+4.5*u+'"':'')+' x="'+sx+'" y="'+(top+h*.8)+'" font-size="'+f+'" text-anchor="'+anchor+'">'+esc(n)+'</text>');break}})
  }
  html('#line',dots+ring+'<g class="names" stroke-width="'+3.5*u+'">'+labels.join('')+'</g>')
  root.innerHTML=''
