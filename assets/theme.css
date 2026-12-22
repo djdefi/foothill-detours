@@ -1,0 +1,160 @@
+/* Foothill Detours theme: a USGS 7.5′ quadrangle sheet, read on a phone.
+   Fonts: Barlow + Barlow Condensed (Jeremy Tribby, OFL) and Source Serif 4 (Adobe, OFL), via Fontsource.
+   Icons: Lucide (ISC), /assets/icons.svg. Load after /assets/modern-normalize.css. */
+
+@font-face{font-family:"Barlow";src:url(fonts/barlow-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-latin-wght-normal.woff2) format("woff2-variations");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-latin-wght-italic.woff2) format("woff2-variations");font-weight:200 900;font-style:italic;font-display:swap}
+
+:root{
+  color-scheme:light dark;
+  /* map inks */
+  --paper:#fbfbf7;
+  --paper-2:#f1f2ea;
+  --ink:#1b1f1c;
+  --ink-2:#4f5a53;
+  --rule:#1b1f1c;
+  --hair:#c9ccc2;
+  --contour:#a2683a;
+  --contour-ink:#7a4a24;
+  --water:#0a6690;
+  --water-tint:#cfe6f2;
+  --wood:#1e7a46;
+  --wood-tint:#d6e8c8;
+  --urban-tint:#f3dcd3;
+  --road:#c4321f;
+  --road-deep:#9c2415;
+  --on-road:#fff;
+  --gold:#a64b0d;
+  --focus:#0a6690;
+
+  /* type */
+  --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --ui:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --read:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --t-xs:.8125rem;
+  --t-sm:.9375rem;
+  --t-md:1.0625rem;
+  --t-lg:1.3125rem;
+  --t-xl:clamp(1.6rem,1.2rem + 2vw,2.1rem);
+  --t-2xl:clamp(2.2rem,1.4rem + 4vw,3.6rem);
+  --track:.06em;
+
+  /* space, shape, motion */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;
+  --r1:2px;--r2:4px;
+  --tap:44px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --fast:120ms;
+  --med:220ms;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#0f1613;
+    --paper-2:#17211c;
+    --ink:#e6ece4;
+    --ink-2:#a9b5ac;
+    --rule:#8f9c93;
+    --hair:#2f3c35;
+    --contour:#c8935f;
+    --contour-ink:#d29a66;
+    --water:#6cc4ee;
+    --water-tint:#163243;
+    --wood:#7fd39b;
+    --wood-tint:#1f3526;
+    --urban-tint:#3a2420;
+    --road:#ff7a66;
+    --road-deep:#ff9a8a;
+    --on-road:#1a0a06;
+    --gold:#f0a35c;
+    --focus:#6cc4ee;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  :root{--fast:0ms;--med:0ms}
+  *,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--t-md)/1.45 var(--ui);font-synthesis:none;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing:.005em;margin:0;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:var(--water);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+::selection{background:var(--water-tint);color:var(--ink)}
+.read{font-family:var(--read)}
+.place{font-family:var(--read);font-style:italic}
+.num{font-variant-numeric:tabular-nums}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Lucide icon */
+.i{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;stroke-width:2.25}
+
+/* Map collar: the printed strip around a quad sheet */
+.collar{display:flex;align-items:center;gap:var(--s3);min-height:52px;padding:0 max(var(--s4),env(safe-area-inset-right)) 0 max(var(--s4),env(safe-area-inset-left));border-bottom:1px solid var(--rule);font:700 var(--t-sm)/1 var(--display);letter-spacing:var(--track);text-transform:uppercase;background:var(--paper)}
+.collar .mark{display:inline-flex;align-items:center;gap:10px;min-height:var(--tap);color:var(--ink);text-decoration:none;font-weight:800;font-size:1.05rem}
+.collar .mark svg{width:22px;height:22px}
+.collar .sheet{color:var(--ink-2);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.collar .end{margin-left:auto;display:flex;align-items:center;gap:var(--s1)}
+.collar .coord{color:var(--ink-2);font-weight:600;font-feature-settings:"tnum"}
+
+/* Buttons: rectangular, printed, condensed caps */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:var(--tap);min-width:var(--tap);padding:0 var(--s4);border:2px solid var(--ink);border-radius:var(--r2);background:var(--paper);color:var(--ink);font:700 1.0625rem/1 var(--display);letter-spacing:var(--track);text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background var(--fast) var(--ease),color var(--fast) var(--ease),transform var(--fast) var(--ease);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn:hover{background:var(--paper-2)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled],.btn[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+.btn.go{background:var(--road);border-color:var(--road);color:var(--on-road)}
+.btn.go:hover{background:var(--road-deep);border-color:var(--road-deep)}
+.btn.quiet{border-color:transparent;background:transparent}
+.btn.quiet:hover{background:var(--paper-2)}
+.btn.icon{padding:0;width:var(--tap)}
+.btn.wide{width:100%}
+.btn.big{min-height:56px;font-size:1.3rem}
+
+/* Neatline: double rule like the border of a printed map */
+.neat{border:1px solid var(--rule);box-shadow:0 0 0 3px var(--paper),0 0 0 4.5px var(--rule)}
+
+/* Scale bar progress: alternating segments, filled as you go */
+.scale{display:inline-flex;align-items:stretch;height:10px;border:1.5px solid var(--ink);border-radius:0}
+.scale i{width:22px;background:var(--paper)}
+.scale i+i{border-left:1.5px solid var(--ink)}
+.scale i.on{background:var(--ink)}
+.scale i.hit{background:var(--wood)}
+.scale i.miss{background:var(--road)}
+
+/* Legend rows */
+.legend{display:grid;gap:var(--s2);margin:0;padding:0;list-style:none;font-size:var(--t-sm)}
+.legend li{display:flex;align-items:center;gap:var(--s2)}
+.swatch{width:18px;height:12px;border:1px solid var(--ink);flex:none}
+
+/* Labels in map-collar caps */
+.cap{font:700 var(--t-xs)/1.2 var(--display);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2)}
+
+/* Deal strip: the one place the shop shows up above the fold */
+.deal{display:flex;align-items:center;gap:var(--s3);min-height:var(--tap);padding:6px var(--s3) 6px 6px;border:1px solid var(--rule);color:var(--ink);text-decoration:none;background:var(--paper);font-size:var(--t-sm);line-height:1.25}
+.deal img{width:34px;height:auto;flex:none;background:#fff;border:1px solid var(--hair)}
+.deal .off{flex:none;padding:3px 6px;background:var(--road);color:var(--on-road);font:800 var(--t-sm)/1 var(--display);letter-spacing:var(--track);text-transform:uppercase}
+.deal code{font:700 1em/1 var(--display);letter-spacing:.08em;border-bottom:1.5px dashed currentColor}
+.deal:hover{background:var(--paper-2)}
+.deal .i{margin-left:auto;color:var(--ink-2)}
+
+/* Sheet footer */
+.colophon{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);padding:var(--s5) var(--s4) max(var(--s6),env(safe-area-inset-bottom));border-top:1px solid var(--rule);color:var(--ink-2);font-size:var(--t-xs)}
+.colophon p{margin:0}
+
+/* Dialog + toasts */
+dialog.sheet{width:min(560px,calc(100vw - 24px));max-height:calc(100svh - 24px);padding:0;border:1px solid var(--rule);border-radius:0;background:var(--paper);color:var(--ink);box-shadow:0 0 0 3px var(--paper),0 0 0 4.5px var(--rule),0 20px 60px rgb(0 0 0 / .35)}
+dialog.sheet::backdrop{background:rgb(15 22 19 / .55)}
+.toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:10px 14px;background:var(--ink);color:var(--paper);font:600 var(--t-sm)/1.2 var(--ui);z-index:50}
+
+/* Contour texture: drawn from a synthetic DEM with d3-contour, kept faint */
+.contours{position:relative;isolation:isolate}
+.contours::before{content:"";position:absolute;inset:0;z-index:-1;background:url(contours.svg) center/cover no-repeat;opacity:.22;pointer-events:none}
+@media (prefers-color-scheme:dark){.contours::before{opacity:.28}}
