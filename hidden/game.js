@@ -111,6 +111,8 @@ function dragFrom(e){
 
 function reveal(fresh){
   var then=$('then');then.src='img/'+r.id+'-then.jpg';
+  // Old topo sheets are printed in flat bright green; tone them on screen only, the image file stays untouched.
+  then.classList.toggle('topo',/topographic map/i.test(r.tc&&r.tc[0]||''));
   setSlider(true);
   $('labthen').textContent='Then';
   $('cap').innerHTML='<b>Then:</b> '+esc(r.then)+'. '+credit(r.tc,'Image')+'<br><b>Now:</b> '+esc(r.now)+'. '+credit(r.nc,'Photo');
