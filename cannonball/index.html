@@ -7,7 +7,9 @@
 <meta name="description" content="Three dives. One bear. How big can you splash? A tiny Foothill Detours game from Lake Olympia.">
 <link rel="canonical" href="https://foothill.lessq.ing/cannonball/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#163039">
+<meta name="theme-color" content="#fbfbf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1613" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Foothill Detours">
 <meta property="og:title" content="Lake Olympia Cannonball!">
@@ -21,23 +23,24 @@
 <meta name="twitter:title" content="Lake Olympia Cannonball!">
 <meta name="twitter:description" content="Three dives. One bear. How big can you splash?">
 <meta name="twitter:image" content="https://foothill.lessq.ing/cannonball/share.png">
+<link rel="preload" href="../assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/modern-normalize.css">
+<link rel="stylesheet" href="../assets/theme.css">
 <link rel="stylesheet" href="game.css">
 <!-- GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDE1TRLTH0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JDE1TRLTH0');</script>
 </head>
 <body>
-<header class="top">
-  <a class="logo" href="../" title="More Foothill Detours games">FOOTHILL DETOURS</a>
-  <nav>
-    <button id="sound" type="button" aria-pressed="false">Sound off</button>
-    <a class="shop" href="https://foothilldetours-shop.fourthwall.com/collections/lake-olympia-high-dive-team?utm_source=cannonball&amp;utm_medium=game&amp;utm_campaign=games&amp;utm_content=header" target="_blank" rel="noopener">SHOP ↗</a>
-  </nav>
+<header class="collar">
+  <a class="mark" href="../" title="More Foothill Detours games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 20H2Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="14.5" r="2.2" fill="currentColor"/></svg><span class="long">Foothill Detours</span></a>
+  <span class="sheet">Cannonball</span>
+  <nav class="end" aria-label="Game menu"><button class="btn quiet tool" id="sound" type="button" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#volume-x"/></svg><span>Sound off</span></button><a class="btn quiet tool" href="https://foothilldetours-shop.fourthwall.com/collections/lake-olympia-high-dive-team?utm_source=cannonball&amp;utm_medium=game&amp;utm_campaign=games&amp;utm_content=header" target="_blank" rel="noopener" aria-label="Shop"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg><span>Shop</span></a></nav>
 </header>
-<a class="topdeal" href="https://foothilldetours-shop.fourthwall.com/products/lake-olympia-high-dive-team-dark-cotton-tee?utm_source=cannonball&amp;utm_medium=game&amp;utm_campaign=games&amp;utm_content=top_deal" target="_blank" rel="noopener"><img src="../assets/olympia-tee.jpg" alt="" width="24" height="32"><span>Lake Olympia tee · <b>20% off</b> with FIRST20 ↗</span></a>
+<div class="dealrow"><a class="deal" href="https://foothilldetours-shop.fourthwall.com/products/lake-olympia-high-dive-team-dark-cotton-tee?utm_source=cannonball&amp;utm_medium=game&amp;utm_campaign=games&amp;utm_content=top_deal" target="_blank" rel="noopener"><img src="../assets/olympia-tee.jpg" alt="" width="24" height="32"><span class="off">20% off</span><span>Lake Olympia tee · code <code>FIRST20</code></span><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg></a></div>
 
 <main>
-<section class="card" id="card">
+<section class="card neat" id="card">
   <svg id="scene" xmlns="http://www.w3.org/2000/svg" viewBox="30 20 440 460" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
     <defs>
       <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
@@ -149,18 +152,17 @@
 
   <div class="overlay">
     <div class="title" id="title">
-      <p class="kicker">★ LAKE OLYMPIA ★</p>
-      <h1>CANNONBALL!</h1>
+      <h1>Cannonball</h1>
       <p class="sub" id="sub">Tap to dive. Stop the marker in the middle for a giant splash.</p>
       <div class="chips" id="chips">
-        <button type="button" class="chip" id="modeDaily" aria-pressed="true">☀️ Daily</button>
-        <button type="button" class="chip" id="modeFree" aria-pressed="false">🎯 Free play</button>
-        <button type="button" class="chip style" id="styleBtn" aria-label="Change dive style">🐻 Cannonball</button>
+        <button type="button" class="chip" id="modeDaily" aria-pressed="true">Daily</button>
+        <button type="button" class="chip" id="modeFree" aria-pressed="false">Free play</button>
+        <button type="button" class="chip style" id="styleBtn" aria-label="Change dive style">Cannonball</button>
       </div>
     </div>
     <div class="hud" id="hud" hidden>
       <span id="diveNo">Dive 1 of 3</span>
-      <span class="pips" id="pips"><i></i><i></i><i></i></span>
+      <span class="scale pips" id="pips" aria-hidden="true"><i></i><i></i><i></i></span>
       <b id="total">0 pts</b>
     </div>
     <p class="callout" id="callout" aria-live="polite"></p>
@@ -168,25 +170,25 @@
     <div class="controls" id="controls">
       <div class="meter" id="meter" aria-hidden="true"><span class="marker" id="marker"></span></div>
       <p class="hint" id="hint">Dive 1 of 3 · stop the marker in the middle</p>
-      <button class="dive pulse" id="dive" type="button">TAP TO DIVE!</button>
+      <button class="dive pulse" id="dive" type="button">Tap to dive</button>
     </div>
 
     <div class="result" id="result" hidden>
-      <p class="kicker" id="resKicker">★ FINAL SPLASH ★</p>
+      <p class="cap" id="resKicker">Final score</p>
       <p class="score"><b id="finalScore">0</b><small>/ 300</small></p>
-      <p class="emojis" id="emojis" aria-hidden="true"></p>
+      <p class="scale emojis" id="emojis" aria-hidden="true"></p>
       <p class="rating" id="rating"></p>
       <p class="breakdown" id="breakdown"></p>
       <p class="best" id="best"></p>
       <p class="unlock" id="unlock"></p>
       <div class="row">
         <button class="dive small" id="again" type="button">Dive again</button>
-        <button class="ghost" id="share" type="button">Share result ↗</button>
+        <button class="ghost" id="share" type="button"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#share-2"/></svg>Share</button>
       </div>
       <p class="shared" id="shared" aria-live="polite"></p>
       <textarea class="copybox" id="copybox" rows="4" readonly hidden aria-label="Your result to copy"></textarea>
       <p class="fact" id="fact"></p>
-      <a class="tee" id="tee" href="https://foothilldetours-shop.fourthwall.com/collections/lake-olympia-high-dive-team?utm_source=cannonball&amp;utm_medium=game&amp;utm_campaign=games&amp;utm_content=result" target="_blank" rel="noopener"><img src="../assets/olympia-team.png" alt="" width="56" height="51" loading="lazy" decoding="async" style="vertical-align:middle;margin-right:8px">Get the team tee ↗<small>Use code <b>FIRST20</b> for 20% off</small></a>
+      <a class="tee" id="tee" href="https://foothilldetours-shop.fourthwall.com/collections/lake-olympia-high-dive-team?utm_source=cannonball&amp;utm_medium=game&amp;utm_campaign=games&amp;utm_content=result" target="_blank" rel="noopener"><img src="../assets/olympia-team.png" alt="" width="56" height="51" loading="lazy" decoding="async" ><span><small>20% off with code FIRST20</small>Lake Olympia High Dive Team tee</span><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg></a>
     </div>
   </div>
 </section>
@@ -194,13 +196,13 @@
 <section class="team">
   <img src="../assets/olympia-team.png" width="480" height="439" loading="lazy" decoding="async" alt="Lake Olympia High Dive Team logo: a bear cannonballing off a high dive">
   <div>
-    <h2>LAKE OLYMPIA HIGH DIVE TEAM</h2>
-    <p>The high dive was real: Lake Olympia had a four-tiered diving tower. Wear the team colors.</p>
-    <a class="shopgear" href="https://foothilldetours-shop.fourthwall.com/collections/lake-olympia-high-dive-team?utm_source=cannonball&amp;utm_medium=game&amp;utm_campaign=games&amp;utm_content=footer" target="_blank" rel="noopener">SHOP GEAR ↗</a>
+    <h2>Lake Olympia High Dive Team</h2>
+    <p>The tower was real. From 1901 to 1958 Lake Olympia, between Grass Valley and Nevada City, had a four-tiered high dive.</p>
+    <a class="btn" href="https://foothilldetours-shop.fourthwall.com/collections/lake-olympia-high-dive-team?utm_source=cannonball&amp;utm_medium=game&amp;utm_campaign=games&amp;utm_content=footer" target="_blank" rel="noopener">Team shirts<svg class="i" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg></a>
   </div>
 </section>
-<p class="fine"><a href="../">More Foothill Detours games</a> · Real places. Local legends.</p>
 </main>
+<footer class="colophon"><a href="../">More Foothill Detours games</a></footer>
 <script src="game.js"></script>
 </body>
 </html>
