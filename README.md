@@ -15,4 +15,4 @@ cd .. && python3 -m http.server 8000
 # open http://localhost:8000/foothill-detours/
 ```
 
-Fonts: Fraunces and Work Sans (SIL Open Font License, see `assets/`). Team and club names are invented; the places are real.
+Fonts: Barlow, Barlow Condensed and Source Serif 4 (SIL Open Font License, self-hosted from Fontsource, see `assets/fonts/`). Icons: Lucide (ISC, see `assets/icons-LICENSE.txt`). Reset: modern-normalize (MIT). The contour texture was drawn once with d3-contour. Team and club names are invented; the places are real.
