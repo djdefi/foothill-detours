@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hidden in Plain Sight • Nevada County</title>
+<meta name="description" content="One real Nevada County spot a day. You've probably driven past it. Can you say what used to be there?">
+<link rel="canonical" href="https://foothill.lessq.ing/hidden/">
+<link rel="icon" href="../assets/hidden-icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#103b36">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Foothill Detours">
+<meta property="og:title" content="Hidden in Plain Sight • Nevada County">
+<meta property="og:description" content="One real spot a day. You've probably driven past it. What used to be here?">
+<meta property="og:url" content="https://foothill.lessq.ing/hidden/">
+<meta property="og:image" content="https://foothill.lessq.ing/hidden/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hidden in Plain Sight: a 1949 USGS map of Lake Olympia beside a modern aerial view of the same spot in Grass Valley">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hidden in Plain Sight • Nevada County">
+<meta name="twitter:description" content="One real spot a day. You've probably driven past it. What used to be here?">
+<meta name="twitter:image" content="https://foothill.lessq.ing/hidden/share.jpg">
+<link rel="stylesheet" href="game.css">
+<!-- GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JDE1TRLTH0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JDE1TRLTH0');</script>
+</head>
+<body>
+<header><a class="brand" href="../" title="More Foothill Detours games"><img src="../assets/hidden-icon.svg" width="30" height="30" alt="">Hidden in Plain Sight</a><nav><button id="how" type="button" aria-label="How to play">?</button><button id="past" type="button">Past days</button></nav></header>
+<a class="topdeal" href="https://foothilldetours-shop.fourthwall.com/products/lake-olympia-high-dive-team-dark-cotton-tee?utm_source=hidden_plain_sight&amp;utm_medium=game&amp;utm_campaign=games&amp;utm_content=top_deal" target="_blank" rel="noopener"><img src="../assets/olympia-tee.jpg" alt="" width="24" height="32"><span>Lake Olympia tee · <b>20% off</b> with FIRST20 ↗</span></a>
+<main id="game">
+<div id="hud"><small id="date">NEVADA COUNTY</small><small id="streak"></small></div>
+<figure id="photo"><div id="frame"><img id="now" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="800" height="600" fetchpriority="high"><div id="thenwrap" hidden><img id="then" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="800" height="600"></div><i id="bar" hidden></i><span class="lab" id="labthen" hidden>THEN</span><span class="lab" id="labnow" hidden>NOW</span></div>
+<input id="slide" type="range" min="0" max="100" value="50" aria-label="Slide between then and now" hidden>
+<figcaption id="cap"></figcaption></figure>
+<section id="ask" aria-live="polite"><small id="place"></small><h1 id="q">Loading today’s spot…</h1><p id="hint"></p><div id="choices"></div></section>
+<section id="reveal" hidden aria-live="polite"></section>
+</main>
+<footer><button id="credits" type="button">Photo credits &amp; sources</button> · <a href="https://foothilldetours-shop.fourthwall.com/?utm_source=hidden_plain_sight&amp;utm_medium=game&amp;utm_campaign=games" target="_blank" rel="noopener">Foothill Detours</a> · <span id="saved">Saved on this device</span></footer>
+<div id="sheet" hidden><div id="sheetbox" role="dialog" aria-modal="true" aria-labelledby="sheettitle"><button id="close" type="button" aria-label="Close">×</button><div id="info"></div></div></div>
+<script src="rounds.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
