@@ -25,7 +25,7 @@ const rival=(params.get('challenge')||'').split('-').map(Number),challenged=()=>
 id=load('detour.id');if(!/^[a-f0-9]{32}$/.test(id||'')){id=uid();save('detour.id',id)}
 try{played=JSON.parse(load(storage)||'{}')||{}}catch(e){played={}}
 hard=load('detour.hard')==='1'
-function status(){txt('#me','Passport');txt('#sync',mode==='practice'?'Practice · not scored':mode==='replay'?'Replay · not scored':local?'Saved on this device':'Saved in this tab only');txt('#hard','Hard mode: '+(hard?'on':'off'))}
+function status(){txt('#sync',mode==='practice'?'Practice · not scored':mode==='replay'?'Replay · not scored':local?'Saved on this device':'Saved in this tab only');txt('#hard','Hard mode: '+(hard?'on':'off'));$('#hard').setAttribute('aria-pressed',hard)}
 // When storage is blocked, the URL hash keeps an unfinished route across a reload.
 function readHash(){const m=/^#g=([dr])(\d+)\.([\d.]*)$/.exec(location.hash);return m?{mode:m[1]==='d'?'daily':'replay',day:+m[2],pins:m[3]?m[3].split('.').map(Number):[]}:null}
 function writeHash(){if(mode==='practice'||(mode==='daily'&&local))return;try{window.history.replaceState(null,'',location.pathname+location.search+'#g='+(mode==='daily'?'d':'r')+day+'.'+pins.join('.'))}catch(e){}}
@@ -99,7 +99,8 @@ map.onkeydown=e=>{
  if(best>=0){aim=xy(stop(best));choose(best)}
 }
 const list=()=>rounds[index].list,pts=()=>pins.map((x,i)=>rounds[i].list[x].reward),sum=()=>pts().reduce((a,b)=>a+b,0)
-const palette=['#27786a','#2768ae','#843d9a','#c77504'],ink=p=>p&&p.valid?palette[p.tier]:'#b73d24'
+// Map dots use fixed inks (the map is always a light sheet); page text uses theme tokens so dark mode stays readable.
+const palette=['#1e7a46','#1d6697','#7a3e98','#b07a00'],ink=p=>p&&p.valid?palette[p.tier]:'#c4321f',tone=p=>p&&p.valid?'var(--tier'+p.tier+')':'var(--miss)',toneN=t=>'var(--tier'+t+')'
 const stop=i=>data.stops[i],name=i=>stop(i).name+(stop(i).historical?' · historic':'')
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])
 const tellUs=' · <a href="https://www.facebook.com/profile.php?id=61597370147258" target="_blank" rel="noopener">Think we got this wrong? Tell us</a>'
@@ -107,12 +108,12 @@ function paint(){
  const root=$('#markers'),u=unit(),w=map.clientWidth,view=[-tx/(w*z)*1000,-ty/(w*z)*1000,1000/z]
  const seen=([x,y])=>x>view[0]-20*u&&x<view[0]+view[2]+20*u&&y>view[1]-20*u&&y<view[1]+view[2]+20*u
  let dots='',ring='',labels=[],boxes=[]
- if(nearMiss>=0&&reveal&&selected>=0){const [a,b]=centers[selected],[c,d]=centers[nearMiss];dots+='<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="#173d37" stroke-width="'+2*u+'" stroke-dasharray="'+5*u+' '+4*u+'"/>'}
+ if(nearMiss>=0&&reveal&&selected>=0){const [a,b]=centers[selected],[c,d]=centers[nearMiss];dots+='<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="#1b1f1c" stroke-width="'+2*u+'" stroke-dasharray="'+5*u+' '+4*u+'"/>'}
  centers.forEach((c,i)=>{
  if(!seen(c))return
  const p=list()[i],show=reveal&&p.valid&&(mode!=='practice'||peek||i===selected),big=i===selected||i===nearMiss
- dots+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+(show?5.5:4)*u+'" fill="'+(show?ink(p):reveal?'#7b857c':'#203e65')+'" fill-opacity="'+(reveal&&!show?.55:.9)+'" stroke="#fffdf4" stroke-width="'+1.5*u+'"/>'
- if(big)ring+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+11*u+'" fill="none" stroke="'+(i===nearMiss?palette[0]:reveal?ink(p):'#c04c20')+'" stroke-width="'+3*u+'"/>'
+ dots+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+(show?5.5:4)*u+'" fill="'+(show?ink(p):reveal?'#7d847e':'#1b1f1c')+'" fill-opacity="'+(reveal&&!show?.55:.9)+'" stroke="#ffffff" stroke-width="'+1.5*u+'"/>'
+ if(big)ring+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+11*u+'" fill="none" stroke="'+(i===nearMiss?palette[0]:reveal?ink(p):'#c4321f')+'" stroke-width="'+3*u+'"/>'
  })
  // Labels: famous places first, skipping any that would overlap.
  if(!(hard&&!reveal)){
@@ -126,7 +127,7 @@ function paint(){
  root.innerHTML=''
  if(selected<0)return
  const [x,y]=aim
- let mark=document.createElement('div');mark.className='marker';mark.style.cssText='left:'+x*100+'%;top:'+y*100+'%;--paint:'+(reveal?ink(list()[selected]):'#c54b1e')
+ let mark=document.createElement('div');mark.className='marker';mark.style.cssText='left:'+x*100+'%;top:'+y*100+'%;--paint:'+(reveal?ink(list()[selected]):'#c4321f')
  mark.innerHTML='<svg width="34" height="43" viewBox="0 0 34 43"><path d="M17 41Q2 24 2 17a15 15 0 1 1 30 0Q32 25 17 41" stroke="white" stroke-width="2" fill="var(--paint)"/><circle cx="17" cy="17" r="6" fill="white"/></svg>'
  // Name tag above the pin so phone players see the place before they drop it.
  if(!end&&!(hard&&!reveal)){const tag=document.createElement('span');tag.className='tag'+(y<.12?' below':'');tag.style.setProperty('--ax',(x*100).toFixed(1)+'%');tag.textContent=stop(selected).name;mark.appendChild(tag)}
@@ -135,7 +136,7 @@ function paint(){
 function hud(){
  if(mode==='practice'){txt('#date','Practice · clue from '+date(rounds[0].from));txt('#points','Not scored');html('#steps','');return}
  txt('#date',(mode==='replay'?'Replay · ':'Nevada County · ')+date(day));txt('#points',fmt(sum())+' pts')
- html('#steps',rounds.map((_,i)=>'<i style="background:'+(pins.length>i?ink(rounds[i].list[pins[i]]):i===index?'#173d37':'#d8d8c8')+'"></i>').join(''))
+ html('#steps',rounds.map((_,i)=>'<i'+(pins.length>i?' style="background:'+tone(rounds[i].list[pins[i]])+'"':i===index?' class="on"':'')+'></i>').join(''))
 }
 function label(){
  if(mode==='practice')return 'Practice · unlimited tries'
@@ -156,7 +157,7 @@ function choose(i,far){
 function detail(i){
  const p=list()[i],q=rounds[index],s=stop(i),hidden=mode==='practice'&&!peek&&i!==pins[index]
  const sample=q.history?((q.history.counts[i]||0)+' of '+q.history.n+' prior correct picks'):'Editor-rated rarity'
- panel.innerHTML='<small style="color:'+(hidden?'#536355':ink(p))+'">'+(hidden?'Not checked':p.valid?tiers[p.tier]+' · +'+p.reward:'Miss · 0')+(i===pins[index]?' · Your pin':' · Exploring')+'</small><b>'+esc(name(i))+'</b><span class="hint">'+(p.valid&&!hidden?sample:esc(s.kind))+'</span>'
+ panel.innerHTML='<small style="color:'+(hidden?'var(--ink-2)':tone(p))+'">'+(hidden?'Not checked':p.valid?tiers[p.tier]+' · +'+p.reward:'Miss · 0')+(i===pins[index]?' · Your pin':' · Exploring')+'</small><b>'+esc(name(i))+'</b><span class="hint">'+(p.valid&&!hidden?sample:esc(s.kind))+'</span>'
 }
 function center(i){
  aim=xy(stop(i));let w=map.clientWidth
@@ -164,7 +165,7 @@ function center(i){
 }
 // Every valid answer, grouped from hidden gems down to familiar picks.
 function grouped(q,mine){
- return [3,2,1,0].map(t=>{const ids=q.ids.filter(j=>q.list[j].tier===t);return ids.length?'<div class="tier"><b style="color:'+palette[t]+'">'+tiers[t]+' · +'+awards[t]+'</b><span>'+ids.map(j=>'<button class="ans'+(j===mine?' mine':'')+'" data-place="'+j+'">'+esc(name(j))+(j===mine?' ✓':'')+'</button>').join('')+'</span></div>':''}).join('')
+ return [3,2,1,0].map(t=>{const ids=q.ids.filter(j=>q.list[j].tier===t);return ids.length?'<div class="tier"><b style="color:'+toneN(t)+'">'+tiers[t]+' · +'+awards[t]+'</b><span>'+ids.map(j=>'<button class="ans'+(j===mine?' mine':'')+'" data-place="'+j+'">'+esc(name(j))+(j===mine?' ✓':'')+'</button>').join('')+'</span></div>':''}).join('')
 }
 function wire(root,i,after){root.querySelectorAll('[data-place]').forEach(b=>b.onclick=()=>{const j=+b.dataset.place;index=i;center(j);selected=j;paint();if(!end)detail(j);if(after)after(j)})}
 function key(i){
@@ -197,9 +198,9 @@ function commit(){
  zoom(1);paint()
  txt('#round',(mode==='practice'?'Practice':'Clue '+(index+1))+' · '+q.title)
  const source=' <a href="'+esc(s.story||s.src)+'" target="_blank" rel="noopener">Source ↗</a>'+tellUs
- $('#title').style.setProperty('--result',ink(p))
+ $('#title').style.setProperty('--result',tone(p))
  if(mode==='practice'&&!p.valid){
-  txt('#title','Not a match. Try again');html('#key','')
+  txt('#title','Not a match. Try again.');html('#key','')
   html('#sub','<b>'+esc(name(selected))+'</b> · '+esc(fieldNote(s))+source)
   detail(selected)
   act.innerHTML='<button class="cta" id="again">Try again</button><button id="all">Show answers</button>'
@@ -240,11 +241,11 @@ function finish(fresh){
  txt('#round',mode==='replay'?'Replay · '+date(day)+' · not scored':'Route complete · '+s.streak+' day streak')
  txt('#title',fmt(sum())+' / 500')
  txt('#sub',pts().filter(Boolean).length+' correct · '+gems+(gems===1?' hidden gem':' hidden gems')+(challenged()?' · '+(sum()===rival[1]?'Tie':fmt(Math.abs(sum()-rival[1]))+(sum()>rival[1]?' ahead':' behind')):mode==='daily'&&sum()===s.best?' · Personal best':''))
- panel.innerHTML=pts().map((v,i)=>'<button class="choice"><b class="chip" style="background:'+ink(rounds[i].list[pins[i]])+';color:white">'+(i+1)+'</b><span>'+esc(name(pins[i]))+'</span>+'+fmt(v)+'</button>').join('')
+ panel.innerHTML=pts().map((v,i)=>'<button class="choice"><b class="chip" style="background:'+tone(rounds[i].list[pins[i]])+'">'+(i+1)+'</b><span>'+esc(name(pins[i]))+'</span>+'+fmt(v)+'</button>').join('')
  panel.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>answers(i))
  let art=rounds.map((r,i)=>stop(pins[i]).art).filter(v=>v!=='Roadster')[0]||'Roadster',[title,url]=data.gear[art]
- const top=mode==='replay'?'<button class="cta" id="pastdays">Replay another day</button><div class="tabs"><button id="today">Today’s route</button><button id="drill">Practice a clue</button></div>':'<button class="cta" id="share">Share my result ↗</button><textarea class="copybox" id="copybox" rows="4" readonly hidden aria-label="Your result to copy"></textarea><div class="sharetext" id="message"></div><div class="tabs"><button id="card">Save card</button><button id="post">My routes</button><button id="drill">Practice</button><button id="pastdays">Past days</button></div>'
- act.innerHTML=top+'<div class="hint" id="time"></div><a class="gift" target="_blank" rel="noopener" href="'+url+'?utm_source=daily_detour&utm_medium=game&utm_campaign=first20&utm_content='+day+'"><img alt="" loading="lazy" decoding="async" src="'+art+'.png" style="background:'+(['Broad','Air','Gilmore','Ravine'].indexOf(art)>=0?'#fff7df':'#102d28')+'"><span><small>Shop ↗ · FIRST20 = 20% off</small>'+title+'</span></a>'
+ const top=mode==='replay'?'<button class="cta" id="pastdays">Replay another day</button><div class="tabs"><button id="today">Today’s route</button><button id="drill">Practice a clue</button></div>':'<button class="cta" id="share">Share result</button><textarea class="copybox" id="copybox" rows="4" readonly hidden aria-label="Your result to copy"></textarea><div class="sharetext" id="message"></div><div class="tabs"><button id="card">Save card</button><button id="post">My routes</button><button id="drill">Practice</button><button id="pastdays">Past days</button></div>'
+ act.innerHTML=top+'<div class="hint" id="time"></div><a class="gift" target="_blank" rel="noopener" href="'+url+'?utm_source=daily_detour&utm_medium=game&utm_campaign=first20&utm_content='+day+'"><img alt="" loading="lazy" decoding="async" src="'+art+'.png" style="background:'+(['Broad','Air','Gilmore','Ravine'].indexOf(art)>=0?'#fff7df':'#102d28')+'"><span><small>20% off with code FIRST20</small>'+title+'</span></a>'
  const on=(s,f)=>{const e=$(s);if(e)e.onclick=f}
  on('#post',()=>board());on('#share',share);on('#card',card);on('#drill',practice);on('#pastdays',pastDays);on('#today',()=>location.href=location.pathname)
  countdown();window.scrollTo(0,0)
@@ -276,14 +277,17 @@ async function share(){
  track('detour_share',{method:how,value:sum()})
 }
 async function card(){
- const canvas=document.createElement('canvas');canvas.width=canvas.height=1080
- const c=canvas.getContext('2d');try{await document.fonts.ready}catch(e){}
- c.drawImage($('#world img'),0,0,1080,1080);c.fillStyle='#103b36';c.beginPath();if(c.roundRect)c.roundRect(70,150,940,780,50);else c.rect(70,150,940,780);c.fill()
- c.textAlign='center';function line(t,y,size,font='Work',color='#fff6de'){c.font='bold '+size+'px '+font;c.fillStyle=color;c.fillText(t,540,y,850)}
- line('NEVADA COUNTY   /   '+date(day).toUpperCase(),257,34,'Work','#faca68');line('Daily Detour',395,112,'Field');line(fmt(sum())+' / 500',550,98)
- pts().forEach((v,i)=>{c.fillStyle=['#f8f2df','#76d0a7','#94c5ec','#d9b0f5','#fac65c'][v/25];c.beginPath();c.arc(240+i*150,661,62,0,7);c.fill();c.fillStyle='#153e39';c.font='bold 34px Work';c.fillText(v,240+i*150,674)})
- line('Can you beat my route?',812,48,'Field');line('foothill.lessq.ing/daily',875,29,'Work','#faca68')
- const a=document.createElement('a');a.download='daily-detour-'+day+'.png';a.href=canvas.toDataURL();a.click()
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=1080
+  const c=canvas.getContext('2d');try{await document.fonts.ready}catch(e){}
+  const D='"Barlow Condensed","Arial Narrow",sans-serif',S='"Source Serif 4",Georgia,serif',INK='#1b1f1c'
+  c.drawImage($('#world img'),0,0,1080,1080)
+  c.fillStyle='#fbfbf7';c.fillRect(90,170,900,740);c.strokeStyle=INK;c.lineWidth=2;c.strokeRect(90,170,900,740);c.strokeRect(78,158,924,764)
+  c.textAlign='center';const line=(t,y,size,font,color=INK,w='bold')=>{c.font=w+' '+size+'px '+font;c.fillStyle=color;c.fillText(t,540,y,820)}
+  line('NEVADA COUNTY  ·  '+date(day).toUpperCase(),262,36,D,'#4f5a53')
+  line('Daily Detour',390,124,D,INK,'800');line(fmt(sum())+' / 500',530,92,D,'#c4321f','800')
+  pts().forEach((v,i)=>{const x=200+i*170;c.fillStyle=v?['#1e7a46','#1d6697','#7a3e98','#b07a00'][v/25-1]:'#fbfbf7';c.fillRect(x-62,600,124,100);c.lineWidth=3;c.strokeStyle=INK;c.strokeRect(x-62,600,124,100);c.fillStyle=v?'#fff':INK;c.font='800 48px '+D;c.fillText(v,x,668)})
+  line('Can you beat my route?',800,50,S,INK,'italic 600');line('foothill.lessq.ing/daily',862,32,D,'#1d6697','700')
+  const a=document.createElement('a');a.download='daily-detour-'+day+'.png';a.href=canvas.toDataURL();a.click()
 }
 function board(){
  const s=stats()
@@ -297,10 +301,10 @@ function pastDays(){
 }
 function passport(){
  const s=stats()
- modal('<small>Explorer passport</small><h2>'+alias()+'</h2><p class="hint">'+(local?'Your trail name and routes are saved in this browser on this device. Nothing is sent to a server.':'This browser is blocking storage. Your route is kept while this tab is open, but not after you leave. Open the game in Safari or Chrome to keep a streak.')+'</p><div class="stats"><div><b>'+s.rows.length+'</b>Routes</div><div><b>'+s.streak+'</b>Day streak</div><div><b>'+fmt(s.best)+'</b>Best</div></div><h3>Field stamps</h3>'+[[s.rows.length,'First detour','Finish a route'],[s.gold,'Off the map','Find a hidden gem'],[s.streak>=3,'Regular','Play three days in a row'],[s.best===500,'Trail master','Score 500']].map(([ok,label,goal])=>'<div class="stamp '+(ok?'earned':'')+'">'+(ok?'✓ ':'○ ')+label+' · '+goal+'</div>').join('')+(s.rows.length?'<h3>Recent routes</h3>'+s.rows.slice(0,7).map(([d,n,g])=>'<div class="rank">'+date(d)+'<span>'+g+' hidden gems</span>'+fmt(n)+'</div>').join(''):''))
+ modal('<small>Explorer passport</small><h2>'+alias()+'</h2><p class="hint">'+(local?'Your trail name and routes are saved in this browser on this device. Nothing is sent to a server.':'This browser is blocking storage. Your route is kept while this tab is open, but not after you leave. Open the game in Safari or Chrome to keep a streak.')+'</p><div class="stats"><div><b>'+s.rows.length+'</b>Routes</div><div><b>'+s.streak+'</b>Day streak</div><div><b>'+fmt(s.best)+'</b>Best</div></div><h3>Field stamps</h3>'+[[s.rows.length,'First detour','Finish a route'],[s.gold,'Off the map','Find a hidden gem'],[s.streak>=3,'Regular','Play three days in a row'],[s.best===500,'Trail master','Score 500']].map(([ok,label,goal])=>'<div class="stamp '+(ok?'earned':'')+'">'+'<svg class="i" aria-hidden="true"><use href="../assets/icons.svg#'+(ok?'check':'target')+'"/></svg><span><b>'+label+'</b> '+goal+'</span>'+'</div>').join('')+(s.rows.length?'<h3>Recent routes</h3>'+s.rows.slice(0,7).map(([d,n,g])=>'<div class="rank">'+date(d)+'<span>'+g+' hidden gems</span>'+fmt(n)+'</div>').join(''):''))
 }
 function toggleHard(){hard=!hard;save('detour.hard',hard?'1':'0');status();if(rounds&&!reveal&&!end)choose(selected);else if(rounds)paint()}
-$('#how').onclick=()=>modal('<h2>Find the overlooked answer</h2><p>Each clue has several answers. Every dot is a place you can pick. Tap a dot and its name shows above your pin. Tap another dot to move it, then drop it. Zoom in to see more names. The less obvious your correct pick, the more you earn.</p>'+tiers.map((t,i)=>'<div class="rank"><b style="color:'+palette[i]+'">'+t+'</b>+'+(i+1)*25+' pts</div>').join('')+'<p>After each pin you see every answer, grouped by rarity, and a sourced fact about your pick.</p><p><b>Practice</b> gives you a clue from any day with unlimited tries. <b>Past days</b> lets you replay the last 30 routes. Neither counts toward your scores. <b>Hard mode</b> hides place names until you drop the pin.</p><p>Pinch or use + to zoom, drag to pan. Arrow keys move the pin, Shift takes smaller steps and Enter confirms. A new route opens at midnight Pacific. A route you started before midnight stays open until you finish it.</p>')
+$('#how').onclick=()=>modal('<h2>Find the overlooked answer</h2><p>Each clue has several answers. Every dot is a place you can pick. Tap a dot and its name shows above your pin. Tap another dot to move it, then drop it. Zoom in to see more names. The less obvious your correct pick, the more you earn.</p>'+tiers.map((t,i)=>'<div class="rank"><b style="color:'+toneN(i)+'">'+t+'</b>+'+(i+1)*25+' pts</div>').join('')+'<p>After each pin you see every answer, grouped by rarity, and a sourced fact about your pick.</p><p><b>Practice</b> gives you a clue from any day with unlimited tries. <b>Past days</b> lets you replay the last 30 routes. Neither counts toward your scores. <b>Hard mode</b> hides place names until you drop the pin.</p><p>Pinch or use + to zoom, drag to pan. Arrow keys move the pin, Shift takes smaller steps and Enter confirms. A new route opens at midnight Pacific. A route you started before midnight stays open until you finish it.</p>')
 $('#about').onclick=()=>modal('<h2>Western Nevada County</h2><p>Each dot is an atlas place. A tap picks the nearest dot, and only if it is close. The illustrated map includes nearby foothills. Old sites may be approximate or on private land.</p><p>Our atlas includes TopoQuest features. Source links appear after each pick. Rarity is an editorial estimate.</p>')
 $('#me').onclick=$('#sync').onclick=passport;$('#ranks').onclick=()=>board()
 $('#practice').onclick=()=>{if(data)practice()};$('#past').onclick=()=>{if(data)pastDays()};$('#hard').onclick=toggleHard
