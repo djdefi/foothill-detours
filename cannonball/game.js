@@ -153,7 +153,8 @@ function renderTop(){
   $('#modeDaily').setAttribute('aria-pressed',mode==='daily')
   $('#modeFree').setAttribute('aria-pressed',mode==='free')
   const s=STYLES.find(x=>x.id===style)
-  $('#styleBtn').innerHTML=s.name+(unlocked.length>1?icon('shuffle'):'')
+  $('#styleBtn').innerHTML='<span class="k">Style</span>'+s.name+(unlocked.length>1?icon('shuffle'):'')
+  $('#styleBtn').setAttribute('aria-label','Dive style: '+s.name+(unlocked.length>1?'. Tap to switch':'. More styles unlock with higher scores'))
   $('#sub').textContent=mode==='daily'?(practice?'Practice round. Today’s score: '+d.scores[day]+'. ':'Same lake for everyone today: ')+cond.summary+(st?' · '+st+'-day streak':''):'Tap to dive. Stop the marker in the middle for a giant splash.'
   $('#hint').textContent=hintText()
   paintMeter();fit()

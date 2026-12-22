@@ -28,7 +28,8 @@ h1{margin:0;font:800 clamp(2.6rem,1.6rem + 6vw,4.25rem)/.9 var(--display);letter
 .chip{display:inline-flex;align-items:center;gap:4px;min-height:var(--tap);padding:0 12px;border:1.5px solid var(--ink);border-radius:var(--r2);background:var(--paper);color:var(--ink);font:700 1rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .chip .i{width:1em;height:1em}
-.chip.style{border-style:dashed}
+.chip.style{border-color:var(--ink-2);gap:6px}
+.chip.style .k{color:var(--ink-2);font-weight:600}
 
 .hud{position:absolute;top:var(--s3);left:var(--s3);right:var(--s3);display:flex;justify-content:space-between;align-items:center;gap:var(--s3);padding:8px 14px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);font:700 1rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase}
 .hud[hidden]{display:none}
