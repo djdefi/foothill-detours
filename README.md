@@ -5,6 +5,7 @@ Free browser games for [Foothill Detours](https://foothilldetours-shop.fourthwal
 - **Daily Detour** (`/daily/`): a daily pin-drop map game set in western Nevada County.
 - **Hidden in Plain Sight** (`/hidden/`): one real spot a day, now vs. then, with sourced facts and freely licensed historic images (credits on screen).
 - **Lake Olympia Cannonball!** (`/cannonball/`): three dives, one bear, one big splash.
+- **Place atlas** (`/places/`): one static page per sourced place from the games. Built by `node tools/build-places.mjs` from `daily/calendar.json` and `hidden/rounds.js`; it also writes `places/links.json` (used by the game reveals) and `sitemap.xml`. Rerun it after changing either data file.
 
 Plain static files served by GitHub Pages at https://djdefi.github.io/foothill-detours/. No build step, no server, no accounts. Scores and progress stay in the player's browser (`localStorage`). Analytics: GA4 only.
 

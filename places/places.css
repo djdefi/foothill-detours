@@ -1,0 +1,47 @@
+/* Place atlas pages. Tokens and shared parts come from ../assets/theme.css. Pages are built by tools/build-places.mjs. */
+.place-page{width:min(100%,860px);margin:0 auto;padding:var(--s4) var(--s4) var(--s7);overflow-wrap:anywhere}
+.place-page img{max-width:100%;height:auto;display:block}
+.place-page h2{font-size:var(--t-lg);margin:0 0 var(--s3)}
+.place-page section{margin-top:var(--s6)}
+.crumbs ol{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s2);margin:0;padding:0;list-style:none;font:600 var(--t-sm)/1.3 var(--display);letter-spacing:var(--track);text-transform:uppercase;color:var(--ink-2)}
+.crumbs li+li::before{content:"›";margin-right:var(--s2);color:var(--contour)}
+.crumbs a{color:var(--ink-2)}
+.lead{display:grid;gap:var(--s2);padding:var(--s5) 0 var(--s2)}
+.lead .cap{margin:0;color:var(--contour-ink)}
+.lead h1{font-size:var(--t-2xl);max-width:18ch}
+.lead .town{display:block;margin-top:var(--s2);font:italic 400 var(--t-lg)/1.25 var(--read);letter-spacing:0;color:var(--ink-2)}
+.lead .line{margin:0;color:var(--ink-2)}
+.lead .intro{margin:var(--s2) 0 0;max-width:46ch;font-size:var(--t-lg);line-height:1.4;color:var(--ink-2)}
+.facts-box{padding:var(--s4);background:var(--paper)}
+.facts-box h2{font-size:var(--t-md);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2)}
+.facts{margin:0 0 var(--s3);padding-left:1.2em;font:400 1.125rem/1.5 var(--read)}
+@media (min-width:640px){.facts{font-size:var(--t-lg)}}
+.facts li{margin:0 0 var(--s2)}
+.facts li::marker{color:var(--contour)}
+.srcs{margin:0;font-size:var(--t-sm)}
+.srcs .i,.where .i{width:1em;height:1em;margin-left:2px}
+.pair{display:grid;gap:var(--s4)}
+@media (min-width:640px){.pair{grid-template-columns:1fr 1fr}}
+.pair figure{margin:0}
+.pair img{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--rule);background:var(--paper-2)}
+.pair img.topo{filter:saturate(.45) sepia(.25) contrast(1.05)}
+.pair figcaption{margin-top:var(--s2);font-size:var(--t-xs);line-height:1.4;color:var(--ink-2)}
+.pair figcaption b{color:var(--ink)}
+.where p{margin:0}
+.plays{display:flex;flex-wrap:wrap;gap:var(--s3)}
+.plays .btn{max-width:100%;text-align:center}
+.play .deal{margin-top:var(--s4);max-width:520px}
+.near ul{margin:0;padding:0;list-style:none;display:grid;gap:var(--s2)}
+.near li{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s2)}
+.jump{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
+.jump a{display:inline-flex;align-items:center;min-height:36px;padding:0 var(--s3);border:1px solid var(--rule);color:var(--ink);text-decoration:none;font:700 var(--t-sm)/1 var(--display);letter-spacing:var(--track);text-transform:uppercase}
+.jump a:hover{background:var(--paper-2)}
+.town-group{scroll-margin-top:var(--s4)}
+.list{margin:0;padding:0;list-style:none;display:grid;border-top:1px solid var(--rule)}
+@media (min-width:640px){.list{grid-template-columns:1fr 1fr;column-gap:var(--s5)}}
+.list li{border-bottom:1px solid var(--hair)}
+.list a{display:flex;flex-direction:column;gap:2px;min-height:var(--tap);padding:var(--s2) 0;color:var(--ink);text-decoration:none}
+.list a:hover .nm{text-decoration:underline}
+.list .nm{font:700 var(--t-md)/1.25 var(--ui);color:var(--water)}
+.atlas .lead{padding:var(--s5) var(--s3) var(--s4);margin:0 calc(-1 * var(--s3))}
+.colophon a{color:inherit}
