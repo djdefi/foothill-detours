@@ -99,3 +99,4 @@ figcaption{font-size:var(--t-xs);line-height:1.45;color:var(--ink-2);margin:var(
 }
 @media (max-height:640px) and (max-width:600px){#frame{aspect-ratio:16/9}.choice{min-height:46px;padding:6px var(--s3)}#q{font-size:1.4rem}.dealrow{display:none}}
 @media (prefers-reduced-motion:no-preference){#reveal,#ask{animation:arrive var(--med) var(--ease)}@keyframes arrive{from{opacity:.4;transform:translateY(4px)}}}
+#atlas:empty{display:none}

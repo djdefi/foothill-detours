@@ -211,6 +211,9 @@ function answers(i){
  modal('<small>Clue '+(mode==='practice'?'':(i+1)+' · ')+q.ids.length+' matches</small><h2>'+esc(q.title)+'</h2><p>'+esc(q.hint)+'</p><p class="hint">'+(q.history?'Rated from '+q.history.n+' past correct picks.':'Editor-rated rarity. Tap a name to see it on the map.')+'</p>'+grouped(q,pins[i]))
  wire(info,i,j=>{shut();$('#atlas').scrollIntoView({block:'center'});if(end)txt('#sub',name(j)+' · '+tiers[q.list[j].tier])})
 }
+// Atlas page links are built by tools/build-places.mjs; reveals work the same without them.
+let atlasLinks={}
+fetch('../places/links.json').then(r=>r.json()).then(j=>{atlasLinks=j.stops||{}}).catch(()=>{})
 const near=['Grass Valley',39.214,-121.065],towns=[near,['Penn Valley',39.198,-121.19],['Nevada City',39.263,-121.020],['Colfax',39.094,-120.953],['Alta Sierra',39.147,-121.063]]
 function fieldNote(p){
  if(p.note)return p.note
@@ -230,7 +233,7 @@ function commit(){
  const p=list()[selected],s=stop(selected),q=rounds[index]
  zoom(1);paint()
  txt('#round',(mode==='practice'?'Practice':'Clue '+(index+1))+' · '+q.title)
- const source=' <a href="'+esc(s.story||s.src)+'" target="_blank" rel="noopener">Source ↗</a>'+tellUs
+ const source=' <a href="'+esc(s.story||s.src)+'" target="_blank" rel="noopener">Source ↗</a>'+(atlasLinks[s.name]?' · <a href="../places/'+esc(atlasLinks[s.name])+'/">Atlas page</a>':'')+tellUs
  $('#title').style.setProperty('--result',tone(p))
  if(mode==='practice'&&!p.valid){
   txt('#title','Not a match. Try again.');html('#key','')

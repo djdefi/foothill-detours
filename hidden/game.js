@@ -53,6 +53,10 @@ function credit(c,kind){
   return kind+': <a href="'+esc(c[2])+'" target="_blank" rel="noopener">'+esc(c[0])+'</a>, '+lic+crop;
 }
 
+// Atlas page links are built by tools/build-places.mjs; the game works the same without them.
+var PLACES=null;
+function placeLink(x){var s=PLACES&&PLACES[x.id];return s?'<a href="../places/'+esc(s)+'/">This place in the atlas'+icon('arrow-right')+'</a>':''}
+if(window.fetch)fetch('../places/links.json').then(function(x){return x.json()}).then(function(j){PLACES=j.hidden||{};var el=$('atlas');if(el&&r)el.innerHTML=placeLink(r)}).catch(function(){});
 var data=load(),today=pacificDay(),day=today,practice=false,r,choices,rec,started={};
 
 function play(d,isPractice){
@@ -123,7 +127,7 @@ function reveal(fresh){
   for(var i=0;i<r.facts.length;i++)h+='<li>'+esc(r.facts[i])+'</li>';
   h+='</ul><p class="src">Source'+(r.src.length>1?'s':'')+': ';
   for(i=0;i<r.src.length;i++)h+=(i?' · ':'')+'<a href="'+esc(r.src[i][1])+'" target="_blank" rel="noopener">'+esc(r.src[i][0])+icon('arrow-up-right')+'</a>';
-  h+='</p><p class="hint">Drag the slider on the photo to compare then and now.</p>';
+  h+='</p><p class="src" id="atlas">'+placeLink(r)+'</p><p class="hint">Drag the slider on the photo to compare then and now.</p>';
   h+='<div class="card">';
   if(practice)h+='<p class="practice">Past day: just for fun, not scored.</p>';
   h+='<div class="tally"><span class="scale" aria-hidden="true">';for(i=0;i<2;i++){var pk=rec.picks[i];h+='<i class="'+(pk==null?'':pk===r.a?'hit':'miss')+'"></i>'}
