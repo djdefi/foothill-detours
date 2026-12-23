@@ -247,6 +247,6 @@ const links = { stops: {}, hidden: {} }
 for (const p of places) { if (p.stop) links.stops[p.stop.name] = p.slug; if (p.hidden) links.hidden[p.hidden.id] = p.slug }
 fs.writeFileSync(path.join(outDir, 'links.json'), JSON.stringify(links) + '\n')
 
-const urls = ['', 'daily/', 'hidden/', 'cannonball/', 'places/', ...places.map(p => 'places/' + p.slug + '/')]
+const urls = ['', 'daily/', 'hidden/', 'timeline/', 'cannonball/', 'places/', ...places.map(p => 'places/' + p.slug + '/')]
 fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE + u}</loc></url>`).join('\n')}\n</urlset>\n`)
 console.log(`${places.length} place pages, ${urls.length} sitemap URLs`)
