@@ -49,7 +49,8 @@ main{flex:1;width:min(100% - 2*var(--s4),720px);margin:0 auto;padding:var(--s3) 
 .ev.early .fb,.ev.late .fb{color:var(--road)}
 .ev.drag{z-index:5;box-shadow:0 10px 24px rgb(0 0 0 / .22);background:var(--paper-2)}
 .ev.drag .grip{cursor:grabbing}
-.submitrow{margin:var(--s4) 0 0}
+/* Sticky so Submit stays in reach on short phones. */
+.submitrow{position:sticky;bottom:0;z-index:4;margin:var(--s3) calc(-1*var(--s4)) 0;padding:var(--s2) var(--s4) calc(var(--s2) + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--rule)}
 #help{flex:1;min-width:180px;font-size:var(--t-sm);color:var(--ink-2)}
 
 .verdict{display:inline-block;padding:4px 10px;border:2px solid var(--wood);color:var(--wood);font:800 .9375rem/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase}
@@ -112,6 +113,7 @@ main{flex:1;width:min(100% - 2*var(--s4),720px);margin:0 auto;padding:var(--s3) 
 .credits{padding-left:1.1em;overflow-wrap:anywhere}.credits li{margin:0 0 var(--s3);font-size:var(--t-sm)}
 
 /* Short phones: tighter cards so the submit button stays close. */
-@media (max-height:640px) and (max-width:600px){.dealrow{display:none}#q{font-size:1.4rem}.ev{min-height:48px}.ev .body{padding:5px 8px;font-size:.9375rem}#hint{font-size:.9375rem}}
+@media (max-height:640px) and (max-width:600px){.dealrow{display:none}#help{display:none}.submitrow .cta{min-height:46px;flex:1}#q{font-size:1.4rem}.ev{min-height:48px}.ev .body{padding:5px 8px;font-size:.9375rem}#hint{font-size:.9375rem}}
 @media (max-width:380px){.mv button{width:38px}.ev .body{font-size:.9375rem}}
-@media (prefers-reduced-motion:no-preference){#reveal,#play{animation:arrive var(--med) var(--ease)}@keyframes arrive{from{opacity:.4;transform:translateY(4px)}}}
+/* Slide only, never fade, so contrast is full from the first frame. */
+@media (prefers-reduced-motion:no-preference){#reveal,#play{animation:arrive 160ms var(--ease)}@keyframes arrive{from{transform:translateY(4px)}}}
