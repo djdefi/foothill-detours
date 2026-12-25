@@ -283,6 +283,7 @@ function finish(fresh){
  const top=mode==='replay'?'<button class="cta" id="pastdays">Replay another day</button><div class="tabs"><button id="today">Today’s route</button><button id="drill">Practice a clue</button></div>':'<button class="cta" id="share">Share result</button><textarea class="copybox" id="copybox" rows="4" readonly hidden aria-label="Your result to copy"></textarea><div class="sharetext" id="message"></div><div class="tabs"><button id="card">Save card</button><button id="post">My routes</button><button id="drill">Practice</button><button id="pastdays">Past days</button></div>'
  act.innerHTML=top+'<div class="hint" id="time"></div><a class="gift" target="_blank" rel="noopener" href="'+url+'?utm_source=daily_detour&utm_medium=game&utm_campaign=first20&utm_content='+day+'"><img alt="" loading="lazy" decoding="async" src="'+art+'.png" style="background:'+(['Broad','Air','Gilmore','Ravine'].indexOf(art)>=0?'#fff7df':'#102d28')+'"><span><small>20% off with code FIRST20</small>'+title+'</span></a>'
  const on=(s,f)=>{const e=$(s);if(e)e.onclick=f}
+ act.querySelector('.gift').onclick=()=>track('detour_shop_click',{art:art,day:day})
  on('#post',()=>board());on('#share',share);on('#card',card);on('#drill',practice);on('#pastdays',pastDays);on('#today',()=>location.href=location.pathname)
  countdown();window.scrollTo(0,0)
 }
