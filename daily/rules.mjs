@@ -110,3 +110,19 @@ export function trailScore(data,d,pins){
  const points=trails(data,d).map((r,i)=>r.list[pins[i]].reward)
  return [points.reduce((s,v)=>s+v,0),points.filter(v=>v===100).length]
 }
+export function suggestedPlaces(data,q,day){
+ // Pick across the answer ranks, then mix in plausible non-matches without telling them apart.
+ let seed=(day*31+q.id)>>>0
+ const shuffle=ids=>[...ids].map(i=>{
+  seed=(Math.imul(seed,1664525)+1013904223)>>>0
+  return [i,seed]
+ }).sort((a,b)=>a[1]-b[1]).map(([i])=>i)
+ const n=Math.min(3,q.ids.length),valid=Array.from({length:n},(_,k)=>{
+  const start=Math.floor(k*q.ids.length/n),end=Math.floor((k+1)*q.ids.length/n)
+  return shuffle(q.ids.slice(start,end))[0]
+ })
+ const kinds=new Set(q.ids.map(i=>data.stops[i].kind))
+ const other=shuffle(q.list.filter(p=>!p.valid).map(p=>p.i)).sort((a,b)=>
+  Number(kinds.has(data.stops[b].kind))-Number(kinds.has(data.stops[a].kind)))
+ return shuffle([...valid,...other.slice(0,6-n)])
+}

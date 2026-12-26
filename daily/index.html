@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Daily Detour: a daily Nevada County map game</title>
-<meta name="description" content="Five clues, one map of western Nevada County. Drop a pin for each. The places most people miss score the most. New route daily.">
+<meta name="description" content="Five clues about western Nevada County. Pick a place for each. Rarer correct answers earn more points. New route daily.">
 <link rel="canonical" href="https://foothill.lessq.ing/daily/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#fbfbf7" media="(prefers-color-scheme: light)">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Foothill Detours">
 <meta property="og:title" content="Daily Detour • Nevada County">
-<meta property="og:description" content="Five clues, one map of western Nevada County. Drop a pin for each. The places most people miss score the most. New route daily.">
+<meta property="og:description" content="Five clues about western Nevada County. Pick a place for each. Rarer correct answers earn more points. New route daily.">
 <meta property="og:url" content="https://foothill.lessq.ing/daily/">
 <meta property="og:image" content="https://foothill.lessq.ing/daily/share.png">
 <meta property="og:image:width" content="1200">
@@ -20,14 +20,14 @@
 <meta property="og:image:alt" content="Daily Detour: an illustrated map of the Nevada County foothills">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Daily Detour • Nevada County">
-<meta name="twitter:description" content="Five clues, one map of western Nevada County. Drop a pin for each. The places most people miss score the most. New route daily.">
+<meta name="twitter:description" content="Five clues about western Nevada County. Pick a place for each. Rarer correct answers earn more points. New route daily.">
 <meta name="twitter:image" content="https://foothill.lessq.ing/daily/share.png">
 <meta name="twitter:image:alt" content="Daily Detour: an illustrated map of the Nevada County foothills">
 <link rel="preload" href="../assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/modern-normalize.css">
 <link rel="stylesheet" href="../assets/theme.css">
 <link rel="stylesheet" href="style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"@id":"https://foothill.lessq.ing/daily/#game","name":"Daily Detour","url":"https://foothill.lessq.ing/daily/","description":"Five clues, one map of western Nevada County. Drop a pin for each. The places most people miss score the most. New route daily.","image":"https://foothill.lessq.ing/daily/share.png","genre":["Puzzle","Geography","Trivia"],"gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Any","inLanguage":"en-US","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://foothill.lessq.ing/#org","name":"Foothill Detours","url":"https://foothill.lessq.ing/"},"isPartOf":{"@type":"WebSite","@id":"https://foothill.lessq.ing/#website","url":"https://foothill.lessq.ing/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"@id":"https://foothill.lessq.ing/daily/#game","name":"Daily Detour","url":"https://foothill.lessq.ing/daily/","description":"Five clues about western Nevada County. Pick a place for each. Rarer correct answers earn more points. New route daily.","image":"https://foothill.lessq.ing/daily/share.png","genre":["Puzzle","Geography","Trivia"],"gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Any","inLanguage":"en-US","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://foothill.lessq.ing/#org","name":"Foothill Detours","url":"https://foothill.lessq.ing/"},"isPartOf":{"@type":"WebSite","@id":"https://foothill.lessq.ing/#website","url":"https://foothill.lessq.ing/"}}</script>
 <!-- GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDE1TRLTH0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JDE1TRLTH0');</script>
@@ -38,14 +38,27 @@
   <span class="sheet">Daily Detour</span>
   <nav class="end" aria-label="Game menu"><button class="btn quiet tool" id="ranks" type="button" aria-label="Scores"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#chart-bar"/></svg><span>Scores</span></button><button class="btn quiet tool" id="how" type="button" aria-label="How to play"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#circle-help"/></svg><span>How</span></button><button class="btn quiet tool" id="me" type="button" aria-label="Passport"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#stamp"/></svg><span>Passport</span></button></nav>
 </header>
-<div class="dealrow"><a class="deal" href="https://foothilldetours-shop.fourthwall.com/products/lake-olympia-high-dive-team-dark-cotton-tee?utm_source=daily_detour&amp;utm_medium=game&amp;utm_campaign=games&amp;utm_content=top_deal" target="_blank" rel="noopener"><img src="../assets/olympia-tee.jpg" alt="" width="24" height="32"><span class="off">20% off</span><span>Lake Olympia tee · code <code>FIRST20</code></span><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg></a></div>
 <main>
 <section id="desk"><div id="hud"><span id="date" class="cap">Nevada County</span><span id="steps" class="scale" aria-hidden="true"></span><b id="points" class="num">0 pts</b></div>
-<div id="prompt" aria-live="polite"><p id="round" class="cap">Western Nevada County</p><h1 id="title">Opening the atlas…</h1><p id="sub">Find an answer few people will think of.</p><div id="key"></div></div></section>
+<div id="prompt"><p id="round" class="cap">Western Nevada County</p><h1 id="title" tabindex="-1">Opening the atlas…</h1><p id="sub">Find an answer few people will think of.</p><aside id="discovery" hidden></aside></div></section>
+<section id="picker" hidden aria-label="Choose a place">
+  <div class="pick-heading"><b>Pick a place</b><span>Rarer answers earn more</span></div>
+  <div id="shortlist"></div>
+  <details id="browse"><summary>Search all places</summary>
+    <label for="search">Find a place by name</label>
+    <input type="search" id="search" placeholder="e.g. Bridgeport" autocomplete="off">
+    <div id="matches"></div>
+    <p id="match-count" class="hint" role="status"></p>
+  </details>
+</section>
+<details id="map-toggle" hidden><summary>Explore the map</summary>
 <section id="atlas" aria-label="Western Nevada County game atlas"><div id="map" class="neat" tabindex="0" role="application" aria-label="Tap a dot to pick a place, or use arrow keys to hop between places. Enter confirms."><div id="world"><img src="map.svg" alt="Western Nevada County, north up" draggable="false"><svg viewBox="0 0 1000 1000" id="line"></svg><div id="markers"></div></div></div>
 <div id="zoom"><button id="plus" type="button" aria-label="Zoom in"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#plus"/></svg></button><button id="minus" type="button" aria-label="Zoom out"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#minus"/></svg></button><button id="reset" type="button" aria-label="Fit map"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#maximize"/></svg></button></div></section>
+</details>
 <div id="dock"><section id="panel"></section><section id="actions"></section></div>
+<div id="key"></div>
 <nav id="modes" aria-label="More ways to play"><button id="practice" type="button">Practice</button><button id="past" type="button">Past days</button><button id="hard" type="button" aria-pressed="false">Hard mode: off</button></nav></main>
+<div class="dealrow"><a class="deal" href="https://foothilldetours-shop.fourthwall.com/products/lake-olympia-high-dive-team-dark-cotton-tee?utm_source=daily_detour&amp;utm_medium=game&amp;utm_campaign=games&amp;utm_content=top_deal" target="_blank" rel="noopener"><img src="../assets/olympia-tee.jpg" alt="" width="24" height="32"><span class="off">20% off</span><span>Lake Olympia tee · code <code>FIRST20</code></span><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg></a></div>
 <footer class="colophon"><button id="about" type="button">Atlas notes</button><a href="https://foothilldetours-shop.fourthwall.com/?utm_source=daily_detour&amp;utm_medium=game&amp;utm_campaign=games" target="_blank" rel="noopener">Foothill Detours shop</a><button id="sync" type="button">Saved on this device</button></footer>
 <dialog class="sheet"><form method="dialog"><button class="btn quiet icon" aria-label="Close"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#x"/></svg></button></form><div id="info"></div></dialog>
 <script type="module" src="detour.mjs"></script>
