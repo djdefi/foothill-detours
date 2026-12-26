@@ -145,6 +145,14 @@ a:hover{text-decoration-thickness:2px}
 .deal:hover{background:var(--paper-2)}
 .deal .i{margin-left:auto;color:var(--ink-2)}
 
+/* Finish-screen offer: tee photo plus one big button */
+.offer{display:flex;align-items:center;gap:var(--s4);margin-top:var(--s4);padding:var(--s3);border:1.5px solid var(--rule);background:var(--paper);color:var(--ink);text-align:left;text-decoration:none}
+.offer img{flex:none;width:96px;height:128px;object-fit:cover;background:#fff;border:1px solid var(--hair)}
+.offer .what{display:flex;flex-direction:column;gap:var(--s2);flex:1;min-width:0}
+.offer b{font:800 1.2rem/1.15 var(--display);letter-spacing:.02em}
+.offer .btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:var(--s2) var(--s3);background:var(--road);color:var(--on-road);font:800 1.2rem/1.1 var(--display);letter-spacing:.04em;text-transform:uppercase;text-align:center}
+.offer:hover .btn{background:var(--road-deep)}
+
 /* Sheet footer */
 .colophon{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);padding:var(--s5) var(--s4) max(var(--s6),env(safe-area-inset-bottom));border-top:1px solid var(--rule);color:var(--ink-2);font-size:var(--t-xs)}
 .colophon p{margin:0}
