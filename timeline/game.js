@@ -201,7 +201,9 @@ function submit(){
   if(rec.done){
     if(!practice)track('timeline_finish',{day:num(day),won:rec.won?1:0,tries:rec.tries.length});
     reveal(true);
-  }else{sel=null;drawCards();say(ok+' of '+N+' in the right spot. '+(TRIES-rec.tries.length)+' tries left.');try{$('q').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
+  }else{sel=null;drawCards();
+    var cs=$('cards').children;for(i=0;i<N;i++){cs[i].classList.add('judged');cs[i].style.setProperty('--d',i*140+'ms')}
+    say(ok+' of '+N+' in the right spot. '+(TRIES-rec.tries.length)+' tries left.');try{$('q').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
 }
 
 // Keep the last word with its icon so the icon never wraps alone.

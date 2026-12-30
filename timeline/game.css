@@ -117,4 +117,11 @@ main{flex:1;width:min(100% - 2*var(--s4),720px);margin:0 auto;padding:var(--s3) 
 @media (max-height:640px) and (max-width:600px){#help{display:none}.submitrow .cta{min-height:46px;flex:1}#q{font-size:1.4rem}.ev{min-height:48px}.ev .body{padding:5px 8px;font-size:.9375rem}#hint{font-size:.9375rem}}
 @media (max-width:380px){.mv button{width:38px}.ev .body{font-size:.9375rem}}
 /* Slide only, never fade, so contrast is full from the first frame. */
-@media (prefers-reduced-motion:no-preference){#reveal,#play{animation:arrive 160ms var(--ease)}@keyframes arrive{from{transform:translateY(4px)}}}
+@media (prefers-reduced-motion:no-preference){#reveal,#play{animation:arrive 160ms var(--ease)}@keyframes arrive{from{transform:translateY(4px)}}
+  /* After a submit, judge cards top to bottom: right ones flip to show the year, wrong ones nudge. */
+  .ev.judged{animation:nudge 320ms var(--ease) var(--d) both}
+  .ev.ok.judged{animation:flip 420ms var(--ease) var(--d) both}
+  .ev.judged .fb{animation:pop 220ms var(--ease) calc(var(--d) + 180ms) both}
+  @keyframes flip{0%{transform:perspective(600px) rotateX(0)}45%{transform:perspective(600px) rotateX(88deg)}100%{transform:none}}
+  @keyframes nudge{0%,100%{transform:none}30%{transform:translateX(-6px)}60%{transform:translateX(5px)}}
+  @keyframes pop{from{transform:scale(0)}60%{transform:scale(1.15)}to{transform:none}}}
