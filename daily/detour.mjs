@@ -244,7 +244,7 @@ function goToHeading(){ $('#title').focus({preventScroll:true});window.scrollTo(
 function next(focus){
  index=pins.length;selected=-1;nearMiss=-1;reveal=false;peek=false;hud();document.body.classList.remove('reveal')
  txt('#round',label());txt('#title',rounds[index].title);txt('#sub',rounds[index].hint);html('#key','')
- $('#discovery').hidden=true;resetSearch();home()
+ $('#discovery').hidden=true;$('#scene').hidden=$('#quickshare').hidden=true;resetSearch();home()
  act.innerHTML='<button class="cta" id="go" disabled>Drop pin</button>';$('#go').onclick=commit;place(null)
  if(focus)goToHeading();else window.scrollTo(0,0)
 }
@@ -360,15 +360,29 @@ function finish(fresh){
  txt('#round',mode==='replay'?'Replay · '+date(day)+' · not scored':'Route complete · '+s.streak+' day streak')
  txt('#title',fmt(sum())+' / 500')
  txt('#sub',pts().filter(Boolean).length+' correct · '+gems+(gems===1?' hidden gem':' hidden gems')+(challenged()?' · '+(sum()===rival[1]?'Tie':fmt(Math.abs(sum()-rival[1]))+(sum()>rival[1]?' ahead':' behind')):mode==='daily'&&sum()===s.best?' · Personal best':''))
- panel.innerHTML=pts().map((v,i)=>'<button class="choice"><b class="chip" style="background:'+tone(rounds[i].list[pins[i]])+'">'+(i+1)+'</b><span>'+(v?esc(name(pins[i])):'Missed · near '+esc(stop(pins[i]).name))+'</span>+'+fmt(v)+'</button>').join('')
+ const seal=i=>{const p=rounds[i].list[pins[i]];return '<i class="seal" style="--c:'+tone(p)+'">'+(p&&p.valid?tiers[p.tier]:'Missed')+'</i>'}
+ panel.innerHTML=pts().map((v,i)=>'<button class="choice"><b class="chip" style="background:'+tone(rounds[i].list[pins[i]])+'">'+(i+1)+'</b><span>'+(v?esc(name(pins[i])):'Near '+esc(stop(pins[i]).name))+seal(i)+'</span><b class="gain">+'+fmt(v)+'</b></button>').join('')
+ scene()
+ $('#quickshare').hidden=mode!=='daily';$('#quickshare').onclick=()=>share(false)
  panel.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>answers(i))
  const tabs=mode==='replay'?'<button id="today">Today’s route</button><button id="drill">Practice a clue</button>':'<button id="card">Save card</button><button id="post">My routes</button><button id="drill">Practice</button><button id="pastdays">Past days</button>'
- const top=mode==='replay'?'<button class="cta" id="pastdays">Replay another day</button>':'<textarea class="copybox" id="copybox" rows="4" readonly aria-label="Your result to copy"></textarea><div class="share-buttons"><button class="cta" id="copy">Copy result</button><button id="share">Share</button></div><div class="sharetext" id="message" role="status"></div>'
+ const top=mode==='replay'?'<button class="cta" id="pastdays">Replay another day</button>':'<textarea class="copybox" id="copybox" rows="4" readonly aria-label="Your result to copy"></textarea><div class="share-buttons"><button class="cta" id="copy">Copy result</button></div><div class="sharetext" id="message" role="status"></div>'
  act.innerHTML=top+'<div class="hint" id="time"></div><div class="tabs">'+tabs+'</div>'
  if(mode==='daily')$('#copybox').value=shareText()
  const on=(s,f)=>{const e=$(s);if(e)e.onclick=f}
  on('#post',()=>board());on('#copy',()=>share(true));on('#share',()=>share(false));on('#card',card);on('#drill',practice);on('#pastdays',pastDays);on('#today',()=>location.href=location.pathname)
  countdown();if(fresh)goToHeading();else window.scrollTo(0,0)
+}
+// The finished route as a survey sketch: foothills, pines and the trail through all five stops.
+function scene(){
+ const stops=[[34,92],[100,70],[170,86],[238,58],[306,74]],pine=(x,y,s)=>'<path d="M'+x+' '+(y-14*s)+'l'+(-6*s)+' '+14*s+'h'+12*s+'z"/>'
+ html('#scene','<svg viewBox="0 0 340 128" role="img" aria-label="Your trail: '+pts().map((v,i)=>(i+1)+' '+(v?tiers[rounds[i].list[pins[i]].tier]:'missed')).join(', ')+'">'+
+  '<path class="ridge far" d="M0 62Q40 30 82 50T170 34T262 46T340 28V128H0Z"/><path class="ridge near" d="M0 96Q52 70 110 88T226 80T340 90V128H0Z"/>'+
+  '<g class="pines">'+[[12,80,1],[66,106,.9],[134,102,1.1],[148,106,.8],[204,98,.9],[272,104,1.2],[328,106,.9],[86,118,1],[254,120,1]].map(a=>pine(...a)).join('')+'</g>'+
+  '<path class="road" d="M'+stops.map(p=>p.join(' ')).join(' L')+'"/>'+
+  stops.map(([x,y],i)=>'<g class="stop"><circle cx="'+x+'" cy="'+y+'" r="13" style="fill:'+tone(rounds[i].list[pins[i]])+'"/><text class="route-number" x="'+x+'" y="'+y+'">'+(pts()[i]?i+1:'✕')+'</text></g>').join('')+
+  '<text class="cartouche" x="12" y="20">'+(pts().every(Boolean)?'Trail complete':pts().filter(Boolean).length+' of 5 claims staked')+'</text></svg>')
+ $('#scene').hidden=false
 }
 function countdown(){
  if(!end||!$('#time'))return

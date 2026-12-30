@@ -116,11 +116,30 @@ main.play{display:flex;flex-direction:column;flex:1;min-height:0}
 :is(#dock,#info) .cta:disabled{background:var(--paper-2);border-color:var(--hair);color:var(--ink-2)}
 #actions>button:not(.cta):hover,.tabs button:hover,.share-buttons button:not(.cta):hover{background:var(--paper-2)}
 #all{border-color:var(--hair)}
-.reveal #actions{flex:0 1 auto;flex-wrap:wrap}
+/* On a reveal the answer name gets its own row and the buttons sit below it, so long names never squeeze. */
+.reveal #dock{flex-direction:column;align-items:stretch;gap:var(--s2)}
+.reveal #actions{flex-wrap:nowrap}
+.reveal #actions>*{flex:1;min-width:0}
 
 /* finish */
-.finish #dock{flex-direction:column-reverse;align-items:stretch;gap:var(--s4);padding:0;border:0;background:none}
-.finish #title{font-size:clamp(3rem,11vw,4rem);line-height:.95}
+.finish #dock{flex-direction:column;align-items:stretch;gap:var(--s4);padding:0;border:0;background:none}
+.finish #trail{display:none}
+.finish #prompt{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:var(--s3)}
+.finish #prompt>:not(#title,#quickshare){grid-column:1/-1}
+.finish #title{white-space:nowrap;font-size:clamp(2.6rem,11vw,4.4rem);line-height:.95;letter-spacing:-.03em}
+#quickshare{min-width:0;min-height:52px;padding:0 22px;font-size:1.3rem;background:var(--road);border-color:var(--road);color:var(--on-road);box-shadow:3px 3px 0 var(--road-deep)}
+#quickshare:hover{background:var(--road-deep)}
+#scene{margin-bottom:var(--s3);border:3px double var(--rule);background:linear-gradient(#f4e6c2,#ead9b0)}
+#scene svg{display:block;width:100%;height:auto}
+#scene .ridge.far{fill:#d8c497}
+#scene .ridge.near{fill:#c6ad78}
+#scene .pines{fill:var(--wood)}
+#scene .road{fill:none;stroke:var(--road);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:9 6}
+#scene .stop circle{stroke:var(--paper);stroke-width:3}
+#scene .route-number{font-size:13px}
+#scene .cartouche{font:800 11px var(--display);letter-spacing:.14em;text-transform:uppercase;fill:var(--ink)}
+.seal{display:table;margin-top:4px;padding:2px 7px 1px;border:2px solid var(--c);color:var(--c);font:800 .72rem/1.3 var(--display);font-style:normal;letter-spacing:.1em;text-transform:uppercase;transform:rotate(-2.5deg)}
+.choice .gain{font:800 1.1rem/1 var(--display)}
 .finish #actions{display:block}
 .finish .cta{width:100%;min-height:52px}
 .share-buttons{display:flex;gap:var(--s2);margin-top:var(--s2)}
@@ -188,7 +207,7 @@ a.rank:hover{background:var(--paper-2)}
  #points{font-size:1rem}
  #trail-label{font-size:.72rem}
  #panel>b{font-size:1rem}
- .reveal #actions{justify-content:flex-end}
- .reveal #actions:has(> :nth-child(2)){flex-wrap:wrap;max-width:54%}
- .reveal #actions:has(> :nth-child(2))>button{width:100%;min-width:0;font-size:1rem}
+ .reveal #actions>button{font-size:1rem}
 }
+#quickshare[hidden],#scene[hidden]{display:none}
+@media (min-width:800px){.finish #title{font-size:3rem}}
