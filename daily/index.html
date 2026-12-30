@@ -58,8 +58,29 @@
     <span id="trail-label" class="cap"></span>
   </div>
 </div>
-<section id="desk"><div id="scene" hidden></div><div id="prompt"><h1 id="title" tabindex="-1">Opening the atlas…</h1><button class="cta" id="quickshare" type="button" hidden>Share</button><p id="round" class="cap">Western Nevada County</p><p id="sub">Find an answer few people will think of.</p></div><div id="haul" hidden></div></section>
+<section id="desk"><div id="scene" hidden></div><div id="prompt"><h1 id="title" tabindex="-1">Opening the atlas…</h1><button class="cta" id="quickshare" type="button" hidden>Share</button><p id="round" class="cap">Western Nevada County</p><p id="sub">Find an answer few people will think of.</p><p id="comparison" role="status"></p></div><div id="haul" hidden></div></section>
 <div id="dock"><section id="panel" aria-live="polite"></section><section id="actions"></section></div>
+<section id="vignette" hidden aria-label="Trail scene">
+  <button id="watch" class="link" type="button" aria-controls="trail-scene">See the scene</button>
+  <figure id="trail-scene" hidden>
+    <svg viewBox="0 0 340 105" role="img" aria-label="An ore cart crossing a pine-lined ridge in Gold Country">
+      <path fill="#d8c497" d="M0 63 42 34l29 16 48-32 65 36 34-22 44 18 36-32 42 26v61H0Z"/>
+      <path fill="#bca478" d="M0 75q56-26 111-11t111-3q65-25 118 3v41H0Z"/>
+      <path fill="#345c45" d="M30 77H13l4-7h-3l5-9h-2l5-9 5 9h-2l5 9h-4Z M65 65H50l4-7h-3l7-13 7 13h-4Z M323 56h-18l4-8h-3l8-16 8 16h-3Z M338 62h-12l6-12Z"/>
+      <path fill="none" stroke="#856c47" stroke-width="9" stroke-dasharray="2 8" d="M0 89 300 60"/>
+      <path fill="none" stroke="#5e4d35" stroke-width="2" d="M0 86 300 57M0 92 300 63"/>
+      <path fill="none" stroke="#30271b" stroke-width="2.5" d="M298 61V38l17-3M300 38l10-1"/>
+      <path fill="#853622" d="m303 36 15-2v9l-15 2Z"/>
+      <g transform="translate(278 58)"><g class="ore-cart">
+        <path fill="#795000" d="m-16-18 8-7 5 3 6-5 11 9Z"/>
+        <path fill="#853622" stroke="#30271b" stroke-width="1.5" d="M-19-19H17l-5 13h-26Z"/>
+        <path fill="none" stroke="#f8eed5" d="m-10-16 2 7m8-7v7m9-7-2 7"/>
+        <circle cx="-10" cy="-4" r="4" fill="#30271b"/><circle cx="9" cy="-4" r="4" fill="#30271b"/>
+      </g></g>
+    </svg>
+    <figcaption id="scene-stop"></figcaption>
+  </figure>
+</section>
 <details id="browse" hidden><summary>Search by place name</summary>
     <label for="search">Find a place by name</label>
     <input type="search" id="search" placeholder="e.g. Bridgeport" autocomplete="off">

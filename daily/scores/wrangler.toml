@@ -1,0 +1,17 @@
+name = "foothill-daily-scores"
+main = "worker.mjs"
+compatibility_date = "2026-07-01"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "daily-scores.lessq.ing", custom_domain = true }]
+
+[observability]
+enabled = false
+
+[triggers]
+crons = ["5 8 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "foothill-daily-scores"
+database_id = "00000000-0000-0000-0000-000000000000"
