@@ -104,6 +104,7 @@ async function go(){
   meter.dataset.hit=g.kind
   hint.textContent=timing[g.kind]
   diveBtn.disabled=true
+  diveBtn.textContent='In the air'
   title.classList.add('gone');hud.hidden=false
   if(soundOn)boing()
   await anim(160,u=>setBear(BOARD.x,BOARD.y,0,1,1-.12*Math.sin(u*Math.PI)))
@@ -122,6 +123,7 @@ async function go(){
   const vis=swan?.18:g.pts/100
   splash(vis,flop,can)
   if(soundOn)splashSound(vis)
+  diveBtn.textContent='Splash!'
   scores.push(g.pts);kinds.push(g.kind);dive++
   updateHud()
   if(g.kind==='perfect'||flop)shake(flop?6:10)
@@ -129,11 +131,12 @@ async function go(){
   callout.innerHTML=g.label+'<small>'+(flop?'Smack. ':'')+(swan?'Judges: 10/10 grace. 2-ft splash':feet(g.pts)+'-ft splash')+' · +'+g.pts+'</small>'
   void callout.offsetWidth
   callout.classList.add('show')
-  await wait(1250)
+  await wait(dive>=3?1000:800)
   callout.classList.remove('show')
   delete meter.dataset.hit
   pose('stand');setBear(BOARD.x,BOARD.y);bear.style.display=''
   if(bear.animate)bear.animate([{opacity:0},{opacity:1}],{duration:300})
+  diveBtn.textContent='Tap to dive'
   if(dive>=3)return finish()
   state='aim';t0=performance.now();hint.textContent=hintText();diveBtn.disabled=false
 }
