@@ -230,3 +230,12 @@ a.rank:hover{background:var(--paper-2)}
 .claimlist{display:flex;flex-wrap:wrap;gap:5px}
 .claimlist span{padding:2px 7px;border:1px solid var(--rule);font-size:var(--t-xs)}
 .claimlist .new{border-color:var(--road);color:var(--road);font-weight:700}
+/* Phone reveal: stamp, then the map with the answer area, then the answer card and the field note. */
+@media (max-width:799px){
+ .reveal #desk,.reveal #prompt{display:contents}
+ .reveal #round{order:2;margin:0 12px 8px}
+ .reveal #title{order:2;align-self:flex-start;margin:10px 12px 6px}
+ .reveal #sub{order:4;margin:0;padding:10px 12px 4px}
+ /* the map ends where the sticky answer card starts, so the zoom buttons and answer areas stay in view */
+ .reveal #map{height:calc(100svh - 340px);min-height:220px}
+}
