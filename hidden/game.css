@@ -27,6 +27,7 @@ main{flex:1;width:min(100% - 2*var(--s4),1120px);margin:0 auto;padding:var(--s3)
 .lab{position:absolute;top:10px;padding:3px 8px;background:#1b1f1c;color:#fff;font:700 .875rem/1.2 var(--display);letter-spacing:.1em;text-transform:uppercase;pointer-events:none}
 #labthen{left:10px}#labnow{right:10px}
 #slide{display:block;width:100%;margin:var(--s3) 0 0;accent-color:var(--road);height:32px}
+#inspect-button{display:inline-flex;align-items:center;gap:6px}
 figcaption{font-size:var(--t-xs);line-height:1.45;color:var(--ink-2);margin:var(--s2) 0 0}
 
 #ask,#reveal{margin:var(--s4) 0 0}
@@ -73,6 +74,18 @@ figcaption{font-size:var(--t-xs);line-height:1.45;color:var(--ink-2);margin:var(
 .round-scores img{display:block;width:64px;height:48px;object-fit:cover}
 .round-scores b{font-variant-numeric:tabular-nums}
 .round-scores .i{width:16px;height:16px}
+
+#inspect{width:min(100% - 24px,960px);max-width:none;max-height:none;padding:var(--s3);border:1.5px solid var(--rule);background:var(--paper);color:var(--ink)}
+#inspect::backdrop{background:rgb(15 22 19 / .8)}
+.inspect-toolbar,.inspect-controls{display:flex;align-items:center;gap:var(--s2)}
+.inspect-toolbar{justify-content:space-between;margin-bottom:var(--s2)}
+.inspect-toolbar h2{margin:0;font:700 var(--t-lg)/1.2 var(--display)}
+.inspect-controls{justify-content:center;margin-top:var(--s2)}
+#inspect .tool{width:var(--tap);padding:0}
+#inspect .tool:disabled{opacity:.55;cursor:default}
+#inspect-scroll{height:min(68svh,600px);overflow:auto;overscroll-behavior:contain;background:var(--paper-2)}
+#inspect-img{display:block;width:var(--inspect-width);height:auto;margin-inline:auto}
+#zoom-level{min-width:5ch;text-align:center;font-variant-numeric:tabular-nums}
 
 .colophon{justify-content:center;gap:0}
 .colophon button,.colophon a{min-height:var(--tap);display:inline-flex;align-items:center;padding:0 var(--s2);border:0;background:none;color:var(--ink-2);font:600 var(--t-sm)/1 var(--ui);text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:.25em}

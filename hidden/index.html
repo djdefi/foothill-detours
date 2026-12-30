@@ -27,7 +27,7 @@
 <link rel="preload" href="../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/modern-normalize.css">
 <link rel="stylesheet" href="../assets/theme.css">
-<link rel="stylesheet" href="game.css?v=5">
+<link rel="stylesheet" href="game.css?v=6">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"@id":"https://foothill.lessq.ing/hidden/#game","name":"Hidden in Plain Sight","url":"https://foothill.lessq.ing/hidden/","description":"Five Nevada County spots a day. Guess what used to be there, then slide between the old photo and today.","image":"https://foothill.lessq.ing/hidden/share.jpg","genre":["Trivia","Puzzle","History"],"gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Any","inLanguage":"en-US","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://foothill.lessq.ing/#org","name":"Foothill Detours","url":"https://foothill.lessq.ing/"},"isPartOf":{"@type":"WebSite","@id":"https://foothill.lessq.ing/#website","url":"https://foothill.lessq.ing/"}}</script>
 <!-- GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDE1TRLTH0"></script>
@@ -44,13 +44,19 @@
 <section id="result" tabindex="-1" hidden aria-live="polite"></section>
 <figure id="photo"><div id="frame" class="neat"><img id="now" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="800" height="600" fetchpriority="high"><div id="thenwrap" hidden><img id="then" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="800" height="600"></div><i id="bar" hidden><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#chevrons-left-right"/></svg></i><span class="lab" id="labthen" hidden>Then</span><span class="lab" id="labnow" hidden>Now</span></div>
 <input id="slide" type="range" min="0" max="100" value="50" aria-label="Slide between then and now" hidden>
+<button id="inspect-button" type="button" class="link" hidden><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#maximize"/></svg> Inspect old image</button>
 <figcaption id="cap"></figcaption></figure>
 <section id="ask" aria-live="polite"><p id="place" class="cap"></p><h1 id="q">Loading today’s spot…</h1><p id="hint"></p><div id="choices"></div><div id="yearbox" hidden><p class="ylab">What year is the old view from?</p><div class="yr"><button type="button" class="step" id="ydown" aria-label="One year earlier"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#minus"/></svg></button><output id="yval" for="year">1920</output><button type="button" class="step" id="yup" aria-label="One year later"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#plus"/></svg></button></div><input id="year" type="range" min="1840" max="2000" step="1" value="1920" aria-label="Year the old view is from"><div class="ends" aria-hidden="true"><span>1840</span><span>1920</span><span>2000</span></div><button type="button" class="cta" id="lock">Lock in year</button></div></section>
 <section id="reveal" hidden aria-live="polite"></section>
 </main>
 <footer class="colophon"><button id="credits" type="button">Photo credits and sources</button><a href="https://foothilldetours-shop.fourthwall.com/?utm_source=hidden_plain_sight&amp;utm_medium=game&amp;utm_campaign=games" target="_blank" rel="noopener">Foothill Detours shop</a><span id="saved">Saved on this device</span></footer>
 <div id="sheet" hidden><div id="sheetbox" role="dialog" aria-modal="true" aria-labelledby="sheettitle"><button id="close" type="button" aria-label="Close"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#x"/></svg></button><div id="info"></div></div></div>
+<dialog id="inspect" aria-labelledby="inspect-title">
+  <div class="inspect-toolbar"><h2 id="inspect-title">Inspect old image</h2><button id="inspect-close" class="btn quiet tool" type="button" aria-label="Close image" autofocus><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#x"/></svg></button></div>
+  <div id="inspect-scroll" role="region" aria-label="Scrollable old image" tabindex="0"></div>
+  <div class="inspect-controls"><button id="zoom-out" class="btn quiet tool" type="button" aria-label="Zoom out"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#minus"/></svg></button><output id="zoom-level" aria-live="polite">100%</output><button id="zoom-in" class="btn quiet tool" type="button" aria-label="Zoom in"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#plus"/></svg></button></div>
+</dialog>
 <script src="rounds.js"></script>
-<script src="game.js?v=5"></script>
+<script src="game.js?v=6"></script>
 </body>
 </html>
