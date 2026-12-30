@@ -81,14 +81,15 @@ function play(d,isPractice){
   $('reveal').hidden=true;$('play').hidden=false;
   if(rec.done)reveal(false);
   else{
-    drawCards();status();
+    drawCards();
     if(!practice&&!started[day]){started[day]=1;track('timeline_start',{day:num(day)})}
   }
   try{window.scrollTo(0,0)}catch(e){}
 }
 function status(){
   var left=TRIES-rec.tries.length,h=$('hint'),last=rec.tries[rec.tries.length-1];
-  if(!rec.tries.length){h.className='';h.textContent='Put them in order, earliest at the top.'}
+  if(sel!==null){h.className='pick';h.textContent='Choose its new spot. Other cards slide to make room.'}
+  else if(!rec.tries.length){h.className='';h.textContent='Earliest at the top. Tap a card, then its new spot.'}
   else{var ok=0;for(var i=0;i<N;i++)if(last[i]===deal.answer[i])ok++;
     h.className='miss';h.textContent=ok+' of '+N+' in the right spot. '+(ok?'Use their years and the arrows to place the rest.':'The arrows show which way each card goes.')}
   var segs=$('tries').getElementsByTagName('i');
@@ -99,6 +100,7 @@ function drawCards(){
   var ol=$('cards');ol.innerHTML='';
   for(var i=0;i<N;i++)ol.appendChild(cardEl(rec.order[i],i));
   bindDrag();
+  status();
 }
 function cardEl(id,i){
   var e=byId[id],li=document.createElement('li'),lk=locked(i),hint=!lk&&rec.hints[id];
@@ -139,10 +141,11 @@ function nudge(id,dir,cls){
   if(b&&!b.disabled)b.focus();else if(li)li.querySelector('.body').focus();
 }
 function tap(i){
-  if(sel===null){sel=i;drawCards();$('cards').children[i].querySelector('.body').focus();say('Picked '+byId[rec.order[i]].t+'. Tap another card to swap.');return}
-  if(sel===i){sel=null;drawCards();$('cards').children[i].querySelector('.body').focus();return}
-  var a=rec.order[sel],b=rec.order[i];rec.order[sel]=b;rec.order[i]=a;moved(a);moved(b);
-  sel=null;persist();drawCards();$('cards').children[i].querySelector('.body').focus();say('Swapped');
+  var from=sel,id=rec.order[from===null?i:from];
+  sel=from===null?i:null;
+  if(from!==null)moveTo(from,i);
+  drawCards();$('cards').children[i].querySelector('.body').focus();
+  say(from===null?'Picked '+byId[id].t+'. Choose its new spot.':from===i?'Selection canceled.':byId[id].t+', now '+(i+1)+' of '+N);
 }
 function say(t){$('live').textContent=t}
 function persist(){if(!practice){data.days[day]=rec;save()}}
@@ -157,7 +160,10 @@ function startDrag(e,li){
   if(e.button>0)return;e.preventDefault();
   var r=li.getBoundingClientRect();
   drag={li:li,id:li.getAttribute('data-id'),grab:e.clientY-r.top,pid:e.pointerId};
-  sel=null;var s=$('cards').querySelector('.sel');if(s)s.className=s.className.replace(' sel','');
+  if(sel!==null){
+    var s=$('cards').children[sel];sel=null;
+    s.classList.remove('sel');s.querySelector('.body').setAttribute('aria-pressed','false');status();
+  }
   li.classList.add('drag');
   try{li.querySelector('.grip').setPointerCapture(e.pointerId)}catch(x){}
   document.addEventListener('pointermove',onDrag);document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
@@ -195,7 +201,7 @@ function submit(){
   if(rec.done){
     if(!practice)track('timeline_finish',{day:num(day),won:rec.won?1:0,tries:rec.tries.length});
     reveal(true);
-  }else{sel=null;drawCards();status();say(ok+' of '+N+' in the right spot. '+(TRIES-rec.tries.length)+' tries left.');try{$('q').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
+  }else{sel=null;drawCards();say(ok+' of '+N+' in the right spot. '+(TRIES-rec.tries.length)+' tries left.');try{$('q').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
 }
 
 // Keep the last word with its icon so the icon never wraps alone.
@@ -269,7 +275,7 @@ function showPast(){
   for(var i=0;i<bs.length;i++)bs[i].onclick=function(){var d=+this.getAttribute('data-day');closeSheet();play(d,d!==today)};
 }
 function showHow(){
-  sheet('<h2 id="sheettitle">How to play</h2><p>Every day you get six real moments from western Nevada County history, from the Gold Rush to today. Put them in order, earliest at the top, then submit.</p><p>Drag a card by its grip, use the up and down arrows, or tap two cards to swap them.</p><p>You get three tries. Cards in the right spot lock in and show their years. The rest show whether they go earlier or later.</p><p>When you finish, see the full timeline, a fact about each event and where it comes from. Everyone gets the same deal each day. A new one comes at midnight Pacific time.</p><p class="hint">'+(canSave?'Your streak is saved on this device.':'This browser is blocking storage, so your streak resets when you close the page.')+'</p>');
+  sheet('<h2 id="sheettitle">How to play</h2><p>Every day you get six real moments from western Nevada County history, from the Gold Rush to today. Put them in order, earliest at the top, then submit.</p><p>Drag a card by its grip, use the up and down arrows, or tap a card and then the row where it should go. Other cards slide to make room; locked cards stay put.</p><p>You get three tries. Cards in the right spot lock in and show their years. The rest show whether they go earlier or later.</p><p>When you finish, see the full timeline, a fact about each event and where it comes from. Everyone gets the same deal each day. A new one comes at midnight Pacific time.</p><p class="hint">'+(canSave?'Your streak is saved on this device.':'This browser is blocking storage, so your streak resets when you close the page.')+'</p>');
 }
 function showSources(){
   var h='<h2 id="sheettitle">Sources</h2><p class="hint">Every card has a real year and a source. Most come from the facts behind Daily Detour, Hidden in Plain Sight and the place atlas. Events whose year sources disagree on are left out.</p><ul class="credits">';

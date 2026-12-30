@@ -15,7 +15,9 @@ main{flex:1;width:min(100% - 2*var(--s4),720px);margin:0 auto;padding:var(--s3) 
 
 #q{font-size:clamp(1.6rem,1.1rem + 2.4vw,2.4rem);margin:0 0 6px}
 #hint{margin:0 0 var(--s2);min-height:1.4em;font:400 1rem/1.4 var(--read);color:var(--ink-2)}
-#hint.miss{color:var(--road);font:700 1rem/1.4 var(--ui)}
+#hint.miss,#hint.pick{font:700 1rem/1.4 var(--ui)}
+#hint.miss{color:var(--road)}
+#hint.pick{color:var(--water)}
 #tries{display:flex;align-items:center;gap:var(--s2);margin:0 0 var(--s3)}
 #tries .scale i{width:26px}
 .end{margin:0;padding-left:34px;color:var(--contour-ink)}
