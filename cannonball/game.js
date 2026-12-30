@@ -49,7 +49,7 @@ function conditions(day){
 const FREE={center:.5,k:1,chop:0,wind:0,summary:'Free play',aim:'Aim dead center'}
 
 function rand(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
-let hop=0,state='aim',dive=0,scores=[],kinds=[],t0=performance.now(),pos=.5,raf=0,soundOn=store.get(SOUND)==='1',audio,started=false
+let hop=0,landed=false,state='aim',dive=0,scores=[],kinds=[],t0=performance.now(),pos=.5,raf=0,soundOn=store.get(SOUND)!=='0',audio,started=false
 let day=today(),cond=conditions(day),mode='daily',practice=false
 let unlocked=json(STYLES_KEY,['cannonball']),style=store.get(STYLE_KEY)||'cannonball'
 if(unlocked.indexOf(style)<0)style='cannonball'
@@ -84,6 +84,8 @@ function bounce(now){
   if(RM.matches)return
   const c=cur(),d=Math.abs(pos-c.center),a=Math.min(1,d/Math.max(c.center,1-c.center)),amp=Math.min(1,(now-t0)/400)
   const load=Math.max(0,1-d/.05)*amp,bend=6/c.k*load
+  if(load>0&&!landed&&amp===1&&soundOn&&audio&&audio.state==='running')thump()
+  landed=load>0
   hop=14*amp*(1-(1-a)*(1-a))
   flexBoard(bend)
   setBear(BOARD.x,BOARD.y-hop+bend*.69,0,1,1-.08*load)
@@ -150,6 +152,7 @@ async function go(){
   scores.push(g.pts);kinds.push(g.kind);dive++
   updateHud()
   if(g.kind==='perfect'||flop)shake(flop?6:10)
+  if(soundOn)flop?groan():g.kind!=='good'&&cheer(g.kind==='perfect'?1:.55)
   callout.className='callout '+g.kind
   callout.innerHTML=g.label+'<small>'+(flop?'Smack. ':'')+(swan?'Judges: 10/10 grace. 2-ft splash':feet(g.pts)+'-ft splash')+' · +'+g.pts+'</small>'
   void callout.offsetWidth
@@ -316,10 +319,20 @@ function splashSound(power){
 }
 function boing(){const a=ctx();if(!a)return;const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(420,t+.12);o.frequency.exponentialRampToValueAtTime(220,t+.28);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.3)}
 function whoosh(){const a=ctx();if(!a)return;const len=.5,buf=a.createBuffer(1,Math.floor(a.sampleRate*len),a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/d.length)*.5;const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime;s.buffer=buf;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(400,t);f.frequency.exponentialRampToValueAtTime(1600,t+len);g.gain.value=.08;s.connect(f).connect(g).connect(a.destination);s.start(t-.0)}
+function noise(len,shape){const a=audio,buf=a.createBuffer(1,Math.floor(a.sampleRate*len),a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*shape(i/d.length);const s=a.createBufferSource();s.buffer=buf;return s}
+function thump(){const a=audio,t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(190,t);o.frequency.exponentialRampToValueAtTime(90,t+.08);g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.1)}
+function cheer(v){
+  const a=ctx();if(!a)return
+  const t=a.currentTime+.05,s=noise(1.6,u=>Math.min(1,u*8)*Math.pow(1-u,1.5)*(.7+.3*Math.sin(u*90))),f=a.createBiquadFilter(),g=a.createGain()
+  f.type='bandpass';f.frequency.value=1100;f.Q.value=.6;g.gain.value=.16*v;s.connect(f).connect(g).connect(a.destination);s.start(t)
+  for(let i=0;i<Math.round(14*v);i++){const c=noise(.03,u=>1-u),h=a.createBiquadFilter(),k=a.createGain();h.type='highpass';h.frequency.value=1500;k.gain.value=.05+Math.random()*.05;c.connect(h).connect(k).connect(a.destination);c.start(t+.05+Math.random()*1.1)}
+}
+function groan(){const a=ctx();if(!a)return;const t=a.currentTime+.05,o=a.createOscillator(),f=a.createBiquadFilter(),g=a.createGain();o.type='sawtooth';o.frequency.setValueAtTime(240,t);o.frequency.exponentialRampToValueAtTime(130,t+.7);f.type='lowpass';f.frequency.value=700;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+.75);o.connect(f).connect(g).connect(a.destination);o.start(t);o.stop(t+.8)}
 function fanfare(total){const notes=total>=240?[523,659,784,1047]:total>=100?[523,659,784]:[392,330];notes.forEach((n,i)=>setTimeout(()=>tone(n,.16,.05),i*110))}
 function renderSound(){const b=$('#sound');b.innerHTML=icon(soundOn?'volume-2':'volume-x')+'<span>'+(soundOn?'Sound on':'Sound off')+'</span>';b.setAttribute('aria-label',soundOn?'Sound on':'Sound off');b.setAttribute('aria-pressed',soundOn)}
 
 diveBtn.addEventListener('click',go)
+addEventListener('pointerdown',()=>{if(soundOn)ctx()},{once:true});addEventListener('keydown',()=>{if(soundOn)ctx()},{once:true})
 const onCard=e=>{if(e.target.closest&&e.target.closest('button,a,.result,textarea'))return;if(state==='aim'){e.preventDefault();go()}}
 if(window.PointerEvent)card.addEventListener('pointerdown',onCard)
 else{card.addEventListener('touchstart',onCard,{passive:false});card.addEventListener('mousedown',onCard)}
