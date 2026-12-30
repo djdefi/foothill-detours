@@ -210,6 +210,7 @@ function submit(){
 // Keep the last word with its icon so the icon never wraps alone.
 function tail(t,ic){var i=t.lastIndexOf(' ');return esc(t.slice(0,i+1))+'<span class="nw">'+esc(t.slice(i+1))+icon(ic)+'</span>'}
 function placeLink(e){return e.p?'<a href="../places/'+esc(e.p)+'/">'+tail('In the atlas','arrow-right')+'</a>':''}
+function sourceLink(e){return '<a href="'+esc(e.s[1])+'" target="_blank" rel="noopener">'+tail(e.s[0],'arrow-up-right')+'</a>'}
 function reveal(fresh){
   $('play').hidden=true;
   var last=rec.tries[rec.tries.length-1]||[],won=rec.won,n=rec.tries.length,i;
@@ -217,7 +218,7 @@ function reveal(fresh){
     '<h2>The real order</h2><ol class="answers">';
   for(i=0;i<N;i++){var e=byId[deal.answer[i]],hit=last[i]===e.id;
     h+='<li class="'+(hit?'hit':'miss')+'"><span class="yr">'+e.y+'</span><div><p class="t">'+esc(e.t)+'</p>'+(e.d?'<p class="dt">'+esc(e.d)+'</p>':'')+
-      '<p class="f">'+esc(e.f)+'</p><p class="src"><a href="'+esc(e.s[1])+'" target="_blank" rel="noopener">'+tail(e.s[0],'arrow-up-right')+'</a>'+placeLink(e)+'</p>'+
+      '<p class="f">'+esc(e.f)+'</p><p class="src">'+sourceLink(e)+placeLink(e)+'</p>'+
       (won?'':'<p class="you">'+(hit?icon('check')+'You had this one right':icon('x')+'You had it '+ordinal(last.indexOf(e.id)+1))+'</p>')+'</div></li>'}
   h+='</ol><div class="card">';
   if(practice)h+='<p class="practice">Past day: just for fun, not scored.</p>';
@@ -279,7 +280,7 @@ function showPast(){
 }
 function showHow(){
   if(!$('free').hidden){
-    sheet('<h2 id="sheettitle">How to play Streak</h2><p>Pick a spot for each new card. The timeline grows after every guess, and played cards show their years.</p><p>Each correct guess adds to your streak. A miss resets it and costs a life. You start with three lives. Your best streak is separate from your daily record.</p>');
+    sheet('<h2 id="sheettitle">How to play Streak</h2><p>Tap a spot or drag the new card by its grip. The timeline grows after every guess. Open a played card for its story and source.</p><p>Each correct guess adds to your streak. A miss resets it and costs a life. You start with three lives. Your best streak is separate from your daily record.</p>');
     return;
   }
   sheet('<h2 id="sheettitle">How to play</h2><p>Every day you get six real moments from western Nevada County history, from the Gold Rush to today. Put them in order, earliest at the top, then submit.</p><p>Drag a card by its grip, use the up and down arrows, or tap a card and then the row where it should go. Other cards slide to make room; locked cards stay put.</p><p>You get three tries. Cards in the right spot lock in and show their years. The rest show whether they go earlier or later.</p><p>When you finish, see the full timeline, a fact about each event and where it comes from. Everyone gets the same deal each day. A new one comes at midnight Pacific time.</p><p class="hint">'+(canSave?'Your streak is saved on this device.':'This browser is blocking storage, so your streak resets when you close the page.')+'</p>');
@@ -300,6 +301,7 @@ function showSources(){
 var run,best=Number(store.get(BEST_KEY))||0;
 function switchMode(free){
   var changed=$('free').hidden===free;
+  if(changed)endFreeDrag();
   $('daily').hidden=free;
   $('free').hidden=!free;
   $('past').hidden=free;
@@ -322,6 +324,7 @@ function newRun(){
   run={deck:deck,board:[deck.pop()],current:deck.pop(),lives:3,score:0,longest:0,last:null};
   $('free-live').textContent='New run. Three lives.';
   showRun();
+  $('free-scroll').scrollTop=0;
 }
 function showRun(){
   var last=run.last,done=!run.lives||!run.current,paused=last&&!last.hit&&!done;
@@ -333,10 +336,14 @@ function showRun(){
   $('free-note').textContent=done?
     (last?last.event.t+' belongs in '+last.event.y+'. ':'')+'Longest streak this run: '+run.longest+'.':
     paused?'It belongs in '+last.event.y+'. Your streak resets to 0.':
-    last?'Correct: '+last.event.y+'. Pick a spot for the next card.':'Pick where this event belongs.';
+    last?'Correct: '+last.event.y+'. Pick a spot for the next card.':'Tap a spot or drag by the grip.';
+  $('free-grip').hidden=done||paused;
+  $('free-source').hidden=!last||(!done&&!paused);
+  $('free-source').innerHTML=last?sourceLink(last.event):'';
   $('free-next').hidden=!done&&!paused;
   $('free-next').textContent=done?'Play again':'Next card';
   var html='',board=run.board;
+  var open=new Set(Array.from($('free-board').querySelectorAll('details[open]'),function(details){return details.dataset.event}));
   for(var i=0;i<=board.length;i++){
     if(!done&&!paused){
       var label=i===0?'Before '+board[0].y:i===board.length?'After '+board[i-1].y:'Between '+board[i-1].y+' and '+board[i].y;
@@ -344,7 +351,9 @@ function showRun(){
     }
     if(i<board.length){
       var e=board[i],state=last&&last.event===e?(last.hit?' fresh':' miss'):'';
-      html+='<li class="free-placed'+state+'"><span class="locked-year">'+e.y+'</span> '+esc(e.t)+'</li>';
+      html+='<li class="free-placed'+state+'"><details data-event="'+esc(e.id)+'"'+(open.has(e.id)?' open':'')+
+        '><summary><span class="locked-year">'+e.y+'</span><span>'+esc(e.t)+'</span>'+icon('chevron-down')+
+        '</summary><div class="free-details"><p>'+esc(e.f)+'</p>'+sourceLink(e)+placeLink(e)+'</div></details></li>';
     }
   }
   $('free-board').innerHTML=html;
@@ -367,7 +376,56 @@ function placeFree(spot){
   focusFreeTurn();
 }
 function focusFreeTurn(){
-  ($('free-next').hidden?$('free-event'):$('free-next')).focus();
+  ($('free-next').hidden?$('free-event'):$('free-next')).focus({preventScroll:true});
+}
+
+var freeDrag;
+function freeSlotAt(x,y){
+  var node=document.elementFromPoint(x,y);
+  return node&&node.closest('.free-slot');
+}
+function updateFreeDrag(){
+  var d=freeDrag,board=$('free-scroll'),r=board.getBoundingClientRect();
+  if(d.x>=r.left&&d.x<=r.right){
+    if(d.y>=r.top&&d.y<r.top+28)board.scrollTop-=9;
+    if(d.y<=r.bottom&&d.y>r.bottom-28)board.scrollTop+=9;
+  }
+  var target=freeSlotAt(d.x,d.y);
+  if(d.slot!==target){
+    if(d.slot)d.slot.classList.remove('target');
+    if(target)target.classList.add('target');
+    d.slot=target;
+  }
+  d.frame=requestAnimationFrame(updateFreeDrag);
+}
+function startFreeDrag(e){
+  if(e.button!==0||freeDrag)return;
+  var ghost=document.createElement('div');
+  ghost.className='free-ghost';
+  ghost.textContent=run.current.t;
+  ghost.setAttribute('aria-hidden','true');
+  document.body.appendChild(ghost);
+  freeDrag={id:e.pointerId,ghost:ghost,slot:null};
+  this.setPointerCapture(e.pointerId);
+  moveFreeDrag(e);
+  updateFreeDrag();
+}
+function moveFreeDrag(e){
+  if(!freeDrag||e.pointerId!==freeDrag.id)return;
+  freeDrag.x=e.clientX;freeDrag.y=e.clientY;
+  freeDrag.ghost.style.left=e.clientX+'px';freeDrag.ghost.style.top=e.clientY+'px';
+}
+function endFreeDrag(e){
+  if(!freeDrag||(e&&e.pointerId!==freeDrag.id))return;
+  var d=freeDrag;
+  freeDrag=null;
+  cancelAnimationFrame(d.frame);
+  d.ghost.remove();
+  if(d.slot)d.slot.classList.remove('target');
+  var grip=$('free-grip');
+  if(grip.hasPointerCapture(d.id))grip.releasePointerCapture(d.id);
+  var slot=e&&e.type==='pointerup'&&freeSlotAt(e.clientX,e.clientY);
+  if(slot)placeFree(+slot.dataset.spot);
 }
 
 $('submit').onclick=submit;
@@ -388,5 +446,10 @@ $('free-next').onclick=function(){
   else{run.last=null;showRun()}
   focusFreeTurn();
 };
+$('free-grip').addEventListener('pointerdown',startFreeDrag);
+$('free-grip').addEventListener('pointermove',moveFreeDrag);
+$('free-grip').addEventListener('pointerup',endFreeDrag);
+$('free-grip').addEventListener('pointercancel',endFreeDrag);
+$('free-grip').addEventListener('lostpointercapture',endFreeDrag);
 window.__timeline={dealFor:dealFor,events:E,launch:LAUNCH,n:N,gap:GAP,eras:ERAS,today:function(){return today}};
 })();
