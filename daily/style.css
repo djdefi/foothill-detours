@@ -93,6 +93,8 @@ main.play{display:flex;flex-direction:column;flex:1;min-height:0}
 #line .names .town{letter-spacing:.06em}
 #line .names .lead{stroke:#1b1f1c;stroke-opacity:.7}
 #line .rail{fill:none;stroke:#2f241a;stroke-dasharray:1.6 3.4}
+#line .claim circle{fill:#d2452e;fill-opacity:.32;stroke:#b3321f}
+#line .claim .glow{fill:#e86a4f;fill-opacity:.18;stroke:none}
 #zoom{position:absolute;z-index:2;right:13px;bottom:13px;display:grid;border:1px solid var(--rule);background:var(--paper)}
 #zoom button{display:grid;place-items:center;width:var(--tap);height:var(--tap);border:0;background:var(--paper);color:var(--ink);padding:0}
 #zoom button+button{border-top:1px solid var(--hair)}

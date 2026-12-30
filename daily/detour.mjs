@@ -150,6 +150,12 @@ function paint(){
  let dots='',ring='',labels=[]
  // The railroad clue is about a line, so its reveal draws the line.
  if(reveal&&!route&&/narrow-gauge/.test(q.title))dots+='<polyline class="rail" points="'+railroad.map(p=>p.map(v=>v*1000).join(',')).join(' ')+'" stroke-width="'+11*u+'"/><polyline points="'+railroad.map(p=>p.map(v=>v*1000).join(',')).join(' ')+'" fill="none" stroke="#2f241a" stroke-width="'+3*u+'"/>'
+ // The answer area: every spot where a pin would have scored, shaded like a claim on the survey.
+ if(reveal&&!route){
+  const upm=1000/measure(0,.5,{lat:39.242,lon:-120.828},0).d,ids=mode==='practice'&&!peek?[nearMiss].filter(j=>j>=0):q.ids
+  const zones=ids.filter(j=>seen(centers[j])).map(j=>[centers[j],Math.max(reach(q,j)*upm,4*u)])
+  dots+='<g class="claim">'+zones.map(([[x,y],r])=>'<circle cx="'+x+'" cy="'+y+'" r="'+(r+5*u)+'" class="glow"/>').join('')+zones.map(([[x,y],r])=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke-width="'+2*u+'"/>').join('')+'</g>'
+ }
  if(reveal&&!route&&guess&&nearMiss>=0){const [a,b]=guess.map(v=>v*1000),[c,d]=centers[nearMiss];dots+='<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="#2f241a" stroke-width="'+2*u+'" stroke-dasharray="'+6*u+' '+4*u+'"/>'}
  if(reveal)centers.forEach((c,i)=>{
  if(!seen(c))return
