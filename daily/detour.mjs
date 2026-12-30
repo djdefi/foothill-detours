@@ -88,9 +88,16 @@ map.onpointerup=e=>{
 map.onwheel=e=>{if(!wide.matches&&z===1&&!e.ctrlKey)return;e.preventDefault();let r=map.getBoundingClientRect();zoom(z*(e.deltaY<0?1.2:.8),e.clientX-r.left,e.clientY-r.top)}
 if(window.ResizeObserver)new ResizeObserver(()=>transform()).observe(map);else addEventListener('resize',()=>transform())
 if(!window.PointerEvent)map.addEventListener('click',e=>{if(!rounds)return;const r=$('#world').getBoundingClientRect();pickAt((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)})
-// guess is the player's pin as map fractions. A pin scores only within HIT miles of a right answer.
+// guess is the player's pin as map fractions. A pin scores within reach(q,j) miles of answer j:
+// up to half a mile, but only 40% of the way to the next answer (at least 0.15 mi), so a blind tap
+// into a cluster of answers misses.
 const HIT=.5
-let centers=[],places=[],guess=null,missBy=0,nearMiss=-1,railroad=[]
+function reach(q,j){
+ q.reach=q.reach||{}
+ if(!(j in q.reach)){const [x,y]=xy(stop(j));q.reach[j]=Math.min(HIT,Math.max(.15,.4*Math.min(99,...q.ids.filter(k=>k!==j).map(k=>miles([x,y],k)))))}
+ return q.reach[j]
+}
+let centers=[],places=[],guess=null,missBy=0,hitBy=HIT,nearMiss=-1,railroad=[]
 function atlas(){
  centers=data.stops.map(p=>xy(p).map(v=>v*1000))
  places=data.stops.map((_,i)=>i).sort((a,b)=>name(a).localeCompare(name(b)))
@@ -197,7 +204,7 @@ function paint(){
  html('#line',dots+ring+journey+'<g class="names" stroke-width="'+3.5*u+'">'+labels.join('')+'</g>')
  root.innerHTML=''
  if(!guess||route)return
- const [x,y]=guess,p=reveal&&rounds[index].list[pins[index]],hit=p&&p.valid&&missBy<=HIT
+ const [x,y]=guess,p=reveal&&rounds[index].list[pins[index]],hit=p&&p.valid&&missBy<=hitBy
  let mark=document.createElement('div');mark.className='marker';mark.style.cssText='left:'+x*100+'%;top:'+y*100+'%;--paint:'+(!reveal?'#853622':hit?ink(p):'#8e301f')
  mark.innerHTML='<svg width="34" height="43" viewBox="0 0 34 43"><path d="M17 41Q2 24 2 17a15 15 0 1 1 30 0Q32 25 17 41" stroke="white" stroke-width="2" fill="var(--paint)"/><circle cx="17" cy="17" r="6" fill="white"/></svg>'
  if(reveal&&pins[index]!==undefined){const tag=document.createElement('span');tag.className='tag'+(ty+S()*z*y<65?' below':'');tag.style.setProperty('--ax',Math.max(0,Math.min(100,(tx+S()*z*x)/W()*100))+'%');tag.textContent='Your pin · '+mi(missBy)+(hit?'':' off');mark.appendChild(tag)}
@@ -299,9 +306,9 @@ function frame(a,b){
 }
 function commit(){
  if(reveal||!guess)return
- const q=rounds[index],near=q.ids.slice().sort((a,b)=>miles(guess,a)-miles(guess,b))[0]
- missBy=miles(guess,near)
- const hit=missBy<=HIT
+ const q=rounds[index],by=f=>q.ids.slice().sort((a,b)=>f(a)-f(b))[0],best=by(j=>miles(guess,j)-reach(q,j))
+ const hit=miles(guess,best)<=reach(q,best),near=hit?best:by(j=>miles(guess,j))
+ missBy=miles(guess,near);hitBy=reach(q,near)
  // Saves stay a list of place ids: a hit stores the answer, a miss the nearest place that is not one.
  const credit=hit?near:data.stops.map((_,j)=>j).filter(j=>!q.list[j].valid).sort((a,b)=>miles(guess,a)-miles(guess,b))[0]
  reveal=true;pins.push(credit);nearMiss=near;selected=near
@@ -311,7 +318,7 @@ function commit(){
  const source=sourceLink(s)+(atlasLinks[s.name]?' · <a href="../places/'+esc(atlasLinks[s.name])+'/">Atlas page</a>':'')+tellUs
  $('#title').style.setProperty('--result',hit?tone(p):'var(--miss)')
  txt('#title',hit?tiers[p.tier]+' +'+p.reward:'Missed by '+mi(missBy))
- html('#sub',(hit?'You found <b>'+esc(name(near))+'</b>, '+mi(missBy)+' from your pin. ':'Nearest answer: <b>'+esc(name(near))+'</b>. Pins score within '+HIT+' mi. ')+esc(fieldNote(s))+source)
+ html('#sub',(hit?'You found <b>'+esc(name(near))+'</b>, '+mi(missBy)+' from your pin. ':'Nearest answer: <b>'+esc(name(near))+'</b>. It counts within '+Math.round(hitBy*100)/100+' mi. ')+esc(fieldNote(s))+source)
  if(mode==='practice'&&!hit){
   html('#key','');$('#discovery').hidden=true
   detail(near);frame(guess,xy(s))
@@ -438,7 +445,7 @@ function passport(){
  modal('<small>Explorer passport</small><h2>'+alias()+'</h2><p class="hint">'+(local?'Your trail name and routes are saved in this browser on this device. Nothing is sent to a server.':'This browser is blocking storage. Your route is kept while this tab is open, but not after you leave. Open the game in Safari or Chrome to keep a streak.')+'</p><div class="stats"><div><b>'+s.rows.length+'</b>Routes</div><div><b>'+s.streak+'</b>Day streak</div><div><b>'+fmt(s.best)+'</b>Best</div></div><h3>Field stamps</h3>'+[[s.rows.length,'First detour','Finish a route'],[s.gold,'Off the map','Find a hidden gem'],[s.streak>=3,'Regular','Play three days in a row'],[s.best===500,'Trail master','Score 500']].map(([ok,label,goal])=>'<div class="stamp '+(ok?'earned':'')+'">'+'<svg class="i" aria-hidden="true"><use href="../assets/icons.svg#'+(ok?'check':'target')+'"/></svg><span><b>'+label+'</b> '+goal+'</span>'+'</div>').join('')+(s.rows.length?'<h3>Recent routes</h3>'+s.rows.slice(0,7).map(([d,n,g])=>'<div class="rank">'+date(d)+'<span>'+g+' hidden gems</span>'+fmt(n)+'</div>').join(''):''))
 }
 function toggleHard(){hard=!hard;save('detour.hard',hard?'1':'0');status();if(rounds&&!reveal&&!end){resetSearch();place(guess);goToHeading()}else if(rounds)paint()}
-$('#how').onclick=()=>modal('<h2>Find the overlooked answer</h2><p>Five clues, lots of right answers. Place dots stay hidden: drop a pin where you think one is. A pin within half a mile of a right answer scores, and the less obvious the answer, the more you earn. You can also search by name.</p>'+tiers.map((t,i)=>'<div class="rank"><b style="color:'+toneN(i)+'">'+t+'</b>+'+(i+1)*25+' pts</div>').join('')+'<p>Every answer advances your trail, even a miss. See how far off you were, read a sourced local fact, and find the other matches on the map.</p><p><b>Practice</b> gives you a clue with unlimited tries. <b>Past days</b> lets you replay the last 30 routes. Neither counts toward your scores. <b>Hard mode</b> also hides the town names and search.</p><p>Pinch or use the zoom buttons, drag to pan, or focus the map and move the pin with the arrow keys (Shift moves it further). Enter drops it. A new route opens at midnight Pacific. A route you started before midnight stays open until you finish it.</p>')
+$('#how').onclick=()=>modal('<h2>Find the overlooked answer</h2><p>Five clues, lots of right answers. Place dots stay hidden: drop a pin where you think one is. A pin scores when it lands close to a right answer: within half a mile, or closer where answers crowd together, and the less obvious the answer, the more you earn. You can also search by name.</p>'+tiers.map((t,i)=>'<div class="rank"><b style="color:'+toneN(i)+'">'+t+'</b>+'+(i+1)*25+' pts</div>').join('')+'<p>Every answer advances your trail, even a miss. See how far off you were, read a sourced local fact, and find the other matches on the map.</p><p><b>Practice</b> gives you a clue with unlimited tries. <b>Past days</b> lets you replay the last 30 routes. Neither counts toward your scores. <b>Hard mode</b> also hides the town names and search.</p><p>Pinch or use the zoom buttons, drag to pan, or focus the map and move the pin with the arrow keys (Shift moves it further). Enter drops it. A new route opens at midnight Pacific. A route you started before midnight stays open until you finish it.</p>')
 $('#about').onclick=()=>modal('<h2>Western Nevada County</h2><p>Each dot is an atlas place. Dots appear after you answer. The illustrated map includes nearby foothills. Old sites may be approximate or on private land.</p><p>Our atlas includes TopoQuest features. Source links appear after each pick. Rarity is an editorial estimate.</p>')
 $('#me').onclick=$('#sync').onclick=passport;$('#ranks').onclick=()=>board()
 $('#practice').onclick=()=>{if(data)practice()};$('#past').onclick=()=>{if(data)pastDays()};$('#hard').onclick=toggleHard

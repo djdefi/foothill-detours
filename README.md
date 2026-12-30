@@ -2,7 +2,7 @@
 
 Free browser games for [Foothill Detours](https://foothilldetours-shop.fourthwall.com/). Real places. Imaginary souvenirs.
 
-- **Daily Detour** (`/daily/`): five clues about western Nevada County. Place dots stay hidden: drop a pin where you think an answer is (or search by name). A pin within half a mile of a right answer scores, and rarer answers score more; every answer advances the trail. Hard mode also hides town names and search.
+- **Daily Detour** (`/daily/`): five clues about western Nevada County. Place dots stay hidden: drop a pin where you think an answer is (or search by name). A pin scores when it lands close to a right answer (within half a mile, or closer where answers crowd together), and rarer answers score more; every answer advances the trail. Hard mode also hides town names and search.
 - **Hidden in Plain Sight** (`/hidden/`): one real spot a day, now vs. then, with sourced facts and freely licensed historic images (credits on screen).
 - **Which Came First?** (`/timeline/`): six dated moments from local history a day, put them in order in three tries. Every card has a source; the deck is `timeline/events.js`.
 - **Lake Olympia Cannonball!** (`/cannonball/`): three dives, one bear, one big splash.
