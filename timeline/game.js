@@ -4,6 +4,7 @@ var E=window.TIMELINE_EVENTS||[];
 var LAUNCH=Date.UTC(2026,11,23)/864e5;
 var URL='https://foothill.lessq.ing/timeline/';
 var KEY='fd.timeline.v1';
+var BEST_KEY='fd.timeline.streak.best.v1';
 var DAY_MS=864e5,N=6,TRIES=3,GAP=4,RECENT=2;
 // Eras so every deal mixes the Gold Rush with later times; GAP keeps near-tie years out of one deal.
 var ERAS=[[0,1859],[1860,1899],[1900,1969],[1970,9999]];
@@ -277,17 +278,96 @@ function showPast(){
   for(var i=0;i<bs.length;i++)bs[i].onclick=function(){var d=+this.getAttribute('data-day');closeSheet();play(d,d!==today)};
 }
 function showHow(){
+  if(!$('free').hidden){
+    sheet('<h2 id="sheettitle">How to play Streak</h2><p>Pick a spot for each new card. The timeline grows after every guess, and played cards show their years.</p><p>Each correct guess adds to your streak. A miss resets it and costs a life. You start with three lives. Your best streak is separate from your daily record.</p>');
+    return;
+  }
   sheet('<h2 id="sheettitle">How to play</h2><p>Every day you get six real moments from western Nevada County history, from the Gold Rush to today. Put them in order, earliest at the top, then submit.</p><p>Drag a card by its grip, use the up and down arrows, or tap a card and then the row where it should go. Other cards slide to make room; locked cards stay put.</p><p>You get three tries. Cards in the right spot lock in and show their years. The rest show whether they go earlier or later.</p><p>When you finish, see the full timeline, a fact about each event and where it comes from. Everyone gets the same deal each day. A new one comes at midnight Pacific time.</p><p class="hint">'+(canSave?'Your streak is saved on this device.':'This browser is blocking storage, so your streak resets when you close the page.')+'</p>');
 }
 function showSources(){
   var h='<h2 id="sheettitle">Sources</h2><p class="hint">Every card has a real year and a source. Most come from the facts behind Daily Detour, Hidden in Plain Sight and the place atlas. Events whose year sources disagree on are left out.</p><ul class="credits">';
   var list=E.map(function(e){return e.id}).sort(function(a,b){return byId[a].y-byId[b].y});
-  if(!(rec&&rec.done))h+='<li>Today’s six cards stay hidden here until you finish. The rest of the '+E.length+'-card deck:</li>';
+  var free=!$('free').hidden;
+  if(free)h+='<li>Only cards you’ve played are shown during a Streak run.</li>';
+  else if(!(rec&&rec.done))h+='<li>Today’s six cards stay hidden here until you finish. The rest of the '+E.length+'-card deck:</li>';
   for(var i=0;i<list.length;i++){var e=byId[list[i]];
-    if(rec&&!rec.done&&deal.ids.indexOf(e.id)>=0)continue;
+    if(free?run.board.indexOf(e)<0:rec&&!rec.done&&deal.ids.indexOf(e.id)>=0)continue;
     h+='<li><b>'+e.y+'</b> '+esc(e.t)+'<br><a href="'+esc(e.s[1])+'" target="_blank" rel="noopener">'+esc(e.s[0])+'</a></li>'}
   h+='</ul>';
   sheet(h);
+}
+
+var run,best=Number(store.get(BEST_KEY))||0;
+function switchMode(free){
+  var changed=$('free').hidden===free;
+  $('daily').hidden=free;
+  $('free').hidden=!free;
+  $('past').hidden=free;
+  $('mode-daily').setAttribute('aria-pressed',String(!free));
+  $('mode-streak').setAttribute('aria-pressed',String(free));
+  if(free){
+    if(!run)newRun();
+    else{best=Math.max(best,Number(store.get(BEST_KEY))||0);showRun()}
+  }else if(pacificDay()!==today){
+    today=pacificDay();play(today,false);
+  }
+  if(changed)window.scrollTo(0,0);
+}
+function newRun(){
+  // Keep one event per year so every card has one correct spot.
+  var years=new Set(),deck=shuffle(E.slice(),Math.random).filter(function(e){
+    if(years.has(e.y))return false;
+    years.add(e.y);return true;
+  });
+  run={deck:deck,board:[deck.pop()],current:deck.pop(),lives:3,score:0,longest:0,last:null};
+  $('free-live').textContent='New run. Three lives.';
+  showRun();
+}
+function showRun(){
+  var last=run.last,done=!run.lives||!run.current,paused=last&&!last.hit&&!done;
+  $('free-lives').innerHTML='<b>'+run.lives+'</b> '+(run.lives===1?'life':'lives')+' left';
+  $('free-score').textContent=run.score;
+  $('free-best').textContent=best;
+  $('free-label').textContent=done?'Run finished':paused?'One life lost':'Place this card';
+  $('free-event').textContent=done?(run.lives?'Deck complete':'Out of lives'):paused?last.event.t:run.current.t;
+  $('free-note').textContent=done?
+    (last?last.event.t+' belongs in '+last.event.y+'. ':'')+'Longest streak this run: '+run.longest+'.':
+    paused?'It belongs in '+last.event.y+'. Your streak resets to 0.':
+    last?'Correct: '+last.event.y+'. Pick a spot for the next card.':'Pick where this event belongs.';
+  $('free-next').hidden=!done&&!paused;
+  $('free-next').textContent=done?'Play again':'Next card';
+  var html='',board=run.board;
+  for(var i=0;i<=board.length;i++){
+    if(!done&&!paused){
+      var label=i===0?'Before '+board[0].y:i===board.length?'After '+board[i-1].y:'Between '+board[i-1].y+' and '+board[i].y;
+      html+='<li class="free-gap"><button class="free-slot" type="button" data-spot="'+i+'">'+icon('plus')+label+'</button></li>';
+    }
+    if(i<board.length){
+      var e=board[i],state=last&&last.event===e?(last.hit?' fresh':' miss'):'';
+      html+='<li class="free-placed'+state+'"><span class="locked-year">'+e.y+'</span> '+esc(e.t)+'</li>';
+    }
+  }
+  $('free-board').innerHTML=html;
+}
+function placeFree(spot){
+  var e=run.current,board=run.board,i=0;
+  while(i<board.length&&board[i].y<e.y)i++;
+  var hit=spot===i;
+  board.splice(i,0,e);
+  run.last={event:e,hit:hit};
+  if(hit){
+    run.score++;
+    run.longest=Math.max(run.longest,run.score);
+    best=Math.max(best,Number(store.get(BEST_KEY))||0);
+    if(run.score>best){best=run.score;store.set(BEST_KEY,best)}
+  }else{run.score=0;run.lives--}
+  run.current=run.deck.pop();
+  showRun();
+  $('free-live').textContent=(hit?'Correct. '+e.y+'. Streak '+run.score: 'Miss. '+e.y+'. Lives left: '+run.lives)+'.';
+  focusFreeTurn();
+}
+function focusFreeTurn(){
+  ($('free-next').hidden?$('free-event'):$('free-next')).focus();
 }
 
 $('submit').onclick=submit;
@@ -297,5 +377,16 @@ document.addEventListener('keydown',function(e){if((e.key==='Escape'||e.keyCode=
 if(!canSave)$('saved').textContent='Storage blocked: progress lasts until you close this page';
 if(E.length<N){$('q').textContent='Today’s cards didn’t load. Please refresh.';return}
 play(today,false);
+$('mode-daily').onclick=function(){switchMode(false)};
+$('mode-streak').onclick=function(){switchMode(true)};
+$('free-board').onclick=function(e){
+  var slot=e.target.closest('[data-spot]');
+  if(slot)placeFree(+slot.dataset.spot);
+};
+$('free-next').onclick=function(){
+  if(!run.lives||!run.current)newRun();
+  else{run.last=null;showRun()}
+  focusFreeTurn();
+};
 window.__timeline={dealFor:dealFor,events:E,launch:LAUNCH,n:N,gap:GAP,eras:ERAS,today:function(){return today}};
 })();

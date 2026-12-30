@@ -27,7 +27,7 @@
 <link rel="preload" href="../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/modern-normalize.css">
 <link rel="stylesheet" href="../assets/theme.css">
-<link rel="stylesheet" href="game.css">
+<link rel="stylesheet" href="game.css?v=streak">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"@id":"https://foothill.lessq.ing/timeline/#game","name":"Which Came First?","url":"https://foothill.lessq.ing/timeline/","description":"A daily timeline game about western Nevada County, California. Put six real, sourced moments from the Gold Rush to today in order. Three tries.","image":"https://foothill.lessq.ing/timeline/share.png","genre":["Trivia","Puzzle","History"],"gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Any","inLanguage":"en-US","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://foothill.lessq.ing/#org","name":"Foothill Detours","url":"https://foothill.lessq.ing/"},"isPartOf":{"@type":"WebSite","@id":"https://foothill.lessq.ing/#website","url":"https://foothill.lessq.ing/"}}</script>
 <!-- GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDE1TRLTH0"></script>
@@ -40,6 +40,11 @@
   <nav class="end" aria-label="Game menu"><button class="btn quiet tool" id="how" type="button" aria-label="How to play"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#circle-help"/></svg><span>How</span></button><button class="btn quiet tool" id="past" type="button" aria-label="Past days"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#calendar"/></svg><span>Past days</span></button></nav>
 </header>
 <main id="game">
+<nav class="modes" aria-label="Game mode">
+  <button type="button" id="mode-daily" aria-pressed="true">Daily</button>
+  <button type="button" id="mode-streak" aria-pressed="false">Streak</button>
+</nav>
+<div id="daily">
 <div id="hud"><span id="date" class="cap">Nevada County</span><span id="streak" class="cap"></span></div>
 <section id="play">
   <h1 id="q">Which came first?</h1>
@@ -52,10 +57,31 @@
   <p id="live" class="sr" aria-live="polite"></p>
 </section>
 <section id="reveal" hidden aria-live="polite"></section>
+</div>
+<section id="free" hidden aria-labelledby="free-title">
+  <h1 id="free-title">Streak</h1>
+  <div class="free-hud">
+    <span id="free-lives"></span>
+    <span>Streak <b id="free-score">0</b></span>
+    <span>Best <b id="free-best">0</b></span>
+  </div>
+  <div class="free-turn">
+    <div class="free-prompt">
+      <p class="cap" id="free-label"></p>
+      <h2 id="free-event" tabindex="-1"></h2>
+      <p id="free-note"></p>
+      <button type="button" class="cta" id="free-next" hidden></button>
+    </div>
+  </div>
+  <p class="sr" id="free-live" aria-live="polite"></p>
+  <p class="end cap" aria-hidden="true">Earliest</p>
+  <ol id="free-board" aria-label="Streak timeline, earliest first"></ol>
+  <p class="end cap" aria-hidden="true">Latest</p>
+</section>
 </main>
 <footer class="colophon"><button id="sources" type="button">Sources</button><a href="../places/">Place atlas</a><a href="https://foothilldetours-shop.fourthwall.com/?utm_source=which_came_first&amp;utm_medium=game&amp;utm_campaign=games" target="_blank" rel="noopener">Foothill Detours shop</a><span id="saved">Saved on this device</span></footer>
 <div id="sheet" hidden><div id="sheetbox" role="dialog" aria-modal="true" aria-labelledby="sheettitle"><button id="close" type="button" aria-label="Close"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#x"/></svg></button><div id="info"></div></div></div>
 <script src="events.js"></script>
-<script src="game.js"></script>
+<script src="game.js?v=streak"></script>
 </body>
 </html>
