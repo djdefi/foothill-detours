@@ -90,7 +90,7 @@ function status(){
   var left=TRIES-rec.tries.length,h=$('hint'),last=rec.tries[rec.tries.length-1];
   if(!rec.tries.length){h.className='';h.textContent='Put them in order, earliest at the top.'}
   else{var ok=0;for(var i=0;i<N;i++)if(last[i]===deal.answer[i])ok++;
-    h.className='miss';h.textContent=ok+' of '+N+' in the right spot. The arrows show which way the others go.'}
+    h.className='miss';h.textContent=ok+' of '+N+' in the right spot. '+(ok?'Use their years and the arrows to place the rest.':'The arrows show which way each card goes.')}
   var segs=$('tries').getElementsByTagName('i');
   for(var j=0;j<segs.length;j++){var t=rec.tries[j];segs[j].className=t?(t.join()===deal.answer.join()?'hit':'miss'):''}
   $('trytext').textContent=left===1?'Last try':left+' tries left';
@@ -105,7 +105,7 @@ function cardEl(id,i){
   li.className='ev'+(lk?' ok':'')+(hint?' '+hint:'')+(sel===i?' sel':'');li.setAttribute('data-id',id);
   var h=lk?'<span class="grip" aria-hidden="true">'+icon('check')+'</span>':'<span class="grip" aria-hidden="true" title="Drag">'+icon('grip-vertical')+'</span>';
   h+='<button type="button" class="body"'+(lk?' disabled':' aria-pressed="'+(sel===i)+'"')+'><span class="t">'+esc(e.t)+'</span>';
-  if(lk)h+='<span class="fb">'+icon('check')+'In the right spot</span>';
+  if(lk)h+='<span class="fb"><span class="locked-year">'+e.y+'</span> In the right spot</span>';
   else if(hint)h+='<span class="fb">'+icon(hint==='early'?'arrow-up':'arrow-down')+(hint==='early'?'Goes earlier':'Goes later')+'</span>';
   h+='</button>';
   if(!lk){var up=step(i,-1),dn=step(i,1);
@@ -218,10 +218,9 @@ function reveal(fresh){
   h+='<div class="row"><button type="button" class="cta" id="share">Share result</button>'+(practice?'<button type="button" class="link" id="back">Back to today</button>':'<span class="hint" id="next"></span>')+'</div>';
   h+='<textarea class="copybox" id="copybox" rows="6" readonly hidden aria-label="Result to copy"></textarea><p class="hint" id="copied" aria-live="polite"></p>';
   if(!practice){var p=stats();h+='<div class="stats"><div><b>'+p.played+'</b>Played</div><div><b>'+p.won+'</b>Solved</div><div><b>'+streak(today)+'</b>Streak</div></div>'}
-  h+='<a class="offer" href="https://foothilldetours-shop.fourthwall.com/products/lake-olympia-high-dive-team-dark-cotton-tee?utm_source=which_came_first&utm_medium=game&utm_campaign=games&utm_content=finish" target="_blank" rel="noopener" id="finishdeal"><img src="../assets/tees/Olympia.jpg" alt="Lake Olympia High Dive Team tee" width="96" height="128"><span class="what"><b>Wear a piece of it: Lake Olympia High Dive Team tee</b><span class="btn">Get 20% off with FIRST20</span></span></a>';
   h+='<p class="row" style="margin:12px 0 0"><button type="button" class="link" id="more">Play past days</button><a class="link" href="../">More games</a></p></div>';
   var box=$('reveal');box.innerHTML=h;box.hidden=false;
-  $('share').onclick=share;$('more').onclick=showPast;$('finishdeal').onclick=function(){track('timeline_shop_click',{day:num(day)})};
+  $('share').onclick=share;$('more').onclick=showPast;
   if($('back'))$('back').onclick=function(){play(today,false)};
   var st=streak(today);$('streak').innerHTML=st?icon('flame')+st+'-day streak':'';
   tick();
@@ -270,7 +269,7 @@ function showPast(){
   for(var i=0;i<bs.length;i++)bs[i].onclick=function(){var d=+this.getAttribute('data-day');closeSheet();play(d,d!==today)};
 }
 function showHow(){
-  sheet('<h2 id="sheettitle">How to play</h2><p>Every day you get six real moments from western Nevada County history, from the Gold Rush to today. Put them in order, earliest at the top, then submit.</p><p>Drag a card by its grip, use the up and down arrows, or tap two cards to swap them.</p><p>You get three tries. After each one, cards in the right spot lock in, and the rest show whether they go earlier or later.</p><p>Then see the real years, a fact about each and where it comes from. Everyone gets the same deal each day. A new one comes at midnight Pacific time.</p><p class="hint">'+(canSave?'Your streak is saved on this device.':'This browser is blocking storage, so your streak resets when you close the page.')+'</p>');
+  sheet('<h2 id="sheettitle">How to play</h2><p>Every day you get six real moments from western Nevada County history, from the Gold Rush to today. Put them in order, earliest at the top, then submit.</p><p>Drag a card by its grip, use the up and down arrows, or tap two cards to swap them.</p><p>You get three tries. Cards in the right spot lock in and show their years. The rest show whether they go earlier or later.</p><p>When you finish, see the full timeline, a fact about each event and where it comes from. Everyone gets the same deal each day. A new one comes at midnight Pacific time.</p><p class="hint">'+(canSave?'Your streak is saved on this device.':'This browser is blocking storage, so your streak resets when you close the page.')+'</p>');
 }
 function showSources(){
   var h='<h2 id="sheettitle">Sources</h2><p class="hint">Every card has a real year and a source. Most come from the facts behind Daily Detour, Hidden in Plain Sight and the place atlas. Events whose year sources disagree on are left out.</p><ul class="credits">';

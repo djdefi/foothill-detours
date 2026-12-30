@@ -7,8 +7,6 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .collar .tool{min-width:var(--tap);padding:0 10px;gap:6px}
 .collar .tool span{display:none}
 @media (min-width:560px){.collar .tool span{display:inline}.collar .mark .long{display:inline}.collar .sheet{color:var(--ink-2)}.collar .sheet::before{content:"/";margin-right:var(--s3);color:var(--hair)}}
-.dealrow{display:flex;justify-content:center;padding:var(--s2) var(--s4) 0}
-.dealrow .deal{width:min(100%,520px)}
 
 main{flex:1;width:min(100% - 2*var(--s4),720px);margin:0 auto;padding:var(--s3) 0 var(--s5)}
 #hud{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);margin:0 0 var(--s3)}
@@ -45,6 +43,7 @@ main{flex:1;width:min(100% - 2*var(--s4),720px);margin:0 auto;padding:var(--s3) 
 .ev.ok{border-color:var(--wood);background:var(--wood-tint)}
 .ev.ok .grip{background:var(--wood);color:var(--paper);cursor:default;border-right-color:var(--wood)}
 .ev.ok .fb{color:var(--wood)}
+.locked-year{padding:2px 6px;border:1px solid currentColor;border-radius:var(--r2);font:700 .9375rem/1.2 var(--ui);letter-spacing:0;font-variant-numeric:tabular-nums}
 .ev.early,.ev.late{border-color:var(--road)}
 .ev.early .fb,.ev.late .fb{color:var(--road)}
 .ev.drag{z-index:5;box-shadow:0 10px 24px rgb(0 0 0 / .22);background:var(--paper-2)}
@@ -113,7 +112,7 @@ main{flex:1;width:min(100% - 2*var(--s4),720px);margin:0 auto;padding:var(--s3) 
 .credits{padding-left:1.1em;overflow-wrap:anywhere}.credits li{margin:0 0 var(--s3);font-size:var(--t-sm)}
 
 /* Short phones: tighter cards so the submit button stays close. */
-@media (max-height:640px) and (max-width:600px){.dealrow{display:none}#help{display:none}.submitrow .cta{min-height:46px;flex:1}#q{font-size:1.4rem}.ev{min-height:48px}.ev .body{padding:5px 8px;font-size:.9375rem}#hint{font-size:.9375rem}}
+@media (max-height:640px) and (max-width:600px){#help{display:none}.submitrow .cta{min-height:46px;flex:1}#q{font-size:1.4rem}.ev{min-height:48px}.ev .body{padding:5px 8px;font-size:.9375rem}#hint{font-size:.9375rem}}
 @media (max-width:380px){.mv button{width:38px}.ev .body{font-size:.9375rem}}
 /* Slide only, never fade, so contrast is full from the first frame. */
 @media (prefers-reduced-motion:no-preference){#reveal,#play{animation:arrive 160ms var(--ease)}@keyframes arrive{from{transform:translateY(4px)}}}
