@@ -116,7 +116,9 @@
       <g stroke="#e6c08c" stroke-width="3" stroke-linecap="round"><path d="M110,205 H126 M110,225 H126 M110,245 H126 M110,265 H126 M110,285 H126"/></g>
       <path d="M38,160 V176 M112,160 V176 M38,162 H112" stroke="#7a4825" stroke-width="4" stroke-linecap="round" fill="none"/>
       <rect x="34" y="174" width="84" height="10" rx="2" fill="url(#wood)" stroke="#2a170c" stroke-width="2.4"/>
-      <rect x="104" y="171" width="92" height="7" rx="3" fill="#e7c089" stroke="#2a170c" stroke-width="2.4"/>
+      <defs><path id="springboard" d="M107.5,174.5 Q150,174.5 192.5,174.5" fill="none" stroke-linecap="round"/></defs>
+      <use href="#springboard" stroke="#2a170c" stroke-width="9.4"/>
+      <use href="#springboard" stroke="#e7c089" stroke-width="5"/>
       <ellipse cx="75" cy="338" rx="44" ry="6" fill="#bff0e6" opacity=".35"/>
       <g transform="translate(38,162)"><path d="M0,0 V-30" stroke="#2a170c" stroke-width="2.6" stroke-linecap="round"/><path id="flag" d="M0,-30 L24,-24 L0,-18Z" fill="#d9372c" stroke="#2a170c" stroke-width="1.6" stroke-linejoin="round"/></g>
     </g>
@@ -203,6 +205,6 @@
 </section>
 </main>
 <footer class="colophon"><a href="../">More Foothill Detours games</a></footer>
-<script src="game.js?v=quick-turn"></script>
+<script src="game.js?v=springboard"></script>
 </body>
 </html>

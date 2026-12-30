@@ -2,7 +2,7 @@
 'use strict'
 const $=s=>document.querySelector(s)
 const NS='http://www.w3.org/2000/svg'
-const scene=$('#scene'),card=$('#card'),bear=$('#bear'),stand=$('#stand'),ball=$('#ball'),splashG=$('#splash')
+const scene=$('#scene'),card=$('#card'),bear=$('#bear'),stand=$('#stand'),ball=$('#ball'),board=$('#springboard'),splashG=$('#splash')
 const marker=$('#marker'),meter=$('#meter'),hint=$('#hint'),diveBtn=$('#dive'),title=$('#title'),hud=$('#hud'),callout=$('#callout'),controls=$('#controls'),result=$('#result')
 const BEST='fd.cannonball.best',SOUND='fd.cannonball.sound',DAILY='fd.cannonball.daily',STYLES_KEY='fd.cannonball.styles',STYLE_KEY='fd.cannonball.style',FACT_KEY='fd.cannonball.fact'
 const BOARD={x:178,y:171},RING={x:400,y:380}
@@ -90,6 +90,7 @@ const feet=p=>Math.round(3+p*.27)
 const timing={perfect:'Right on target',great:'Just off target',good:'Outside the green',flop:'Missed the target'}
 
 function setBear(x,y,rot=0,sx=1,sy=1){bear.setAttribute('transform',`translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${sx},${sy})`)}
+function flexBoard(bend){board.setAttribute('d',`M107.5,174.5 Q150,174.5 192.5,${(174.5+bend).toFixed(1)}`)}
 function pose(which,leg){stand.style.display=which==='stand'?'':'none';ball.style.display=which==='ball'?'':'none';$('#leg').style.display=leg?'':'none'}
 function anim(ms,step){return new Promise(res=>{const s=performance.now();const f=now=>{const u=Math.min(1,(now-s)/ms);step(u);u<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)})}
 const wait=ms=>new Promise(r=>setTimeout(r,ms))
@@ -107,12 +108,24 @@ async function go(){
   diveBtn.textContent='In the air'
   title.classList.add('gone');hud.hidden=false
   if(soundOn)boing()
-  await anim(160,u=>setBear(BOARD.x,BOARD.y,0,1,1-.12*Math.sin(u*Math.PI)))
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+  const bend=reduce?0:12/cur().k
+  await anim(160,u=>{
+    const load=Math.sin(u*Math.PI)
+    if(bend)flexBoard(bend*load)
+    setBear(BOARD.x,BOARD.y+bend*load*.69,0,1,1-.12*load)
+  })
   const flop=g.kind==='flop',swan=style==='swan'&&!flop,can=style==='canopener'&&!flop
   const sx=BOARD.x,sy=flop||swan?BOARD.y:BOARD.y-40,ex=RING.x,ey=flop?RING.y+8:RING.y,h=flop?110:swan?190:150
   if(can)pose('ball',true);else if(!flop&&!swan)pose('ball')
   if(soundOn&&!flop)setTimeout(whoosh,300)
+  let rebounding=Boolean(bend)
   await anim(swan?1050:900,u=>{
+    if(rebounding){
+      const t=Math.min(1,u/.38)
+      flexBoard(-bend*.6*(1-t)*Math.sin(t*Math.PI*3))
+      rebounding=t<1
+    }
     const x=sx+(ex-sx)*u,y=sy+(ey-sy)*u-4*h*u*(1-u)
     if(flop)setBear(x,y,-90*ease(u))
     else if(swan)setBear(x,y,170*u*u)
