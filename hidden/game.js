@@ -61,19 +61,20 @@ var data=load(),today=pacificDay(),day=today,practice=false,r,choices,rec,starte
 
 function play(d,isPractice){
   day=d;practice=!!isPractice;r=roundFor(day);choices=choicesFor(day,r);
-  if(practice){rec={picks:[],done:false,won:false,answer:r.a}}
-  else{rec=data.days[day];if(!rec||rec.id!==r.id){rec={id:r.id,picks:[],done:false,won:false,answer:r.a}}}
+  if(practice){rec={picks:[],done:false,won:false,answer:r.a,v:2}}
+  else{rec=data.days[day];if(!rec||rec.id!==r.id){rec={id:r.id,picks:[],done:false,won:false,answer:r.a,v:2}}}
   $('date').textContent=(practice?'Past day · ':'')+fmtDate(day)+' · #'+num(day);
   var st=streak(today);$('streak').innerHTML=st?icon('flame')+st+'-day streak':'';
   var now=$('now');now.src='img/'+r.id+'-now.jpg';now.alt=r.now;
   var then=$('then');then.alt='Historic view: '+r.then;then.removeAttribute('src');
   $('place').textContent=r.place;$('q').textContent=r.q;
   $('cap').innerHTML='<b>Now:</b> '+esc(r.now)+'. '+credit(r.nc,'Photo');
-  setSlider(false);$('reveal').hidden=true;$('ask').hidden=false;
+  setSlider(false);$('reveal').hidden=true;$('ask').hidden=false;$('choices').hidden=false;$('yearbox').hidden=true;
   drawChoices();
-  if(rec.done)reveal(false);
+  if(rec.done&&needsYear())yearStep(false);
+  else if(rec.done)reveal(false);
   else{
-    $('hint').className='';$('hint').textContent=rec.picks.length?'Not quite. One more try.':'Pick one. You get two tries.';
+    $('hint').className='';$('hint').textContent=rec.picks.length?'Not quite. One more try.':'Pick one. You get two tries'+(r.y?', then guess the year of the old view.':'.');
     if(rec.picks.length)$('hint').className='miss';
     if(!practice&&!started[day]){started[day]=1;track('hidden_start',{round:r.id,day:num(day)})}
     var pre=new Image();pre.src='img/'+r.id+'-then.jpg';
@@ -96,8 +97,35 @@ function pick(txt){
   if(!practice){data.days[day]=rec;save()}
   if(rec.done){
     if(!practice)track('hidden_finish',{round:r.id,day:num(day),won:rec.won?1:0,tries:rec.picks.length});
-    drawChoices();reveal(true);
+    drawChoices();if(needsYear())yearStep(true);else reveal(true);
   }else{drawChoices();$('hint').className='miss';$('hint').textContent='Not quite. One more try.'}
+}
+
+// Scoring, TimeGuessr style: up to 5,000 for the pick and 5,000 for the year. Records saved before scoring (no v) show the old tally.
+function fmtN(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function needsYear(){return rec.v===2&&r.y&&rec.yg==null}
+function whatPts(){return rec.won?(rec.picks.length===1?5000:2500):0}
+function yearOff(){var g=rec.yg;return g<r.y[0]?r.y[0]-g:g>r.y[1]?g-r.y[1]:0}
+function yearPts(){return Math.round(5000*Math.exp(-yearOff()/15))}
+function totalPts(){return r.y?whatPts()+yearPts():whatPts()*2}
+function yearLabel(){return r.y[0]===r.y[1]?String(r.y[0]):r.y[0]+'–'+r.y[1]}
+function setYear(v){v=Math.max(1840,Math.min(2000,Math.round(v)));$('year').value=v;$('yval').textContent=v}
+function yearStep(fresh){
+  var then=$('then');then.src='img/'+r.id+'-then.jpg';then.alt='Historic view of this spot';
+  then.classList.toggle('topo',/topographic map/i.test(r.tc&&r.tc[0]||''));
+  setSlider(true);
+  $('cap').innerHTML='<b>Then:</b> date and credit shown after you guess.<br><b>Now:</b> '+esc(r.now)+'. '+credit(r.nc,'Photo');
+  $('q').textContent='When is the old view from?';
+  $('hint').className=rec.won?'got':'miss';
+  $('hint').innerHTML=(rec.won?'Right: '+esc(r.a)+' <b>+'+fmtN(whatPts())+'</b>':'It was: '+esc(r.a)+'.')+'<br>Slide the photo to compare, then pick a year.';
+  $('choices').hidden=true;$('yearbox').hidden=false;setYear(1920);
+  if(fresh){try{$('photo').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
+}
+function lockYear(){
+  if(!needsYear())return;
+  rec.yg=+$('year').value;
+  if(!practice){data.days[day]=rec;save();track('hidden_year',{round:r.id,day:num(day),off:yearOff()})}
+  reveal(true);
 }
 
 function setSlider(on){
@@ -121,17 +149,24 @@ function reveal(fresh){
   $('labthen').textContent='Then';
   $('cap').innerHTML='<b>Then:</b> '+esc(r.then)+'. '+credit(r.tc,'Image')+'<br><b>Now:</b> '+esc(r.now)+'. '+credit(r.nc,'Photo');
   $('ask').hidden=true;
-  var tries=rec.picks.length,won=rec.won;
+  var tries=rec.picks.length,won=rec.won,scored=rec.v===2;
   var h='<span class="verdict'+(won?'':' miss')+'">'+(won?(tries===1?'Got it first try':'Got it on try 2'):'Missed it')+'</span>'+
-    '<h2>'+esc(r.title)+'</h2><p class="hint"><b>Answer:</b> '+esc(r.a)+'</p><ul class="facts">';
+    '<h2>'+esc(r.title)+'</h2><p class="hint"><b>Answer:</b> '+esc(r.a)+'</p>';
+  if(scored){
+    if(r.y){var off=yearOff();h+='<p class="yline"><span class="ybadge">'+yearLabel()+'</span>'+(off===0?'You got it spot on!':'You said '+rec.yg+': off by '+off+(off===1?' year':' years'))+'</p>'}
+    h+='<div class="score">'+(r.y?'<div><span>What</span><b>'+fmtN(whatPts())+'</b><small>/5,000</small></div><div><span>Year</span><b>'+fmtN(yearPts())+'</b><small>/5,000</small></div>':'')+
+      '<div class="total"><span>Total</span><b>'+fmtN(totalPts())+'</b><small>/10,000</small></div></div>';
+    if(!r.y)h+='<p class="hint">This old photo isn’t dated, so the pick counts double.</p>';
+  }
+  h+='<ul class="facts">';
   for(var i=0;i<r.facts.length;i++)h+='<li>'+esc(r.facts[i])+'</li>';
   h+='</ul><p class="src">Source'+(r.src.length>1?'s':'')+': ';
   for(i=0;i<r.src.length;i++)h+=(i?' · ':'')+'<a href="'+esc(r.src[i][1])+'" target="_blank" rel="noopener">'+esc(r.src[i][0])+icon('arrow-up-right')+'</a>';
   h+='</p><p class="src" id="atlas">'+placeLink(r)+'</p><p class="hint">Drag the slider on the photo to compare then and now.</p>';
   h+='<div class="card">';
   if(practice)h+='<p class="practice">Past day: just for fun, not scored.</p>';
-  h+='<div class="tally"><span class="scale" aria-hidden="true">';for(i=0;i<2;i++){var pk=rec.picks[i];h+='<i class="'+(pk==null?'':pk===r.a?'hit':'miss')+'"></i>'}
-  h+='</span><span class="cap">'+(won?'Solved in '+tries+(tries===1?' try':' tries'):'Not solved')+'</span></div>';
+  if(!scored){h+='<div class="tally"><span class="scale" aria-hidden="true">';for(i=0;i<2;i++){var pk=rec.picks[i];h+='<i class="'+(pk==null?'':pk===r.a?'hit':'miss')+'"></i>'}
+  h+='</span><span class="cap">'+(won?'Solved in '+tries+(tries===1?' try':' tries'):'Not solved')+'</span></div>'}
   h+='<div class="row"><button type="button" class="cta" id="share">Share result</button>'+(practice?'<button type="button" class="link" id="back">Back to today</button>':'<span class="hint" id="next"></span>')+'</div>';
   h+='<textarea class="copybox" id="copybox" rows="5" readonly hidden></textarea><p class="hint" id="copied" aria-live="polite"></p>';
   if(!practice){var p=stats();h+='<div class="stats"><div><b>'+p.played+'</b>Played</div><div><b>'+p.won+'</b>Solved</div><div><b>'+streak(today)+'</b>Streak</div></div>'}
@@ -158,7 +193,9 @@ function tick(){
   timer=setTimeout(tick,30000);
 }
 function shareText(){
-  return 'Hidden in Plain Sight #'+num(day)+(practice?' (past day)':'')+'\n'+grid(rec)+(rec.won?'':'⬜')+' '+(rec.won?'solved in '+rec.picks.length+(rec.picks.length===1?' try':' tries'):'missed it')+
+  var sc='';
+  if(rec.v===2)sc=(r.y?'\n📅 '+(yearOff()===0?'year spot on':'year off by '+yearOff()):'')+'\n'+fmtN(totalPts())+'/10,000';
+  return 'Hidden in Plain Sight #'+num(day)+(practice?' (past day)':'')+'\n'+grid(rec)+(rec.won?'':'⬜')+' '+(rec.won?'solved in '+rec.picks.length+(rec.picks.length===1?' try':' tries'):'missed it')+sc+
     (practice?'':'\n'+streak(today)+'-day streak')+'\n'+URL;
 }
 function share(){
@@ -185,16 +222,19 @@ function showPast(){
   for(var i=0;i<bs.length;i++)bs[i].onclick=function(){var d=+this.getAttribute('data-day');closeSheet();play(d,d!==today)};
 }
 function showHow(){
-  sheet('<h2 id="sheettitle">How to play</h2><p>Every day there’s one real spot in or near Nevada County, shown as it looks today. Most people drive past without a second look.</p><p>Pick what used to be there, or what the place is hiding. You get two tries.</p><p>Then slide between the old photo or map and today’s view, read what happened there, and follow the source to learn more.</p><p>Everyone gets the same spot each day. A new one comes at midnight Pacific time.</p><p class="hint">'+(canSave?'Your streak is saved on this device.':'This browser is blocking storage, so your streak resets when you close the page.')+'</p>');
+  sheet('<h2 id="sheettitle">How to play</h2><p>Every day there’s one real spot in or near Nevada County, shown as it looks today. Most people drive past without a second look.</p><p>Pick what used to be there, or what the place is hiding. You get two tries: 5,000 points first try, 2,500 on the second.</p><p>Then the old photo or map appears. Guess its year for up to 5,000 more. The closer you get, the more you score.</p><p>Slide between then and today, read what happened there, and follow the source to learn more.</p><p>Everyone gets the same spot each day. A new one comes at midnight Pacific time.</p><p class="hint">'+(canSave?'Your streak is saved on this device.':'This browser is blocking storage, so your streak resets when you close the page.')+'</p>');
 }
 function showCredits(){
   var h='<h2 id="sheettitle">Photo credits and sources</h2><p class="hint">We only use public-domain or freely licensed images. Photos marked CC are cropped and resized. Facts come from the sources linked with each spot.</p><ul class="credits">';
-  h+='<li><b>Today</b>: '+esc(r.title)+'<br>'+credit(r.nc,'Now')+'<br>'+(rec.done?credit(r.tc,'Then'):'Then: shown after you answer')+'</li>';
+  h+='<li><b>Today</b>: '+esc(r.title)+'<br>'+credit(r.nc,'Now')+'<br>'+(rec.done&&!needsYear()?credit(r.tc,'Then'):'Then: shown after you answer')+'</li>';
   h+='</ul><p class="hint">Credits for every spot are shown on screen with its photos.</p>';
   sheet(h);
 }
 
 $('slide').oninput=function(){clip(+this.value)};$('slide').onchange=$('slide').oninput;
+$('year').oninput=function(){setYear(+this.value)};
+$('ydown').onclick=function(){setYear(+$('year').value-1)};$('yup').onclick=function(){setYear(+$('year').value+1)};
+$('lock').onclick=lockYear;
 var drag=false,fr=$('frame');
 fr.onmousedown=function(e){if($('slide').hidden)return;drag=true;dragFrom(e);e.preventDefault()};
 document.onmousemove=function(e){if(drag)dragFrom(e)};document.onmouseup=function(){drag=false};

@@ -100,3 +100,22 @@ figcaption{font-size:var(--t-xs);line-height:1.45;color:var(--ink-2);margin:var(
 @media (max-height:640px) and (max-width:600px){#frame{aspect-ratio:16/9}.choice{min-height:46px;padding:6px var(--s3)}#q{font-size:1.4rem}.dealrow{display:none}}
 @media (prefers-reduced-motion:no-preference){#reveal,#ask{animation:arrive var(--med) var(--ease)}@keyframes arrive{from{opacity:.4;transform:translateY(4px)}}}
 #atlas:empty{display:none}
+
+/* Year guess and score, after TimeGuessr. */
+#hint.got{color:var(--wood);font:700 1rem/1.4 var(--ui)}
+#hint b{font-family:var(--display);font-size:1.15em}
+#yearbox{display:grid;gap:var(--s2)}
+.yr{display:flex;align-items:center;justify-content:center;gap:var(--s3);padding:var(--s2);background:var(--road);color:var(--on-road)}
+#yval{min-width:4ch;text-align:center;font:800 clamp(2.4rem,1.8rem + 2vw,3.2rem)/1 var(--display);font-variant-numeric:tabular-nums}
+.step{display:grid;place-items:center;width:var(--tap);height:var(--tap);border:2px solid currentColor;border-radius:var(--r2);background:none;color:inherit}
+#year{width:100%;height:36px;accent-color:var(--road)}
+.ends{display:flex;justify-content:space-between;margin-top:-6px;font:700 var(--t-xs)/1 var(--display);letter-spacing:.08em;color:var(--ink-2)}
+#lock{width:100%;margin-top:var(--s2)}
+.yline{display:flex;align-items:center;gap:var(--s3);margin:0 0 var(--s3);font:600 1.0625rem/1.3 var(--ui)}
+.ybadge{padding:4px 10px;background:var(--road);color:var(--on-road);font:800 1.6rem/1 var(--display)}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:var(--s2);margin:0 0 var(--s4)}
+.score div{display:grid;grid-template-columns:auto auto;align-items:end;justify-content:start;column-gap:4px}
+.score span{grid-column:1/-1;font:700 var(--t-xs)/1.4 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.score b{padding:6px 10px;background:var(--road);color:var(--on-road);font:800 1.6rem/1 var(--display);font-variant-numeric:tabular-nums}
+.score .total b{background:var(--ink);color:var(--paper)}
+.score small{font:600 var(--t-xs)/1 var(--ui);color:var(--ink-2)}
