@@ -119,3 +119,24 @@ figcaption{font-size:var(--t-xs);line-height:1.45;color:var(--ink-2);margin:var(
 .score b{padding:6px 10px;background:var(--road);color:var(--on-road);font:800 1.6rem/1 var(--display);font-variant-numeric:tabular-nums}
 .score .total b{background:var(--ink);color:var(--paper)}
 .score small{font:600 var(--t-xs)/1 var(--ui);color:var(--ink-2)}
+#result{margin:0 0 var(--s3)}
+#result .verdict{margin:0 0 var(--s3)}
+#result>:last-child{margin-bottom:0}
+.ylab{display:none;margin:0;font:700 var(--t-sm)/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+/* Phones: keep the year bar on screen while you study the photo, like TimeGuessr. */
+@media (max-width:899px){
+  .yearing #yearbox{position:fixed;left:0;right:0;bottom:0;z-index:10;gap:6px;padding:8px var(--s4) calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1.5px solid var(--rule);box-shadow:0 -8px 24px rgb(0 0 0 / .12)}
+  .yearing main{padding-bottom:190px}
+  .yearing .ylab{display:block}
+  .yearing .yr{padding:4px}
+  .yearing #yval{font-size:2.2rem}
+  .yearing .ends{display:none}
+  .yearing #lock{margin-top:0;min-height:46px}
+}
+@media (min-width:900px){
+  #game{grid-template-rows:auto auto auto 1fr}
+  #photo{grid-row:2/5}
+  #result{grid-column:2;grid-row:2}
+  #reveal{grid-row:3}
+}
+@media (max-width:420px){.score b{font-size:1.3rem;padding:5px 7px}}

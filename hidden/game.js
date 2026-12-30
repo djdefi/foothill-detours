@@ -69,7 +69,7 @@ function play(d,isPractice){
   var then=$('then');then.alt='Historic view: '+r.then;then.removeAttribute('src');
   $('place').textContent=r.place;$('q').textContent=r.q;
   $('cap').innerHTML='<b>Now:</b> '+esc(r.now)+'. '+credit(r.nc,'Photo');
-  setSlider(false);$('reveal').hidden=true;$('ask').hidden=false;$('choices').hidden=false;$('yearbox').hidden=true;
+  setSlider(false);$('reveal').hidden=true;$('result').hidden=true;document.body.classList.remove('yearing');$('ask').hidden=false;$('choices').hidden=false;$('yearbox').hidden=true;
   drawChoices();
   if(rec.done&&needsYear())yearStep(false);
   else if(rec.done)reveal(false);
@@ -118,7 +118,7 @@ function yearStep(fresh){
   $('q').textContent='When is the old view from?';
   $('hint').className=rec.won?'got':'miss';
   $('hint').innerHTML=(rec.won?'Right: '+esc(r.a)+' <b>+'+fmtN(whatPts())+'</b>':'It was: '+esc(r.a)+'.')+'<br>Slide the photo to compare, then pick a year.';
-  $('choices').hidden=true;$('yearbox').hidden=false;setYear(1920);
+  $('choices').hidden=true;$('yearbox').hidden=false;document.body.classList.add('yearing');setYear(1920);
   if(fresh){try{$('photo').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
 }
 function lockYear(){
@@ -148,17 +148,17 @@ function reveal(fresh){
   setSlider(true);
   $('labthen').textContent='Then';
   $('cap').innerHTML='<b>Then:</b> '+esc(r.then)+'. '+credit(r.tc,'Image')+'<br><b>Now:</b> '+esc(r.now)+'. '+credit(r.nc,'Photo');
-  $('ask').hidden=true;
+  $('ask').hidden=true;document.body.classList.remove('yearing');
   var tries=rec.picks.length,won=rec.won,scored=rec.v===2;
-  var h='<span class="verdict'+(won?'':' miss')+'">'+(won?(tries===1?'Got it first try':'Got it on try 2'):'Missed it')+'</span>'+
-    '<h2>'+esc(r.title)+'</h2><p class="hint"><b>Answer:</b> '+esc(r.a)+'</p>';
+  var h='<span class="verdict'+(won?'':' miss')+'">'+(won?(tries===1?'Got it first try':'Got it on try 2'):'Missed it')+'</span>';
   if(scored){
     if(r.y){var off=yearOff();h+='<p class="yline"><span class="ybadge">'+yearLabel()+'</span>'+(off===0?'You got it spot on!':'You said '+rec.yg+': off by '+off+(off===1?' year':' years'))+'</p>'}
     h+='<div class="score">'+(r.y?'<div><span>What</span><b>'+fmtN(whatPts())+'</b><small>/5,000</small></div><div><span>Year</span><b>'+fmtN(yearPts())+'</b><small>/5,000</small></div>':'')+
       '<div class="total"><span>Total</span><b>'+fmtN(totalPts())+'</b><small>/10,000</small></div></div>';
     if(!r.y)h+='<p class="hint">This old photo isn’t dated, so the pick counts double.</p>';
   }
-  h+='<ul class="facts">';
+  $('result').innerHTML=h;$('result').hidden=false;
+  h='<h2>'+esc(r.title)+'</h2><p class="hint"><b>Answer:</b> '+esc(r.a)+'</p><ul class="facts">';
   for(var i=0;i<r.facts.length;i++)h+='<li>'+esc(r.facts[i])+'</li>';
   h+='</ul><p class="src">Source'+(r.src.length>1?'s':'')+': ';
   for(i=0;i<r.src.length;i++)h+=(i?' · ':'')+'<a href="'+esc(r.src[i][1])+'" target="_blank" rel="noopener">'+esc(r.src[i][0])+icon('arrow-up-right')+'</a>';
@@ -178,7 +178,7 @@ function reveal(fresh){
   if($('back'))$('back').onclick=function(){play(today,false)};
   var st=streak(today);$('streak').innerHTML=st?icon('flame')+st+'-day streak':'';
   tick();
-  if(fresh){try{$('photo').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){try{$('photo').scrollIntoView(true)}catch(e2){}}}
+  if(fresh){try{$('result').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){try{$('result').scrollIntoView(true)}catch(e2){}}}
 }
 function stats(){var p=0,w=0;for(var k in data.days)if(data.days.hasOwnProperty(k)&&data.days[k].done){p++;if(data.days[k].won)w++}return{played:p,won:w}}
 var timer;
