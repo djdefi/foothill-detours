@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hidden in Plain Sight: Nevada County history, then and now</title>
-<meta name="description" content="One real Nevada County spot a day. You've probably driven past it. Can you say what used to be there?">
+<meta name="description" content="Five Nevada County spots a day. Guess what used to be there and when the old view was made.">
 <link rel="canonical" href="https://foothill.lessq.ing/hidden/">
 <link rel="icon" href="../assets/hidden-icon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#fbfbf7" media="(prefers-color-scheme: light)">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Foothill Detours">
 <meta property="og:title" content="Hidden in Plain Sight • Nevada County">
-<meta property="og:description" content="One real spot a day. You've probably driven past it. What used to be here?">
+<meta property="og:description" content="Five Nevada County spots a day. Guess what used to be there and when the old view was made.">
 <meta property="og:url" content="https://foothill.lessq.ing/hidden/">
 <meta property="og:image" content="https://foothill.lessq.ing/hidden/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,14 +21,14 @@
 <meta property="og:image:alt" content="Hidden in Plain Sight: a 1949 USGS map of Lake Olympia beside a modern aerial view of the same spot in Grass Valley">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hidden in Plain Sight • Nevada County">
-<meta name="twitter:description" content="One real spot a day. You've probably driven past it. What used to be here?">
+<meta name="twitter:description" content="Five Nevada County spots a day. Guess what used to be there and when the old view was made.">
 <meta name="twitter:image" content="https://foothill.lessq.ing/hidden/share.jpg">
 <meta name="twitter:image:alt" content="Hidden in Plain Sight: a 1949 USGS map of Lake Olympia beside a modern aerial view of the same spot in Grass Valley">
 <link rel="preload" href="../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/modern-normalize.css">
 <link rel="stylesheet" href="../assets/theme.css">
-<link rel="stylesheet" href="game.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"@id":"https://foothill.lessq.ing/hidden/#game","name":"Hidden in Plain Sight","url":"https://foothill.lessq.ing/hidden/","description":"One real Nevada County spot a day. Guess what used to be there, then slide between the old photo and today.","image":"https://foothill.lessq.ing/hidden/share.jpg","genre":["Trivia","Puzzle","History"],"gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Any","inLanguage":"en-US","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://foothill.lessq.ing/#org","name":"Foothill Detours","url":"https://foothill.lessq.ing/"},"isPartOf":{"@type":"WebSite","@id":"https://foothill.lessq.ing/#website","url":"https://foothill.lessq.ing/"}}</script>
+<link rel="stylesheet" href="game.css?v=5">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"@id":"https://foothill.lessq.ing/hidden/#game","name":"Hidden in Plain Sight","url":"https://foothill.lessq.ing/hidden/","description":"Five Nevada County spots a day. Guess what used to be there, then slide between the old photo and today.","image":"https://foothill.lessq.ing/hidden/share.jpg","genre":["Trivia","Puzzle","History"],"gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Any","inLanguage":"en-US","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://foothill.lessq.ing/#org","name":"Foothill Detours","url":"https://foothill.lessq.ing/"},"isPartOf":{"@type":"WebSite","@id":"https://foothill.lessq.ing/#website","url":"https://foothill.lessq.ing/"}}</script>
 <!-- GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDE1TRLTH0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JDE1TRLTH0');</script>
@@ -39,10 +39,9 @@
   <span class="sheet">Hidden in Plain Sight</span>
   <nav class="end" aria-label="Game menu"><button class="btn quiet tool" id="how" type="button" aria-label="How to play"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#circle-help"/></svg><span>How</span></button><button class="btn quiet tool" id="past" type="button" aria-label="Past days"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#calendar"/></svg><span>Past days</span></button></nav>
 </header>
-<div class="dealrow"><a class="deal" href="https://foothilldetours-shop.fourthwall.com/products/lake-olympia-high-dive-team-dark-cotton-tee?utm_source=hidden_plain_sight&amp;utm_medium=game&amp;utm_campaign=games&amp;utm_content=top_deal" target="_blank" rel="noopener"><img src="../assets/olympia-tee.jpg" alt="" width="24" height="32"><span class="off">20% off</span><span>Lake Olympia tee · code <code>FIRST20</code></span><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg></a></div>
 <main id="game">
-<div id="hud"><span id="date" class="cap">Nevada County</span><span id="streak" class="cap"></span></div>
-<section id="result" hidden aria-live="polite"></section>
+<div id="hud"><span id="date" class="cap">Nevada County</span><span id="streak" class="cap"></span><span id="progress" aria-live="polite"></span></div>
+<section id="result" tabindex="-1" hidden aria-live="polite"></section>
 <figure id="photo"><div id="frame" class="neat"><img id="now" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="800" height="600" fetchpriority="high"><div id="thenwrap" hidden><img id="then" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="800" height="600"></div><i id="bar" hidden><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#chevrons-left-right"/></svg></i><span class="lab" id="labthen" hidden>Then</span><span class="lab" id="labnow" hidden>Now</span></div>
 <input id="slide" type="range" min="0" max="100" value="50" aria-label="Slide between then and now" hidden>
 <figcaption id="cap"></figcaption></figure>
@@ -52,6 +51,6 @@
 <footer class="colophon"><button id="credits" type="button">Photo credits and sources</button><a href="https://foothilldetours-shop.fourthwall.com/?utm_source=hidden_plain_sight&amp;utm_medium=game&amp;utm_campaign=games" target="_blank" rel="noopener">Foothill Detours shop</a><span id="saved">Saved on this device</span></footer>
 <div id="sheet" hidden><div id="sheetbox" role="dialog" aria-modal="true" aria-labelledby="sheettitle"><button id="close" type="button" aria-label="Close"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#x"/></svg></button><div id="info"></div></div></div>
 <script src="rounds.js"></script>
-<script src="game.js"></script>
+<script src="game.js?v=5"></script>
 </body>
 </html>
