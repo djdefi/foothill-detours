@@ -14,4 +14,4 @@ crons = ["5 8 * * *"]
 [[d1_databases]]
 binding = "DB"
 database_name = "foothill-daily-scores"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "7e30233d-a85d-40b9-b7e1-885c5ecceb23"
