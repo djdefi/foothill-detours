@@ -119,7 +119,7 @@ function pickAt(x,y){
  choose(distances.indexOf(Math.min(...distances)))
 }
 map.onkeydown=e=>{
- if(end)return
+ if(!rounds||end)return
  if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat&&!reveal&&guess)commit();return}
  if(e.key.indexOf('Arrow')!==0||reveal)return
  e.preventDefault()
@@ -280,17 +280,12 @@ function center(i,scale,fly=false){focus(xy(stop(i)),scale,fly)}
 function grouped(q,mine){
  return [3,2,1,0].map(t=>{const ids=q.ids.filter(j=>q.list[j].tier===t);return ids.length?'<div class="tier"><b style="color:'+toneN(t)+'">'+tiers[t]+' · +'+awards[t]+'</b><span>'+ids.map(j=>'<button class="ans'+(j===mine?' mine':'')+'" data-place="'+j+'">'+esc(name(j))+(j===mine?' ✓':'')+'</button>').join('')+'</span></div>':''}).join('')
 }
-function wire(root,i,after){root.querySelectorAll('[data-place]').forEach(b=>b.onclick=()=>{const j=+b.dataset.place;index=i;selected=j;center(j,Math.max(z,1.6),true);if(!end)detail(j);if(after)after();map.focus({preventScroll:true});$('#atlas').scrollIntoView({block:'center'})})}
+function wire(root,i){root.querySelectorAll('[data-place]').forEach(b=>b.onclick=()=>{const j=+b.dataset.place;index=i;selected=j;center(j,Math.max(z,1.6),true);if(!end)detail(j);map.focus({preventScroll:true});$('#atlas').scrollIntoView({block:'center'})})}
 function key(i){
  const q=rounds[i]
  html('#key','<button class="link map-overview" type="button">Fit map to see '+q.ids.length+(q.ids.length===1?' match':' matches')+'</button><details><summary>Browse answers by rarity</summary>'+grouped(q,pins[i])+'</details>')
  $('#key button').onclick=()=>{focus([.5,.5],1,true);map.focus({preventScroll:true});map.scrollIntoView({block:'center'})}
  wire($('#key'),i)
-}
-function answers(i){
- const q=rounds[i]
- modal('<small>Clue '+(mode==='practice'?'':(i+1)+' · ')+q.ids.length+' matches</small><h2>'+esc(q.title)+'</h2><p>'+esc(q.hint)+'</p><p class="hint">'+(q.history?'Rated from '+q.history.n+' past correct picks.':'Editor-rated rarity. Tap a name to see it on the map.')+'</p>'+grouped(q,pins[i]))
- wire(info,i,shut)
 }
 // Atlas page links are built by tools/build-places.mjs; reveals work the same without them.
 let atlasLinks={}
@@ -441,11 +436,20 @@ function finish(fresh){
  txt('#title',fmt(sum())+' / 500')
  txt('#sub',pts().filter(Boolean).length+' correct · '+gems+(gems===1?' hidden gem':' hidden gems')+(challenged()?' · '+(sum()===rival[1]?'Tie':fmt(Math.abs(sum()-rival[1]))+(sum()>rival[1]?' ahead':' behind')):mode==='daily'&&sum()===s.best?' · Personal best':''))
  const seal=i=>{const p=rounds[i].list[pins[i]];return '<i class="seal" style="--c:'+tone(p)+'">'+(p&&p.valid?tiers[p.tier]:'Missed')+'</i>'}
- panel.innerHTML=pts().map((v,i)=>'<button class="choice"><b class="chip" style="background:'+tone(rounds[i].list[pins[i]])+'">'+(i+1)+'</b><span><b class="result-clue">'+esc(rounds[i].title)+'</b><small>'+(v?esc(name(pins[i])):'Pin near '+esc(stop(pins[i]).name))+seal(i)+'</small></span><b class="gain">+'+fmt(v)+'</b></button>').join('')
+ panel.innerHTML='<h2 class="result-heading">The answers</h2>'+pts().map((v,i)=>{
+  const q=rounds[i]
+  return '<details class="result-answer" name="route-answers"><summary class="choice"><b class="chip" style="background:'+tone(q.list[pins[i]])+'">'+(i+1)+'</b><span><b class="result-clue">'+esc(q.title)+'</b><small>'+(v?esc(name(pins[i])):'Pin near '+esc(stop(pins[i]).name))+seal(i)+'</small></span><b class="gain">+'+fmt(v)+'</b></summary><div class="result-matches"><p class="hint">'+esc(q.hint)+'</p><p class="hint">'+q.ids.length+(q.ids.length===1?' match. ':' matches. ')+'Choose a place to see it on the map.</p>'+grouped(q,pins[i])+'</div></details>'
+ }).join('')
  scene();haul(s)
  if(mode==='daily')void compare(day,sum())
  $('#quickshare').hidden=mode!=='daily';$('#quickshare').onclick=()=>share(false)
- panel.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>answers(i))
+ panel.querySelectorAll('.result-answer').forEach((answer,i)=>{
+  wire(answer,i)
+  answer.ontoggle=()=>{
+   if(answer.open){index=i;selected=pins[i];focus([.5,.5],1,true)}
+   else if(!panel.querySelector('.result-answer[open]')){selected=-1;focus([.5,.5],1,true)}
+  }
+ })
  const tabs=mode==='replay'?'<button id="today">Today’s route</button><button id="drill">Practice a clue</button>':'<button id="card">Save card</button><button id="post">My routes</button><button id="drill">Practice</button><button id="pastdays">Past days</button>'
  const top=mode==='replay'?'<button class="cta" id="pastdays">Replay another day</button>':'<textarea class="copybox" id="copybox" rows="4" readonly aria-label="Your result to copy"></textarea><div class="share-buttons"><button class="cta" id="copy">Copy result</button></div><div class="sharetext" id="message" role="status"></div>'
  act.innerHTML=top+'<div class="hint" id="time"></div><div class="tabs">'+tabs+'</div>'

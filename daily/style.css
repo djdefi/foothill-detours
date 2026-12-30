@@ -150,6 +150,13 @@ main.play{display:flex;flex-direction:column;flex:1;min-height:0}
 .seal{display:table;margin-top:4px;padding:2px 7px 1px;border:2px solid var(--c);color:var(--c);font:800 .72rem/1.3 var(--display);font-style:normal;letter-spacing:.1em;text-transform:uppercase;transform:rotate(-2.5deg)}
 .choice .gain{font:800 1.1rem/1 var(--display)}
 .choice .result-clue{display:block;margin-bottom:3px;overflow-wrap:anywhere}
+.result-heading{margin:0 0 8px;font:800 1.125rem/1.2 var(--display);letter-spacing:.07em;text-transform:uppercase}
+.result-answer>summary{cursor:pointer;list-style:none}
+.result-answer>summary::-webkit-details-marker{display:none}
+.result-answer>summary::after{content:"";width:7px;height:7px;margin-right:4px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg)}
+.result-answer[open]>summary::after{transform:rotate(225deg)}
+.result-matches{padding:2px 12px 12px 18px;border-left:1px solid var(--hair)}
+.result-matches p{margin:0 0 6px}
 .finish #actions{display:block}
 .finish .cta{width:100%;min-height:52px}
 .share-buttons{display:flex;gap:var(--s2);margin-top:var(--s2)}
