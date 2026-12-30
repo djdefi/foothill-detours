@@ -49,7 +49,7 @@ function conditions(day){
 const FREE={center:.5,k:1,chop:0,wind:0,summary:'Free play',aim:'Aim dead center'}
 
 function rand(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
-let state='aim',dive=0,scores=[],kinds=[],t0=performance.now(),pos=.5,raf=0,soundOn=store.get(SOUND)==='1',audio,started=false
+let hop=0,state='aim',dive=0,scores=[],kinds=[],t0=performance.now(),pos=.5,raf=0,soundOn=store.get(SOUND)==='1',audio,started=false
 let day=today(),cond=conditions(day),mode='daily',practice=false
 let unlocked=json(STYLES_KEY,['cannonball']),style=store.get(STYLE_KEY)||'cannonball'
 if(unlocked.indexOf(style)<0)style='cannonball'
@@ -75,10 +75,19 @@ function fit(){
 }
 function tri(t,period){const u=(t/period)%1;return u<.5?u*2:2-u*2}
 function loop(now){
-  if(state==='aim'){const c=cur();let u=tri((now-t0)/1000,periods[Math.min(dive,2)]*c.k);if(c.chop)u=u-c.chop*Math.sin(2*Math.PI*u)/(2*Math.PI);pos=u;marker.style.left=(pos*100).toFixed(2)+'%'}
+  if(state==='aim'){const c=cur();let u=tri((now-t0)/1000,periods[Math.min(dive,2)]*c.k);if(c.chop)u=u-c.chop*Math.sin(2*Math.PI*u)/(2*Math.PI);pos=u;marker.style.left=(pos*100).toFixed(2)+'%';bounce(now)}
   raf=requestAnimationFrame(loop)
 }
 
+const RM=matchMedia('(prefers-reduced-motion: reduce)')
+function bounce(now){
+  if(RM.matches)return
+  const c=cur(),d=Math.abs(pos-c.center),a=Math.min(1,d/Math.max(c.center,1-c.center)),amp=Math.min(1,(now-t0)/400)
+  const load=Math.max(0,1-d/.05)*amp,bend=6/c.k*load
+  hop=14*amp*(1-(1-a)*(1-a))
+  flexBoard(bend)
+  setBear(BOARD.x,BOARD.y-hop+bend*.69,0,1,1-.08*load)
+}
 function grade(p){
   const d=Math.abs(p-cur().center)
   if(d<.04)return{pts:100,label:STYLES.find(x=>x.id===style).perfect,kind:'perfect'}
@@ -110,10 +119,11 @@ async function go(){
   if(soundOn)boing()
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
   const bend=reduce?0:12/cur().k
+  const h0=hop;hop=0
   await anim(160,u=>{
     const load=Math.sin(u*Math.PI)
     if(bend)flexBoard(bend*load)
-    setBear(BOARD.x,BOARD.y+bend*load*.69,0,1,1-.12*load)
+    setBear(BOARD.x,BOARD.y-h0*(1-ease(u))+bend*load*.69,0,1,1-.12*load)
   })
   const flop=g.kind==='flop',swan=style==='swan'&&!flop,can=style==='canopener'&&!flop
   const sx=BOARD.x,sy=flop||swan?BOARD.y:BOARD.y-40,ex=RING.x,ey=flop?RING.y+8:RING.y,h=flop?110:swan?190:150
