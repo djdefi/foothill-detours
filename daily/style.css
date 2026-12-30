@@ -11,17 +11,34 @@ button:disabled{cursor:default}
 .collar .tool{min-width:var(--tap);padding:0 10px;font-size:.95rem;gap:6px}
 .collar .tool span{display:none}
 @media (min-width:560px){.collar .tool span{display:inline}.collar .mark .long{display:inline}.collar .sheet{color:var(--ink-2)}.collar .sheet::before{content:"/";margin-right:var(--s3);color:var(--hair)}}
-main{width:min(100%,1180px);margin:0 auto;padding:var(--s4) clamp(10px,2.4vw,36px) var(--s2)}
-.survey{display:grid;gap:12px}
+/* Desktop: the map fills the screen; the clue and results sit in a slim ledger. Phones stack them. */
+main.play{display:flex;flex-direction:column;flex:1;min-height:0}
+.ledger{display:contents}
+#hud{order:1;margin:9px 12px 0}
+#desk{order:2;padding:10px 12px 8px}
+#atlas{order:3}
+#dock{order:4}
+#browse{order:5}
+#discovery{order:6}
+#key{order:7}
+#modes{order:8}
+.ledger .colophon{order:9}
+.ledger>*{margin-inline:12px}
+.ledger>#dock{margin-inline:0}
 @media (min-width:800px){
- .survey{grid-template-columns:minmax(0,1.58fr) minmax(0,1fr);grid-template-rows:repeat(4,max-content) 1fr;column-gap:clamp(20px,3vw,48px)}
- .survey>*{grid-column:2}
- #atlas{grid-column:1;grid-row:1/6;align-self:start}
- #desk{padding-top:18px}
+ body{height:100svh;overflow:hidden}
+ main.play{flex-direction:row}
+ #atlas{flex:1;min-width:0}
+ .ledger{display:flex;flex-direction:column;gap:12px;flex:none;width:clamp(330px,27vw,400px);padding:14px 18px 0;overflow-y:auto;border-left:1px solid var(--rule);background:#f3e8cbcc}
+ .ledger>*{margin-inline:0}
+ .ledger>#dock{margin-inline:0}
+ #hud{margin:0}
+ #desk{padding:4px 0 0}
+ .ledger .colophon{margin-top:auto}
 }
 
 /* question */
-#hud{display:grid;grid-template-columns:1fr minmax(112px,300px) 1fr;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+#hud{display:grid;grid-template-columns:1fr minmax(112px,1.6fr) max-content;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
 #points{grid-column:3;grid-row:1;justify-self:end;font:800 1.2rem/1 var(--display);letter-spacing:.02em;white-space:nowrap}
 #trail{grid-column:2;grid-row:1;text-align:center}
 #trail svg{display:block;width:100%;height:auto;max-height:43px;overflow:visible}
@@ -59,18 +76,23 @@ main{width:min(100%,1180px);margin:0 auto;padding:var(--s4) clamp(10px,2.4vw,36p
 #match-count{margin:var(--s2) 0}
 
 /* map */
-#atlas{position:relative;width:100%;padding:5px;border:3px double var(--rule);background:var(--paper);box-shadow:2px 6px 16px #47351e24}
-.map-caption{display:flex;justify-content:space-between;gap:8px;padding:3px 4px 6px;font:700 .8rem/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase}
-#map{aspect-ratio:1;overflow:hidden;position:relative;touch-action:none;user-select:none;-webkit-user-select:none;background:var(--paper);cursor:crosshair}
-#map:focus-visible{outline-offset:0;z-index:1}
-.finish #map{cursor:grab}
-#world,#world img,#line,#markers{position:absolute;inset:0;width:100%;height:100%;transform-origin:0 0}
+#atlas{position:relative;display:flex;background:#e2d3ab url("survey-grid.svg");border-block:1px solid var(--rule)}
+.map-caption{position:absolute;z-index:2;left:10px;top:10px;display:flex;gap:10px;padding:5px 9px;border:1px solid var(--rule);background:var(--paper);font:700 .8rem/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
+#map{flex:1;height:calc(100svh - 250px);min-height:100vw;max-height:150vw;overflow:hidden;position:relative;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
+@media (min-width:800px){#atlas{border:0}#map{height:auto;min-height:0;max-height:none}}
+/* Phones keep the pin bar on screen over the bottom of the map while playing. */
+@media (max-width:799px){body:not(.finish) #dock{position:sticky;bottom:0;z-index:5;box-shadow:0 -5px 14px #47351e26}}
+#map:focus-visible{outline-offset:-3px;z-index:1}
+.reveal #map,.finish #map{cursor:grab}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;box-shadow:0 0 0 1px var(--rule),3px 8px 22px #47351e30}
+#world img,#line,#markers{position:absolute;inset:0;width:100%;height:100%}
 #world{will-change:transform}
 #world img{filter:sepia(.26) saturate(.88) contrast(1.04)}
 #line,#markers{pointer-events:none}
 #line .names text{fill:var(--ink);stroke:var(--paper);paint-order:stroke;stroke-linejoin:round;font-family:var(--display);font-weight:700;letter-spacing:.02em}
 #line .names .town{letter-spacing:.06em}
 #line .names .lead{stroke:#1b1f1c;stroke-opacity:.7}
+#line .rail{fill:none;stroke:#2f241a;stroke-dasharray:1.6 3.4}
 #zoom{position:absolute;z-index:2;right:13px;bottom:13px;display:grid;border:1px solid var(--rule);background:var(--paper)}
 #zoom button{display:grid;place-items:center;width:var(--tap);height:var(--tap);border:0;background:var(--paper);color:var(--ink);padding:0}
 #zoom button+button{border-top:1px solid var(--hair)}
@@ -98,7 +120,7 @@ main{width:min(100%,1180px);margin:0 auto;padding:var(--s4) clamp(10px,2.4vw,36p
 
 /* finish */
 .finish #dock{flex-direction:column-reverse;align-items:stretch;gap:var(--s4);padding:0;border:0;background:none}
-.finish #title{font-size:clamp(3.5rem,11vw,5.25rem);line-height:.95}
+.finish #title{font-size:clamp(3rem,11vw,4rem);line-height:.95}
 .finish #actions{display:block}
 .finish .cta{width:100%;min-height:52px}
 .share-buttons{display:flex;gap:var(--s2);margin-top:var(--s2)}
@@ -159,12 +181,10 @@ a.rank:hover{background:var(--paper-2)}
   .reveal #discovery:not([hidden]){animation:arrive var(--med) var(--ease)}
   @keyframes arrive{from{opacity:.4;transform:translateY(4px)}}
 }
-@supports not (aspect-ratio:1){#map{height:0;padding-top:100%}}
 
 @media (max-width:480px){
- main{padding-top:9px}
- #atlas{width:min(100%,max(280px,calc(100svh - 316px)));justify-self:center}
- #hud{margin-bottom:10px;grid-template-columns:minmax(78px,1fr) minmax(0,1.65fr) max-content}
+ #hud{grid-template-columns:minmax(78px,1fr) minmax(0,1.65fr) max-content}
+ .map-caption{display:none}
  #points{font-size:1rem}
  #trail-label{font-size:.72rem}
  #panel>b{font-size:1rem}
