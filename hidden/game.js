@@ -113,11 +113,11 @@ function setYear(v){v=Math.max(1840,Math.min(2000,Math.round(v)));$('year').valu
 function yearStep(fresh){
   var then=$('then');then.src='img/'+r.id+'-then.jpg';then.alt='Historic view of this spot';
   then.classList.toggle('topo',/topographic map/i.test(r.tc&&r.tc[0]||''));
-  setSlider(true);
+  setSlider(true,100);
   $('cap').innerHTML='<b>Then:</b> date and credit shown after you guess.<br><b>Now:</b> '+esc(r.now)+'. '+credit(r.nc,'Photo');
   $('q').textContent='When is the old view from?';
   $('hint').className=rec.won?'got':'miss';
-  $('hint').innerHTML=(rec.won?'Right: '+esc(r.a)+' <b>+'+fmtN(whatPts())+'</b>':'It was: '+esc(r.a)+'.')+'<br>Slide the photo to compare, then pick a year.';
+  $('hint').innerHTML=(rec.won?'Right: '+esc(r.a)+' <b>+'+fmtN(whatPts())+'</b>':'It was: '+esc(r.a)+'.')+'<br>Study the old view for clues, then pick a year.';
   $('choices').hidden=true;$('yearbox').hidden=false;document.body.classList.add('yearing');setYear(1920);
   if(fresh){try{$('photo').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
 }
@@ -128,13 +128,13 @@ function lockYear(){
   reveal(true);
 }
 
-function setSlider(on){
+function setSlider(on,at){
   $('thenwrap').hidden=!on;$('bar').hidden=!on;$('labthen').hidden=!on;$('labnow').hidden=!on;$('slide').hidden=!on;
-  if(on){$('slide').value=50;clip(50)}
+  if(on){at=at==null?50:at;$('slide').value=at;clip(at)}
 }
 function clip(v){
   var w=$('thenwrap'),inset='inset(0 '+(100-v)+'% 0 0)';
-  w.style.clipPath=inset;w.style.webkitClipPath=inset;$('bar').style.left=v+'%';
+  w.style.clipPath=inset;w.style.webkitClipPath=inset;$('bar').style.left=v+'%';$('labnow').style.visibility=v>97?'hidden':'';$('labthen').style.visibility=v<3?'hidden':'';
 }
 function dragFrom(e){
   var f=$('frame').getBoundingClientRect(),x=(e.touches?e.touches[0].clientX:e.clientX);
