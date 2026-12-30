@@ -3,7 +3,7 @@
 const $=s=>document.querySelector(s)
 const NS='http://www.w3.org/2000/svg'
 const scene=$('#scene'),card=$('#card'),bear=$('#bear'),stand=$('#stand'),ball=$('#ball'),splashG=$('#splash')
-const marker=$('#marker'),diveBtn=$('#dive'),title=$('#title'),hud=$('#hud'),callout=$('#callout'),controls=$('#controls'),result=$('#result')
+const marker=$('#marker'),meter=$('#meter'),hint=$('#hint'),diveBtn=$('#dive'),title=$('#title'),hud=$('#hud'),callout=$('#callout'),controls=$('#controls'),result=$('#result')
 const BEST='fd.cannonball.best',SOUND='fd.cannonball.sound',DAILY='fd.cannonball.daily',STYLES_KEY='fd.cannonball.styles',STYLE_KEY='fd.cannonball.style',FACT_KEY='fd.cannonball.fact'
 const BOARD={x:178,y:171},RING={x:400,y:380}
 const periods=[1.5,1.2,0.95]
@@ -87,6 +87,7 @@ function grade(p){
   return{pts:Math.max(10,Math.round(35-(d-.30)/.2*25)),label:'Belly flop',kind:'flop'}
 }
 const feet=p=>Math.round(3+p*.27)
+const timing={perfect:'Right on target',great:'Just off target',good:'Outside the green',flop:'Missed the target'}
 
 function setBear(x,y,rot=0,sx=1,sy=1){bear.setAttribute('transform',`translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${sx},${sy})`)}
 function pose(which,leg){stand.style.display=which==='stand'?'':'none';ball.style.display=which==='ball'?'':'none';$('#leg').style.display=leg?'':'none'}
@@ -100,8 +101,9 @@ async function go(){
   const g=grade(pos)
   if(!started){started=true;track('cannonball_first_dive')}
   diveBtn.classList.remove('pulse')
-  $('#meter').setAttribute('data-hit',g.kind)
-  controls.classList.add('off');diveBtn.disabled=true
+  meter.dataset.hit=g.kind
+  hint.textContent=timing[g.kind]
+  diveBtn.disabled=true
   title.classList.add('gone');hud.hidden=false
   if(soundOn)boing()
   await anim(160,u=>setBear(BOARD.x,BOARD.y,0,1,1-.12*Math.sin(u*Math.PI)))
@@ -122,7 +124,6 @@ async function go(){
   if(soundOn)splashSound(vis)
   scores.push(g.pts);kinds.push(g.kind);dive++
   updateHud()
-  $('#hint').textContent=hintText()
   if(g.kind==='perfect'||flop)shake(flop?6:10)
   callout.className='callout '+g.kind
   callout.innerHTML=g.label+'<small>'+(flop?'Smack. ':'')+(swan?'Judges: 10/10 grace. 2-ft splash':feet(g.pts)+'-ft splash')+' · +'+g.pts+'</small>'
@@ -130,11 +131,11 @@ async function go(){
   callout.classList.add('show')
   await wait(1250)
   callout.classList.remove('show')
-  $('#meter').removeAttribute('data-hit')
+  delete meter.dataset.hit
   pose('stand');setBear(BOARD.x,BOARD.y);bear.style.display=''
   if(bear.animate)bear.animate([{opacity:0},{opacity:1}],{duration:300})
   if(dive>=3)return finish()
-  state='aim';t0=performance.now();controls.classList.remove('off');diveBtn.disabled=false
+  state='aim';t0=performance.now();hint.textContent=hintText();diveBtn.disabled=false
 }
 function hintText(){
   const pre=mode==='daily'?'Daily #'+day+(practice?' practice':'')+' · ':''
@@ -143,7 +144,7 @@ function hintText(){
 }
 function paintMeter(){
   const c=cur().center,p=x=>(Math.max(0,Math.min(1,x))*100).toFixed(1)+'%'
-  $('#meter').style.background='linear-gradient(90deg,#c4321f 0 '+p(c-.3)+',#e3a21a '+p(c-.3)+' '+p(c-.15)+',#3f9a5c '+p(c-.15)+' '+p(c-.04)+',#fbfbf7 '+p(c-.04)+' '+p(c+.04)+',#3f9a5c '+p(c+.04)+' '+p(c+.15)+',#e3a21a '+p(c+.15)+' '+p(c+.3)+',#c4321f '+p(c+.3)+')'
+  meter.style.background='linear-gradient(90deg,#c4321f 0 '+p(c-.3)+',#e3a21a '+p(c-.3)+' '+p(c-.15)+',#3f9a5c '+p(c-.15)+' '+p(c-.04)+',#fbfbf7 '+p(c-.04)+' '+p(c+.04)+',#3f9a5c '+p(c+.04)+' '+p(c+.15)+',#e3a21a '+p(c+.15)+' '+p(c+.3)+',#c4321f '+p(c+.3)+')'
   const w=cur().wind
   $('#flag').setAttribute('transform',w===0?'translate(0,-24) scale(.3,1) translate(0,24)':'scale('+((w>0?1:-1)*(.6+Math.abs(w)*3.4)).toFixed(2)+',1)')
 }
@@ -251,7 +252,7 @@ function finish(){
 }
 function restart(){
   const wasOfficial=mode==='daily'&&!practice
-  dive=0;scores=[];kinds=[];updateHud();result.hidden=true;controls.hidden=false;controls.classList.remove('off');diveBtn.disabled=false
+  dive=0;scores=[];kinds=[];updateHud();result.hidden=true;controls.hidden=false;diveBtn.disabled=false
   title.classList.remove('gone');hud.hidden=true;state='aim'
   const nd=today();if(nd!==day){day=nd;cond=conditions(day)}
   setMode(wasOfficial?'free':mode)

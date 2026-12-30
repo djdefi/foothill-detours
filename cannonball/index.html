@@ -27,7 +27,7 @@
 <link rel="preload" href="../assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/modern-normalize.css">
 <link rel="stylesheet" href="../assets/theme.css">
-<link rel="stylesheet" href="game.css">
+<link rel="stylesheet" href="game.css?v=timing">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"@id":"https://foothill.lessq.ing/cannonball/#game","name":"Lake Olympia Cannonball!","url":"https://foothill.lessq.ing/cannonball/","description":"Three dives off the old four-tiered tower at Lake Olympia, Grass Valley. Time it for the biggest splash.","image":"https://foothill.lessq.ing/cannonball/share.png","genre":["Arcade","Casual"],"gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Any","inLanguage":"en-US","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://foothill.lessq.ing/#org","name":"Foothill Detours","url":"https://foothill.lessq.ing/"},"isPartOf":{"@type":"WebSite","@id":"https://foothill.lessq.ing/#website","url":"https://foothill.lessq.ing/"}}</script>
 <!-- GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDE1TRLTH0"></script>
@@ -37,9 +37,8 @@
 <header class="collar">
   <a class="mark" href="../" title="More Foothill Detours games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 20H2Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="14.5" r="2.2" fill="currentColor"/></svg><span class="long">Foothill Detours</span></a>
   <span class="sheet">Cannonball</span>
-  <nav class="end" aria-label="Game menu"><button class="btn quiet tool" id="sound" type="button" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#volume-x"/></svg><span>Sound off</span></button><a class="btn quiet tool" href="https://foothilldetours-shop.fourthwall.com/collections/lake-olympia-high-dive-team?utm_source=cannonball&amp;utm_medium=game&amp;utm_campaign=games&amp;utm_content=header" target="_blank" rel="noopener" aria-label="Shop"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg><span>Shop</span></a></nav>
+  <nav class="end" aria-label="Game menu"><button class="btn quiet tool" id="sound" type="button" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#volume-x"/></svg><span>Sound off</span></button></nav>
 </header>
-<div class="dealrow"><a class="deal" href="https://foothilldetours-shop.fourthwall.com/products/lake-olympia-high-dive-team-dark-cotton-tee?utm_source=cannonball&amp;utm_medium=game&amp;utm_campaign=games&amp;utm_content=top_deal" target="_blank" rel="noopener"><img src="../assets/olympia-tee.jpg" alt="" width="24" height="32"><span class="off">20% off</span><span>Lake Olympia tee · code <code>FIRST20</code></span><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg></a></div>
 
 <main>
 <section class="card neat" id="card">
@@ -171,7 +170,7 @@
 
     <div class="controls" id="controls">
       <div class="meter" id="meter" aria-hidden="true"><span class="marker" id="marker"></span></div>
-      <p class="hint" id="hint">Dive 1 of 3 · stop the marker in the middle</p>
+      <p class="hint" id="hint" aria-live="polite">Dive 1 of 3 · stop the marker in the middle</p>
       <button class="dive pulse" id="dive" type="button">Tap to dive</button>
     </div>
 
@@ -190,7 +189,6 @@
       <p class="shared" id="shared" aria-live="polite"></p>
       <textarea class="copybox" id="copybox" rows="4" readonly hidden aria-label="Your result to copy"></textarea>
       <p class="fact" id="fact"></p>
-      <a class="offer" id="tee" href="https://foothilldetours-shop.fourthwall.com/collections/lake-olympia-high-dive-team?utm_source=cannonball&amp;utm_medium=game&amp;utm_campaign=games&amp;utm_content=result" target="_blank" rel="noopener"><img src="../assets/tees/Olympia.jpg" alt="Lake Olympia High Dive Team tee" width="96" height="128" loading="lazy" decoding="async"><span class="what"><b>Lake Olympia High Dive Team tee</b><span class="btn">Get 20% off with FIRST20</span></span></a>
     </div>
   </div>
 </section>
@@ -200,11 +198,11 @@
   <div>
     <h2>Lake Olympia High Dive Team</h2>
     <p>The tower was real. From 1901 to 1958 Lake Olympia, between Grass Valley and Nevada City, had a four-tiered high dive.</p>
-    <a class="btn" href="https://foothilldetours-shop.fourthwall.com/collections/lake-olympia-high-dive-team?utm_source=cannonball&amp;utm_medium=game&amp;utm_campaign=games&amp;utm_content=footer" target="_blank" rel="noopener">Team shirts<svg class="i" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg></a>
+    <a id="tee" href="https://foothilldetours-shop.fourthwall.com/collections/lake-olympia-high-dive-team?utm_source=cannonball&amp;utm_medium=game&amp;utm_campaign=games&amp;utm_content=footer" target="_blank" rel="noopener">Team shirts</a>
   </div>
 </section>
 </main>
 <footer class="colophon"><a href="../">More Foothill Detours games</a></footer>
-<script src="game.js"></script>
+<script src="game.js?v=timing"></script>
 </body>
 </html>
