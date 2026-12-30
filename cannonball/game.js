@@ -263,9 +263,9 @@ function finish(){
   $('#unlock').className='unlock'+(fresh.length?' new':'')
   $('#resKicker').textContent=kicker
   $('#finalScore').textContent='0'
-  $('#emojis').innerHTML=kinds.map(k=>'<i class="'+k+'"></i>').join('')
+  $('#emojis').innerHTML=kinds.map((k,i)=>'<i class="'+k+'" style="--i:'+i+'">'+scores[i]+'</i>').join('')
   $('#rating').textContent=r[1]
-  $('#breakdown').textContent=scores.map((s,i)=>'Dive '+(i+1)+': '+s).join(' · ')+' · '+r[2]
+  $('#breakdown').textContent=r[2]
   $('#best').textContent=bestLine
   $('#shared').textContent='';$('#copybox').hidden=true
   const fi=(+store.get(FACT_KEY)||0)%FACTS.length,fc=FACTS[fi];store.set(FACT_KEY,fi+1)
@@ -274,6 +274,7 @@ function finish(){
   controls.hidden=true;result.hidden=false;callout.classList.remove('show')
   result.classList.remove('pop');void result.offsetWidth;result.classList.add('pop')
   const el=$('#finalScore'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+  if(soundOn&&!reduce)kinds.forEach((k,i)=>setTimeout(()=>tone(k==='flop'?300:440*Math.pow(1.26,i),.12,.05),250+i*180))
   if(reduce)el.textContent=total
   else anim(700,u=>{el.textContent=Math.round(total*ease(u))}).then(()=>{if(soundOn)fanfare(total)})
   try{$('#again').focus({preventScroll:true})}catch(e){}
