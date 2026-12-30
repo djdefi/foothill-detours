@@ -1,6 +1,6 @@
-import {measure,tiers,awards,trails,trailScore,suggestedPlaces,xy,today,nickname} from './rules.mjs'
+import {measure,tiers,awards,trails,trailScore,xy,today,nickname} from './rules.mjs'
 const $=s=>document.querySelector(s),map=$('#map'),dlg=$('dialog'),panel=$('#panel'),act=$('#actions'),info=$('#info')
-const mapToggle=$('#map-toggle'),picker=$('#picker'),browse=$('#browse'),search=$('#search'),matches=$('#matches')
+const world=$('#world'),browse=$('#browse'),search=$('#search'),matches=$('#matches')
 const fmt=n=>n.toLocaleString('en-US'),date=d=>new Date(d*86400000).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})
 const html=(s,t)=>$(s).innerHTML=t,txt=(s,t)=>$(s).textContent=t
 const opened=()=>dlg.hasAttribute('open')
@@ -51,18 +51,25 @@ async function start(){
  if(params.has('passport'))passport()
 }
 let z=1,tx=0,ty=0,drag=null,fingers=new Map(),gap=0
-let crisp
-function transform(){
+let crisp,flight
+function transform(fly){
  if(!map.clientWidth)return
+ flight?.cancel()
+ const before=world.style.transform||'none'
  // Keep the map on its own layer while moving, then drop it so the browser redraws it sharp at this zoom.
- const w=$('#world');w.style.willChange='transform';clearTimeout(crisp);crisp=setTimeout(()=>{w.style.willChange='auto'},250)
+ const w=world;w.style.willChange='transform';clearTimeout(crisp);crisp=setTimeout(()=>{w.style.willChange='auto'},500)
  let m=map.clientWidth*(1-z)
  tx=Math.max(m,Math.min(0,tx));ty=Math.max(m,Math.min(0,ty))
- if(rounds&&index!==undefined)paint();$('#world').style.transform='translate('+tx+'px,'+ty+'px) scale('+z+')';map.style.setProperty('--inv',1/z)
+ if(rounds&&index!==undefined)paint();w.style.transform='translate('+tx+'px,'+ty+'px) scale('+z+')';map.style.setProperty('--inv',1/z)
+ if(fly&&w.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  flight=w.animate([{transform:before},{transform:w.style.transform}],{duration:480,easing:'cubic-bezier(.16,1,.3,1)'})
 }
-function zoom(v,x=map.clientWidth/2,y=x){let k=Math.min(20,Math.max(1,v))/z;tx=x-(x-tx)*k;ty=y-(y-ty)*k;z*=k;transform()}
-$('#plus').onclick=()=>zoom(z*1.6);$('#minus').onclick=()=>zoom(z/1.6);$('#reset').onclick=()=>zoom(1)
-map.onpointerdown=e=>{if(e.button!==0)return;map.setPointerCapture(e.pointerId);fingers.set(e.pointerId,e);gap=0;drag={x:e.clientX,y:e.clientY,tx,ty,moved:fingers.size>1}}
+function zoom(v,x=map.clientWidth/2,y=x){const next=Math.min(20,Math.max(1,v)),k=next/z;tx=x-(x-tx)*k;ty=y-(y-ty)*k;z=next;transform()}
+$('#plus').onclick=()=>zoom(z*1.6);$('#minus').onclick=()=>zoom(z/1.6);$('#reset').onclick=()=>{
+ if(end){index=4;selected=-1;nearMiss=-1}
+ zoom(1)
+}
+map.onpointerdown=e=>{if(e.button!==0)return;flight?.cancel();map.setPointerCapture(e.pointerId);fingers.set(e.pointerId,e);gap=0;drag={x:e.clientX,y:e.clientY,tx,ty,moved:fingers.size>1}}
 map.onpointermove=e=>{if(!drag||!fingers.has(e.pointerId))return;fingers.set(e.pointerId,e)
  if(fingers.size>1){let [a,b]=[...fingers.values()],s=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),r=map.getBoundingClientRect();if(gap)zoom(z*s/gap,(a.clientX+b.clientX)/2-r.left,(a.clientY+b.clientY)/2-r.top);gap=s;drag.moved=true;return}
  let x=e.clientX-drag.x,y=e.clientY-drag.y;if(Math.hypot(x,y)>7){drag.moved=true;tx=drag.tx+x;ty=drag.ty+y;transform()}}
@@ -73,24 +80,19 @@ map.onpointerup=e=>{
  pickAt(x,y)
 }
 map.onwheel=e=>{if(z===1&&!e.ctrlKey)return;e.preventDefault();let r=map.getBoundingClientRect();zoom(z*(e.deltaY<0?1.2:.8),e.clientX-r.left,e.clientY-r.top)}
-if(window.ResizeObserver)new ResizeObserver(transform).observe(map);else addEventListener('resize',transform)
+if(window.ResizeObserver)new ResizeObserver(()=>transform()).observe(map);else addEventListener('resize',()=>transform())
 if(!window.PointerEvent)map.addEventListener('click',e=>{if(!rounds)return;const r=$('#world').getBoundingClientRect();pickAt((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)})
 let centers=[],places=[],aim=[.5,.5],nearMiss=-1
 function atlas(){
  centers=data.stops.map(p=>xy(p).map(v=>v*1000))
  places=data.stops.map((_,i)=>i).sort((a,b)=>name(a).localeCompare(name(b)))
- mapToggle.hidden=false
 }
-const unit=()=>1000/(map.clientWidth*z),reach=30
+const unit=()=>1000/(map.clientWidth*z)
 function pickAt(x,y){
  if(end)return
  if(mode==='practice'&&reveal&&!peek)retry()
- const u=unit(),dist=centers.map(([a,b])=>Math.hypot(x*1000-a,y*1000-b)/u)
- let idx=dist.indexOf(Math.min(...dist))
- // Only snap to a dot the player could have meant; a far tap picks nothing.
- if(dist[idx]>reach){if(!reveal)choose(-1,true);return}
- // Unless the tap lands on a dot, prefer a better-known place nearby; zoom in to reach the others.
- if(dist[idx]>3)dist.forEach((g,j)=>{if(g<=reach&&g-4*(stop(j).fame||0)<dist[idx]-4*(stop(idx).fame||0))idx=j})
+ const distances=centers.map(([a,b])=>Math.hypot(x*1000-a,y*1000-b))
+ const idx=distances.indexOf(Math.min(...distances))
  aim=xy(stop(idx));choose(idx)
 }
 map.onkeydown=e=>{
@@ -98,14 +100,19 @@ map.onkeydown=e=>{
  if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat&&!reveal&&selected>=0)commit();return}
  if(e.key.indexOf('Arrow')!==0)return
  e.preventDefault();const dir={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key],[ax,ay]=aim.map(v=>v*1000)
- if(selected<0){pickAt(...aim);if(selected>=0)return}
+ if(selected<0){const w=map.clientWidth;pickAt((.5-tx/w)/z,(.5-ty/w)/z);return}
  // Arrow keys hop to the nearest dot in that direction.
  let best=-1,score=Infinity
  centers.forEach(([u,v],j)=>{if(j===selected)return;const along=(u-ax)*dir[0]+(v-ay)*dir[1],side=Math.abs((u-ax)*dir[1]-(v-ay)*dir[0]);if(along<=.5)return;const s=along+2*side;if(s<score){score=s;best=j}})
- if(best>=0){aim=xy(stop(best));choose(best)}
+ if(best>=0){
+  aim=xy(stop(best))
+  const w=map.clientWidth,x=tx+w*z*aim[0],y=ty+w*z*aim[1]
+  if(x<12||x>w-12||y<40||y>w-12)center(best,z)
+  choose(best)
+ }
 }
 const list=()=>rounds[index].list,pts=()=>pins.map((x,i)=>rounds[i].list[x].reward),sum=()=>pts().reduce((a,b)=>a+b,0)
-// Map dots use fixed inks (the map is always a light sheet); page text uses theme tokens so dark mode stays readable.
+// Map dots and rarity stamps use the same fixed inks on their paper backgrounds.
 const palette=['#1e7a46','#1d6697','#7a3e98','#b07a00'],ink=p=>p&&p.valid?palette[p.tier]:'#c4321f',tone=p=>p&&p.valid?'var(--tier'+p.tier+')':'var(--miss)',toneN=t=>'var(--tier'+t+')'
 // Map furniture baked into map.svg (map units): road shields, compass, scale bar, Colfax, river names.
 const FURNITURE=[[311,220,365,256],[337,857,391,893],[226,586,280,622],[827,308,881,344],[574,681,628,717],[726,840,780,876],[25,0,130,140],[45,880,195,950],[585,920,725,968],[455,115,705,205],[515,840,680,905]]
@@ -118,11 +125,12 @@ function paint(){
  if(!map.clientWidth)return
  const root=$('#markers'),u=unit(),w=map.clientWidth,view=[-tx/(w*z)*1000,-ty/(w*z)*1000,1000/z]
  const seen=([x,y])=>x>view[0]-20*u&&x<view[0]+view[2]+20*u&&y>view[1]-20*u&&y<view[1]+view[2]+20*u
- let dots='',ring='',labels=[],boxes=[]
+ const route=end&&selected<0
+ let dots='',ring='',labels=[]
  if(nearMiss>=0&&reveal&&selected>=0){const [a,b]=centers[selected],[c,d]=centers[nearMiss];dots+='<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="#1b1f1c" stroke-width="'+2*u+'" stroke-dasharray="'+5*u+' '+4*u+'"/>'}
  centers.forEach((c,i)=>{
  if(!seen(c))return
- const p=list()[i],show=reveal&&p.valid&&(mode!=='practice'||peek||i===selected),big=i===selected||i===nearMiss
+ const p=list()[i],show=reveal&&!route&&p.valid&&(mode!=='practice'||peek||i===selected),big=i===selected||i===nearMiss
  dots+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+(show?5.5:w<400?3.2:4)*u+'" fill="'+(show?ink(p):reveal?'#7d847e':'#1b1f1c')+'" fill-opacity="'+(reveal&&!show?.55:.9)+'" stroke="#ffffff" stroke-width="'+1.5*u+'"/>'
  if(big)ring+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+11*u+'" fill="none" stroke="'+(i===nearMiss?palette[0]:reveal?ink(p):'#c4321f')+'" stroke-width="'+3*u+'"/>'
  })
@@ -163,26 +171,37 @@ function paint(){
   if(far)labels.unshift('<line class="lead" x1="'+lx+'" y1="'+ly+'" x2="'+x+'" y2="'+y+'" stroke-width="'+1.2*u+'"/>')
   labels.push('<text'+(town?' class="town" stroke-width="'+4.5*u+'"':'')+' x="'+sx+'" y="'+(top+h*.8)+'" font-size="'+f+'" text-anchor="'+anchor+'">'+esc(n)+'</text>')}})
  }
- html('#line',dots+ring+'<g class="names" stroke-width="'+3.5*u+'">'+labels.join('')+'</g>')
+ const journey=route?'<polyline points="'+pins.map(i=>centers[i].join(',')).join(' ')+'" fill="none" stroke="#923b27" stroke-width="'+2.5*u+'" stroke-dasharray="'+5*u+' '+3*u+'"/>'+pins.map((i,n)=>{
+  const [x,y]=centers[i]
+  return '<circle cx="'+x+'" cy="'+y+'" r="'+9*u+'" fill="'+ink(rounds[n].list[i])+'" stroke="#fff7df" stroke-width="'+2*u+'"/><text class="route-number" x="'+x+'" y="'+y+'" font-size="'+11*u+'">'+(n+1)+'</text>'
+ }).join(''):''
+ html('#line',dots+ring+journey+'<g class="names" stroke-width="'+3.5*u+'">'+labels.join('')+'</g>')
  root.innerHTML=''
  if(selected<0)return
  const [x,y]=aim
  let mark=document.createElement('div');mark.className='marker';mark.style.cssText='left:'+x*100+'%;top:'+y*100+'%;--paint:'+(reveal?ink(list()[selected]):'#c4321f')
  mark.innerHTML='<svg width="34" height="43" viewBox="0 0 34 43"><path d="M17 41Q2 24 2 17a15 15 0 1 1 30 0Q32 25 17 41" stroke="white" stroke-width="2" fill="var(--paint)"/><circle cx="17" cy="17" r="6" fill="white"/></svg>'
  // Name tag above the pin so phone players see the place before they drop it.
- if(!(hard&&!reveal)){const tag=document.createElement('span');tag.className='tag'+(y<.12?' below':'');tag.style.setProperty('--ax',(x*100).toFixed(1)+'%');tag.textContent=stop(selected).name;mark.appendChild(tag)}
+ if(!(hard&&!reveal)){const tag=document.createElement('span'),w=map.clientWidth;tag.className='tag'+(ty+w*z*y<65?' below':'');tag.style.setProperty('--ax',Math.max(0,Math.min(100,(tx/w+z*x)*100))+'%');tag.textContent=stop(selected).name;mark.appendChild(tag)}
  root.appendChild(mark)
 }
 function hud(){
- if(mode==='practice'){txt('#date','Practice · clue from '+date(rounds[0].from));txt('#points','Not scored');html('#steps','');return}
+ $('#trail').hidden=mode==='practice'
+ if(mode==='practice'){txt('#date','Practice · clue from '+date(rounds[0].from));txt('#points','Not scored');return}
  txt('#date',(mode==='replay'?'Replay · ':'Nevada County · ')+date(day));txt('#points',fmt(sum())+' pts')
- html('#steps',rounds.map((_,i)=>'<i'+(pins.length>i?' style="background:'+tone(rounds[i].list[pins[i]])+'"':i===index?' class="on"':'')+'></i>').join(''))
+ txt('#trail-label',pins.length===5?'Trail complete':pins.length+' of 5 stops reached')
+ $('#trail-ink').style.strokeDasharray=Math.max(0,pins.length-1)+' 5'
+ html('#steps',[[12,30],[76,16],[140,25],[204,14],[268,21]].map(([x,y],i)=>{
+  const done=i<pins.length
+  return '<circle class="'+(!done&&i===index?'current':'')+'" cx="'+x+'" cy="'+y+'" r="9"'+(done?' style="fill:'+tone(rounds[i].list[pins[i]])+'"':'')+'/>'+
+   '<text class="'+(done?'reached':'')+'" x="'+x+'" y="'+y+'">'+(i+1)+'</text>'
+ }).join(''))
 }
 function label(){
  if(mode==='practice')return 'Practice · unlimited tries'
  return (mode==='replay'?'Replay · ':carry?'Finishing '+date(day)+' · ':'')+'Clue '+(index+1)+' of 5'+(index===4?' · Lost places':'')+(challenged()?' · Beat '+fmt(rival[1]):'')
 }
-const placeButton=i=>'<button type="button" data-pick="'+i+'" aria-pressed="'+(i===selected)+'">'+esc(name(i))+'</button>'
+const placeButton=i=>'<button type="button" data-pick="'+i+'">'+esc(name(i))+'</button>'
 const searchKey=s=>s.normalize('NFD').replace(/[\u0300-\u036f'’]/g,'').toLowerCase()
 function filterPlaces(){
  const query=searchKey(search.value.trim())
@@ -193,31 +212,28 @@ function filterPlaces(){
 }
 search.oninput=filterPlaces
 browse.ontoggle=()=>{if(browse.open)filterPlaces()}
-picker.onclick=e=>{
+browse.onclick=e=>{
  const b=e.target.closest('[data-pick]')
  if(!b||hard||reveal||end)return
  const i=+b.dataset.pick
- if(mapToggle.open)center(i);else aim=xy(stop(i))
- choose(i)
+ center(i,Math.max(z,1.8));choose(i)
+ browse.open=false;$('#go').focus()
 }
-function resetPicker(){
- picker.hidden=hard;mapToggle.open=hard;browse.open=false;search.value='';matches.replaceChildren()
- html('#shortlist',suggestedPlaces(data,rounds[index],mode==='practice'?rounds[0].from:day).map(placeButton).join(''))
+function resetSearch(){
+ browse.hidden=hard;browse.open=false;search.value='';matches.replaceChildren()
 }
 function goToHeading(){ $('#title').focus({preventScroll:true});window.scrollTo(0,0) }
 function next(focus){
  index=pins.length;selected=-1;nearMiss=-1;reveal=false;peek=false;aim=[.5,.5];hud();document.body.classList.remove('reveal')
  txt('#round',label());txt('#title',rounds[index].title);txt('#sub',rounds[index].hint);html('#key','')
- $('#discovery').hidden=true;resetPicker();zoom(1)
- act.innerHTML='<button class="cta" id="go" disabled>Lock in</button>';$('#go').onclick=commit;choose(-1)
+ $('#discovery').hidden=true;resetSearch();zoom(1)
+ act.innerHTML='<button class="cta" id="go" disabled>Lock in place</button>';$('#go').onclick=commit;choose(-1)
  if(focus)goToHeading();else window.scrollTo(0,0)
 }
-function choose(i,far){
+function choose(i){
  selected=i;paint()
  if(reveal){if(!end)detail(i);return}
- picker.querySelectorAll('[aria-pressed="true"]').forEach(b=>b.setAttribute('aria-pressed','false'))
- picker.querySelectorAll('[data-pick="'+i+'"]').forEach(b=>b.setAttribute('aria-pressed','true'))
- panel.innerHTML='<small>'+(far?'No place here':i<0?'Your pick':'Selected')+'</small><b>'+(far?'Tap closer to a dot':i<0?(hard?'Tap a dot on the map':'Choose a place'):hard?'Hidden place':esc(name(i)))+'</b>'
+ panel.innerHTML='<small>'+(i<0?'Set a survey pin':'Pin placed')+'</small><b>'+(i<0?'Tap the map':hard?'Hidden place':esc(name(i)))+'</b>'
  $('#go').disabled=i<0
 }
 function detail(i){
@@ -225,18 +241,19 @@ function detail(i){
  const sample=q.history?((q.history.counts[i]||0)+' of '+q.history.n+' prior correct picks'):'Editor-rated rarity'
  panel.innerHTML='<small style="color:'+(hidden?'var(--ink-2)':tone(p))+'">'+(hidden?'Not checked':p.valid?tiers[p.tier]+' · +'+p.reward:'Miss · 0')+(i===pins[index]?' · Your pin':' · Exploring')+'</small><b>'+esc(name(i))+'</b><span class="hint">'+(p.valid&&!hidden?sample:esc(s.kind))+'</span>'
 }
-function center(i){
+function center(i,scale,fly=false){
  aim=xy(stop(i));let w=map.clientWidth
- z=Math.max(z,2);tx=w*(.5-aim[0]*z);ty=w*(.5-aim[1]*z);transform()
+ z=scale;tx=w*(.5-aim[0]*z);ty=w*(.5-aim[1]*z);transform(fly)
 }
 // Every valid answer, grouped from hidden gems down to familiar picks.
 function grouped(q,mine){
  return [3,2,1,0].map(t=>{const ids=q.ids.filter(j=>q.list[j].tier===t);return ids.length?'<div class="tier"><b style="color:'+toneN(t)+'">'+tiers[t]+' · +'+awards[t]+'</b><span>'+ids.map(j=>'<button class="ans'+(j===mine?' mine':'')+'" data-place="'+j+'">'+esc(name(j))+(j===mine?' ✓':'')+'</button>').join('')+'</span></div>':''}).join('')
 }
-function wire(root,i,after){root.querySelectorAll('[data-place]').forEach(b=>b.onclick=()=>{const j=+b.dataset.place;index=i;mapToggle.open=true;selected=j;center(j);if(!end)detail(j);if(after)after();map.focus({preventScroll:true});$('#atlas').scrollIntoView({block:'center'})})}
+function wire(root,i,after){root.querySelectorAll('[data-place]').forEach(b=>b.onclick=()=>{const j=+b.dataset.place;index=i;selected=j;center(j,2,true);if(!end)detail(j);if(after)after();map.focus({preventScroll:true});$('#atlas').scrollIntoView({block:'center'})})}
 function key(i){
  const q=rounds[i]
- html('#key','<details><summary>See '+q.ids.length+(q.ids.length===1?' answer':' answers')+'</summary>'+grouped(q,pins[i])+'</details>')
+ html('#key','<button class="link map-overview" type="button">Fit map to see '+q.ids.length+(q.ids.length===1?' match':' matches')+'</button><details><summary>Browse answers by rarity</summary>'+grouped(q,pins[i])+'</details>')
+ $('#key button').onclick=()=>{zoom(1);map.focus();map.scrollIntoView({block:'center'})}
  wire($('#key'),i)
 }
 function answers(i){
@@ -262,21 +279,20 @@ function commit(){
  if(reveal||selected<0)return
  reveal=true;pins.push(selected)
  if(mode!=='practice'){if(pins.length===1)track('detour_start',{mode:mode,day:day});sync()}
- hud();document.body.classList.add('reveal');picker.hidden=true;mapToggle.open=false
+ hud();document.body.classList.add('reveal');browse.hidden=true
  const p=list()[selected],s=stop(selected),q=rounds[index]
- zoom(1);paint()
  const source=sourceLink(s)+(atlasLinks[s.name]?' · <a href="../places/'+esc(atlasLinks[s.name])+'/">Atlas page</a>':'')+tellUs
  $('#title').style.setProperty('--result',tone(p))
  if(mode==='practice'&&!p.valid){
-  txt('#title','Not a match. Try again.');html('#key','')
+  txt('#title','Not a match · +0');html('#key','')
   html('#sub','<b>'+esc(name(selected))+'</b> · '+esc(fieldNote(s))+source)
-  detail(selected)
+  detail(selected);center(selected,1.9,true)
   act.innerHTML='<button class="cta" id="again">Try again</button><button id="all">Show answers</button>'
   $('#again').onclick=retry;$('#all').onclick=showPractice
   goToHeading()
   return
  }
- txt('#title',p.valid?tiers[p.tier]+' +'+p.reward:'Not a match · 0 pts')
+ txt('#title',p.valid?tiers[p.tier]+' +'+p.reward:'Not a match · +0')
  const close=q.ids.slice().sort((a,b)=>dist(a,selected)-dist(b,selected))[0]
  nearMiss=p.valid?-1:close
  html('#sub','<b>'+esc(name(selected))+'</b> · '+esc(fieldNote(s))+source)
@@ -287,7 +303,7 @@ function commit(){
   html('#discovery','<small style="color:'+tone(result)+'">'+(p.valid?'Another answer':'Nearest match')+' · '+tiers[result.tier]+' +'+result.reward+'</small><p><b>'+esc(name(alternative))+'</b> · '+esc(fieldNote(other))+sourceLink(other)+'</p>')
   $('#discovery').hidden=false
  }
- peek=true;key(index);detail(selected);paint()
+ peek=true;key(index);detail(selected);center(selected,1.9,true)
  if(mode==='practice')practiceActions()
  else{
   act.innerHTML='<button class="cta" id="advance">'+(index===4?'See results':'Next clue')+' →</button>'
@@ -303,7 +319,7 @@ function practice(){
  track('detour_practice',{clue:rounds[0].id});status();next()
 }
 function retry(){pins=[];next(true)}
-function showPractice(){peek=true;paint();key(0);txt('#title','Here are the answers');practiceActions();$('#key details').open=true}
+function showPractice(){peek=true;zoom(1);key(0);txt('#title','Here are the answers');practiceActions();$('#key details').open=true;goToHeading()}
 function practiceActions(){act.innerHTML='<button class="cta" id="fresh">New clue →</button><button id="today">Back to today</button>';$('#fresh').onclick=practice;$('#today').onclick=()=>location.href=location.pathname}
 function stats(){
  const done=k=>played[k]&&played[k].length===5
@@ -313,8 +329,8 @@ function stats(){
  return {rows,streak,best:Math.max.apply(null,[0].concat(rows.map(r=>r[1]))),gold:rows.reduce((s,r)=>s+r[2],0)}
 }
 function finish(fresh){
- end=reveal=true;nearMiss=-1;picker.hidden=true;mapToggle.open=false;$('#discovery').hidden=true
- document.body.classList.remove('reveal');document.body.classList.add('finish');index=4;selected=pins[4];aim=xy(stop(selected));zoom(1);paint();hud();html('#key','')
+ end=reveal=true;nearMiss=-1;browse.hidden=true;$('#discovery').hidden=true
+ document.body.classList.remove('reveal');document.body.classList.add('finish');index=4;selected=-1;zoom(1);hud();html('#key','')
  const s=stats(),gems=pts().filter(v=>v===100).length
  if(fresh&&mode==='daily')track('detour_finish',{value:sum(),gems:gems,hard:hard});if(fresh&&mode==='replay')track('detour_finish',{value:sum(),gems:gems,mode:'replay'})
  txt('#round',mode==='replay'?'Replay · '+date(day)+' · not scored':'Route complete · '+s.streak+' day streak')
@@ -322,13 +338,11 @@ function finish(fresh){
  txt('#sub',pts().filter(Boolean).length+' correct · '+gems+(gems===1?' hidden gem':' hidden gems')+(challenged()?' · '+(sum()===rival[1]?'Tie':fmt(Math.abs(sum()-rival[1]))+(sum()>rival[1]?' ahead':' behind')):mode==='daily'&&sum()===s.best?' · Personal best':''))
  panel.innerHTML=pts().map((v,i)=>'<button class="choice"><b class="chip" style="background:'+tone(rounds[i].list[pins[i]])+'">'+(i+1)+'</b><span>'+esc(name(pins[i]))+'</span>+'+fmt(v)+'</button>').join('')
  panel.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>answers(i))
- const art=pins.map(i=>stop(i).art).find(v=>v!=='Roadster')||'Olympia',[title,url]=data.gear[art]
  const tabs=mode==='replay'?'<button id="today">Today’s route</button><button id="drill">Practice a clue</button>':'<button id="card">Save card</button><button id="post">My routes</button><button id="drill">Practice</button><button id="pastdays">Past days</button>'
  const top=mode==='replay'?'<button class="cta" id="pastdays">Replay another day</button>':'<textarea class="copybox" id="copybox" rows="4" readonly aria-label="Your result to copy"></textarea><div class="share-buttons"><button class="cta" id="copy">Copy result</button><button id="share">Share</button></div><div class="sharetext" id="message" role="status"></div>'
- act.innerHTML=top+'<div class="hint" id="time"></div><a class="offer gift" target="_blank" rel="noopener" href="'+url+'?utm_source=daily_detour&utm_medium=game&utm_campaign=first20&utm_content='+day+'"><img alt="'+title+' tee" loading="lazy" decoding="async" width="96" height="128" src="../assets/tees/'+art+'.jpg"><span class="what"><b>'+title+' tee</b><span class="btn">Get 20% off with FIRST20</span></span></a><div class="tabs">'+tabs+'</div>'
+ act.innerHTML=top+'<div class="hint" id="time"></div><div class="tabs">'+tabs+'</div>'
  if(mode==='daily')$('#copybox').value=shareText()
  const on=(s,f)=>{const e=$(s);if(e)e.onclick=f}
- act.querySelector('.gift').onclick=()=>track('detour_shop_click',{art:art,day:day})
  on('#post',()=>board());on('#copy',()=>share(true));on('#share',()=>share(false));on('#card',card);on('#drill',practice);on('#pastdays',pastDays);on('#today',()=>location.href=location.pathname)
  countdown();if(fresh)goToHeading();else window.scrollTo(0,0)
 }
@@ -385,9 +399,9 @@ function passport(){
  const s=stats()
  modal('<small>Explorer passport</small><h2>'+alias()+'</h2><p class="hint">'+(local?'Your trail name and routes are saved in this browser on this device. Nothing is sent to a server.':'This browser is blocking storage. Your route is kept while this tab is open, but not after you leave. Open the game in Safari or Chrome to keep a streak.')+'</p><div class="stats"><div><b>'+s.rows.length+'</b>Routes</div><div><b>'+s.streak+'</b>Day streak</div><div><b>'+fmt(s.best)+'</b>Best</div></div><h3>Field stamps</h3>'+[[s.rows.length,'First detour','Finish a route'],[s.gold,'Off the map','Find a hidden gem'],[s.streak>=3,'Regular','Play three days in a row'],[s.best===500,'Trail master','Score 500']].map(([ok,label,goal])=>'<div class="stamp '+(ok?'earned':'')+'">'+'<svg class="i" aria-hidden="true"><use href="../assets/icons.svg#'+(ok?'check':'target')+'"/></svg><span><b>'+label+'</b> '+goal+'</span>'+'</div>').join('')+(s.rows.length?'<h3>Recent routes</h3>'+s.rows.slice(0,7).map(([d,n,g])=>'<div class="rank">'+date(d)+'<span>'+g+' hidden gems</span>'+fmt(n)+'</div>').join(''):''))
 }
-function toggleHard(){hard=!hard;save('detour.hard',hard?'1':'0');status();if(rounds&&!reveal&&!end){resetPicker();choose(-1);$('#title').focus()}else if(rounds)paint()}
-$('#how').onclick=()=>modal('<h2>Find the overlooked answer</h2><p>Five clues, lots of right answers. Choose a place from the picks, search the full atlas, or use the map. Lock in when you’re ready. The less obvious your correct pick, the more you earn.</p>'+tiers.map((t,i)=>'<div class="rank"><b style="color:'+toneN(i)+'">'+t+'</b>+'+(i+1)*25+' pts</div>').join('')+'<p>After each pick, see what it scored, a sourced local fact, and another answer you could have picked.</p><p><b>Practice</b> gives you a clue with unlimited tries. <b>Past days</b> lets you replay the last 30 routes. Neither counts toward your scores. <b>Hard mode</b> uses the map without place names.</p><p>On the map, pinch or use + to zoom, drag to pan, move between dots with the arrow keys, and confirm with Enter. A new route opens at midnight Pacific. A route you started before midnight stays open until you finish it.</p>')
-$('#about').onclick=()=>modal('<h2>Western Nevada County</h2><p>Each dot is an atlas place. A tap picks the nearest dot, and only if it is close. The illustrated map includes nearby foothills. Old sites may be approximate or on private land.</p><p>Our atlas includes TopoQuest features. Source links appear after each pick. Rarity is an editorial estimate.</p>')
+function toggleHard(){hard=!hard;save('detour.hard',hard?'1':'0');status();if(rounds&&!reveal&&!end){if(hard)aim=[.5,.5];resetSearch();choose(-1);goToHeading()}else if(rounds)paint()}
+$('#how').onclick=()=>modal('<h2>Find the overlooked answer</h2><p>Five clues, lots of right answers. Tap the map to pin the nearest place, then lock it in. You can also search by name. The less obvious your correct pick, the more you earn.</p>'+tiers.map((t,i)=>'<div class="rank"><b style="color:'+toneN(i)+'">'+t+'</b>+'+(i+1)*25+' pts</div>').join('')+'<p>Every answer advances your trail, even a miss. See what you scored, read a sourced local fact, and look for the other matches on the map.</p><p><b>Practice</b> gives you a clue with unlimited tries. <b>Past days</b> lets you replay the last 30 routes. Neither counts toward your scores. <b>Hard mode</b> hides place names and search until you reveal an answer.</p><p>Pinch or use the zoom buttons, drag to pan, or focus the map and use the arrow keys to move between dots. Enter locks in your pin. A new route opens at midnight Pacific. A route you started before midnight stays open until you finish it.</p>')
+$('#about').onclick=()=>modal('<h2>Western Nevada County</h2><p>Each dot is an atlas place. A tap picks the nearest dot. The illustrated map includes nearby foothills. Old sites may be approximate or on private land.</p><p>Our atlas includes TopoQuest features. Source links appear after each pick. Rarity is an editorial estimate.</p>')
 $('#me').onclick=$('#sync').onclick=passport;$('#ranks').onclick=()=>board()
 $('#practice').onclick=()=>{if(data)practice()};$('#past').onclick=()=>{if(data)pastDays()};$('#hard').onclick=toggleHard
 status()
