@@ -257,7 +257,7 @@ function goToHeading(){ $('#title').focus({preventScroll:true});window.scrollTo(
 function next(focus){
  index=pins.length;selected=-1;nearMiss=-1;reveal=false;peek=false;hud();document.body.classList.remove('reveal')
  txt('#round',label());txt('#title',rounds[index].title);txt('#sub',rounds[index].hint);html('#key','')
- $('#discovery').hidden=true;$('#scene').hidden=$('#quickshare').hidden=true;resetSearch();home()
+ $('#discovery').hidden=true;$('#scene').hidden=$('#haul').hidden=$('#quickshare').hidden=true;resetSearch();home()
  act.innerHTML='<button class="cta" id="go" disabled>Drop pin</button>';$('#go').onclick=commit;place(null)
  if(focus)goToHeading();else window.scrollTo(0,0)
 }
@@ -365,6 +365,33 @@ function stats(){
  while(done(k--))streak++
  return {rows,streak,best:Math.max.apply(null,[0].concat(rows.map(r=>r[1]))),gold:rows.reduce((s,r)=>s+r[2],0)}
 }
+// Every place claimed on a finished daily route, with the day it was first found.
+function claims(){
+ const found=new Map()
+ Object.keys(played).filter(d=>/^\d+$/.test(d)&&played[d].length===5&&okPins(played[d])).sort((a,b)=>a-b).forEach(d=>{
+  const t=trails(data,+d);played[d].forEach((j,i)=>{if(t[i].list[j].valid&&!found.has(j))found.set(j,+d)})
+ })
+ return found
+}
+const STAMPS=s=>[[s.rows.length,'First detour','Finish a route'],[s.gold,'Off the map','Find a hidden gem'],[s.streak>=3,'Regular','Play three days in a row'],[s.best===500,'Trail master','Score 500']]
+// The result screen's comparison with your own routes (and a challenger's), then logbook, claims and stamps.
+function claimList(){
+ const c=claims();if(!c.size)return '<h3>Claims</h3><p class="hint">Places you find on daily routes are claimed here.</p>'
+ return '<h3>Claims · '+c.size+' of '+data.stops.length+'</h3><p class="claimlist">'+[...c.keys()].sort((a,b)=>name(a).localeCompare(name(b))).map(j=>'<span'+(c.get(j)===now?' class="new"':'')+'>'+esc(stop(j).name)+'</span>').join('')+'</p>'
+}
+function haul(s){
+ const h=$('#haul');if(mode!=='daily'){h.hidden=true;return}
+ const c=claims(),fresh=[...c.values()].filter(d=>d===day).length,earned=STAMPS(s).filter(a=>a[0]).length,others=s.rows.filter(r=>r[0]!==day)
+ const bar=(label,v,me)=>'<div class="bar'+(me?' me':'')+'"><span>'+label+'</span><i style="--w:'+v/5+'%"></i><b>'+fmt(v)+'</b></div>'
+ let rows=challenged()?bar('Friend',rival[1]):''
+ if(others.length)rows+=bar('Your average',Math.round(others.reduce((t,r)=>t+r[1],0)/others.length))+bar('Your best',Math.max(...others.map(r=>r[1])))
+ h.innerHTML=(rows?'<div class="bars">'+bar('Today',sum(),1)+rows+'</div>':'<p class="hint">Play again tomorrow to compare routes, or send a friend your challenge link.</p>')+
+  '<div class="cards"><button type="button" id="logbook"><b>Logbook</b><span>'+s.streak+'-day streak</span></button>'+
+  '<button type="button" id="claimbook">'+(fresh?'<em>'+fresh+' new</em>':'')+'<b>Claims</b><span>'+c.size+' of '+data.stops.length+' places</span></button>'+
+  '<button type="button" id="stampbook"><b>Stamps</b><span>'+earned+' of 4</span></button></div>'
+ h.hidden=false
+ $('#logbook').onclick=()=>board();$('#claimbook').onclick=$('#stampbook').onclick=passport
+}
 function finish(fresh){
  end=reveal=true;nearMiss=-1;browse.hidden=true;$('#discovery').hidden=true
  document.body.classList.remove('reveal');document.body.classList.add('finish');index=4;selected=-1;guess=null;focus([.5,.5],1);hud();html('#key','')
@@ -375,7 +402,7 @@ function finish(fresh){
  txt('#sub',pts().filter(Boolean).length+' correct · '+gems+(gems===1?' hidden gem':' hidden gems')+(challenged()?' · '+(sum()===rival[1]?'Tie':fmt(Math.abs(sum()-rival[1]))+(sum()>rival[1]?' ahead':' behind')):mode==='daily'&&sum()===s.best?' · Personal best':''))
  const seal=i=>{const p=rounds[i].list[pins[i]];return '<i class="seal" style="--c:'+tone(p)+'">'+(p&&p.valid?tiers[p.tier]:'Missed')+'</i>'}
  panel.innerHTML=pts().map((v,i)=>'<button class="choice"><b class="chip" style="background:'+tone(rounds[i].list[pins[i]])+'">'+(i+1)+'</b><span>'+(v?esc(name(pins[i])):'Near '+esc(stop(pins[i]).name))+seal(i)+'</span><b class="gain">+'+fmt(v)+'</b></button>').join('')
- scene()
+ scene();haul(s)
  $('#quickshare').hidden=mode!=='daily';$('#quickshare').onclick=()=>share(false)
  panel.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>answers(i))
  const tabs=mode==='replay'?'<button id="today">Today’s route</button><button id="drill">Practice a clue</button>':'<button id="card">Save card</button><button id="post">My routes</button><button id="drill">Practice</button><button id="pastdays">Past days</button>'
@@ -448,7 +475,7 @@ function pastDays(){
 }
 function passport(){
  const s=stats()
- modal('<small>Explorer passport</small><h2>'+alias()+'</h2><p class="hint">'+(local?'Your trail name and routes are saved in this browser on this device. Nothing is sent to a server.':'This browser is blocking storage. Your route is kept while this tab is open, but not after you leave. Open the game in Safari or Chrome to keep a streak.')+'</p><div class="stats"><div><b>'+s.rows.length+'</b>Routes</div><div><b>'+s.streak+'</b>Day streak</div><div><b>'+fmt(s.best)+'</b>Best</div></div><h3>Field stamps</h3>'+[[s.rows.length,'First detour','Finish a route'],[s.gold,'Off the map','Find a hidden gem'],[s.streak>=3,'Regular','Play three days in a row'],[s.best===500,'Trail master','Score 500']].map(([ok,label,goal])=>'<div class="stamp '+(ok?'earned':'')+'">'+'<svg class="i" aria-hidden="true"><use href="../assets/icons.svg#'+(ok?'check':'target')+'"/></svg><span><b>'+label+'</b> '+goal+'</span>'+'</div>').join('')+(s.rows.length?'<h3>Recent routes</h3>'+s.rows.slice(0,7).map(([d,n,g])=>'<div class="rank">'+date(d)+'<span>'+g+' hidden gems</span>'+fmt(n)+'</div>').join(''):''))
+ modal('<small>Explorer passport</small><h2>'+alias()+'</h2><p class="hint">'+(local?'Your trail name and routes are saved in this browser on this device. Nothing is sent to a server.':'This browser is blocking storage. Your route is kept while this tab is open, but not after you leave. Open the game in Safari or Chrome to keep a streak.')+'</p><div class="stats"><div><b>'+s.rows.length+'</b>Routes</div><div><b>'+s.streak+'</b>Day streak</div><div><b>'+fmt(s.best)+'</b>Best</div></div><h3>Field stamps</h3>'+STAMPS(s).map(([ok,label,goal])=>'<div class="stamp '+(ok?'earned':'')+'">'+'<svg class="i" aria-hidden="true"><use href="../assets/icons.svg#'+(ok?'check':'target')+'"/></svg><span><b>'+label+'</b> '+goal+'</span>'+'</div>').join('')+claimList()+(s.rows.length?'<h3>Recent routes</h3>'+s.rows.slice(0,7).map(([d,n,g])=>'<div class="rank">'+date(d)+'<span>'+g+' hidden gems</span>'+fmt(n)+'</div>').join(''):''))
 }
 function toggleHard(){hard=!hard;save('detour.hard',hard?'1':'0');status();if(rounds&&!reveal&&!end){resetSearch();place(guess);goToHeading()}else if(rounds)paint()}
 $('#how').onclick=()=>modal('<h2>Find the overlooked answer</h2><p>Five clues, lots of right answers. Place dots stay hidden: drop a pin where you think one is. A pin scores when it lands close to a right answer: within half a mile, or closer where answers crowd together, and the less obvious the answer, the more you earn. You can also search by name.</p>'+tiers.map((t,i)=>'<div class="rank"><b style="color:'+toneN(i)+'">'+t+'</b>+'+(i+1)*25+' pts</div>').join('')+'<p>Every answer advances your trail, even a miss. See how far off you were, read a sourced local fact, and find the other matches on the map.</p><p><b>Practice</b> gives you a clue with unlimited tries. <b>Past days</b> lets you replay the last 30 routes. Neither counts toward your scores. <b>Hard mode</b> also hides the town names and search.</p><p>Pinch or use the zoom buttons, drag to pan, or focus the map and move the pin with the arrow keys (Shift moves it further). Enter drops it. A new route opens at midnight Pacific. A route you started before midnight stays open until you finish it.</p>')
