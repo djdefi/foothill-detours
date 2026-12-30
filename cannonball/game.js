@@ -49,7 +49,7 @@ function conditions(day){
 const FREE={center:.5,k:1,chop:0,wind:0,summary:'Free play',aim:'Aim dead center'}
 
 function rand(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
-let hop=0,landed=false,state='aim',dive=0,scores=[],kinds=[],t0=performance.now(),pos=.5,raf=0,soundOn=store.get(SOUND)!=='0',audio,started=false
+let skip=null,doneAt=0,hop=0,landed=false,state='aim',dive=0,scores=[],kinds=[],t0=performance.now(),pos=.5,raf=0,soundOn=store.get(SOUND)!=='0',audio,started=false
 let day=today(),cond=conditions(day),mode='daily',practice=false
 let unlocked=json(STYLES_KEY,['cannonball']),style=store.get(STYLE_KEY)||'cannonball'
 if(unlocked.indexOf(style)<0)style='cannonball'
@@ -104,7 +104,7 @@ function setBear(x,y,rot=0,sx=1,sy=1){bear.setAttribute('transform',`translate($
 function flexBoard(bend){board.setAttribute('d',`M107.5,174.5 Q150,174.5 192.5,${(174.5+bend).toFixed(1)}`)}
 function pose(which,leg){stand.style.display=which==='stand'?'':'none';ball.style.display=which==='ball'?'':'none';$('#leg').style.display=leg?'':'none'}
 function anim(ms,step){return new Promise(res=>{const s=performance.now();const f=now=>{const u=Math.min(1,(now-s)/ms);step(u);u<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)})}
-const wait=ms=>new Promise(r=>setTimeout(r,ms))
+const pause=ms=>new Promise(r=>{const t=setTimeout(done,ms);function done(){clearTimeout(t);skip=null;r()}skip=done})
 const ease=u=>1-Math.pow(1-u,3)
 
 async function go(){
@@ -157,7 +157,7 @@ async function go(){
   callout.innerHTML=g.label+'<small>'+(flop?'Smack. ':'')+(swan?'Judges: 10/10 grace. 2-ft splash':feet(g.pts)+'-ft splash')+' · +'+g.pts+'</small>'
   void callout.offsetWidth
   callout.classList.add('show')
-  await wait(dive>=3?1000:800)
+  await pause(dive>=3?1000:800)
   callout.classList.remove('show')
   delete meter.dataset.hit
   pose('stand');setBear(BOARD.x,BOARD.y);bear.style.display=''
@@ -236,7 +236,7 @@ function splash(power,flop,tilt){
 
 const ratings=[[285,'Olympic Bear','Coach says: frame it.'],[240,'Varsity Splasher','The lifeguard got wet. Nice.'],[180,'Junior Varsity','Solid tuck. Bigger next time.'],[100,'Dock Dipper','Respectable. The ducks noticed.'],[0,'Belly Flop Club','Ouch. The team believes in you.']]
 function finish(){
-  state='done'
+  state='done';doneAt=performance.now()
   const total=scores.reduce((a,b)=>a+b,0)
   const r=ratings.find(x=>total>=x[0])
   let kicker,bestLine
@@ -331,12 +331,17 @@ function groan(){const a=ctx();if(!a)return;const t=a.currentTime+.05,o=a.create
 function fanfare(total){const notes=total>=240?[523,659,784,1047]:total>=100?[523,659,784]:[392,330];notes.forEach((n,i)=>setTimeout(()=>tone(n,.16,.05),i*110))}
 function renderSound(){const b=$('#sound');b.innerHTML=icon(soundOn?'volume-2':'volume-x')+'<span>'+(soundOn?'Sound on':'Sound off')+'</span>';b.setAttribute('aria-label',soundOn?'Sound on':'Sound off');b.setAttribute('aria-pressed',soundOn)}
 
-diveBtn.addEventListener('click',go)
+diveBtn.addEventListener('click',e=>{if(!e.detail)go()})
 addEventListener('pointerdown',()=>{if(soundOn)ctx()},{once:true});addEventListener('keydown',()=>{if(soundOn)ctx()},{once:true})
-const onCard=e=>{if(e.target.closest&&e.target.closest('button,a,.result,textarea'))return;if(state==='aim'){e.preventDefault();go()}}
+function press(){
+  if(state==='aim'){go();return true}
+  if(skip){skip();return true}
+  if(state==='done'&&performance.now()-doneAt>800){restart();return true}
+}
+const onCard=e=>{const t=e.target.closest&&e.target.closest('button,a,.result,textarea');if(t&&t!==diveBtn)return;if(press())e.preventDefault()}
 if(window.PointerEvent)card.addEventListener('pointerdown',onCard)
 else{card.addEventListener('touchstart',onCard,{passive:false});card.addEventListener('mousedown',onCard)}
-addEventListener('keydown',e=>{if((e.code==='Space'||e.key==='Enter')&&state==='aim'&&!(e.target.closest&&e.target.closest('a,button,textarea'))){e.preventDefault();go()}})
+addEventListener('keydown',e=>{if((e.code==='Space'||e.key==='Enter')&&!e.repeat&&!(e.target.closest&&e.target.closest('a,button,textarea'))&&press())e.preventDefault()})
 $('#again').addEventListener('click',restart)
 $('#modeDaily').addEventListener('click',()=>setMode('daily'))
 $('#modeFree').addEventListener('click',()=>setMode('free'))
